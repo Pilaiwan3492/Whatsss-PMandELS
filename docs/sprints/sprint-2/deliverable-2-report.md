@@ -4,6 +4,7 @@
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents  
 > **Semester:** 1/2026 | **Project Theme:** Theme 7 — Personal Money and Expense Logging System  
 > **Deliverable:** Project Deliverable 2 (Parts C, D, and E)  
+> **Document Revision:** `v1.1-part-e` (`2026-11-29`, [PR #68](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/68))  
 > **Release Candidate Tag:** `v0.2.0-sprint2-rc`  
 > **Release Commit (`main`):** `467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade` ([PR #67](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/67))  
 > **Live Cloud Run URL:** https://whatsss-sipqw4logq-as.a.run.app  
@@ -81,7 +82,13 @@
 
 ### 4.2 Sprint 1 Golden Journey Live Continuity (`DEMO-LIVE-01`, `TEST-E2E-01`)
 
-> **Chronological Note:** In the live Cloud Run session (`2026-11-28`), `DEMO-LIVE-01b` (Partial CC Repayment at `14:43:01Z`) was captured before `DEMO-LIVE-01c` (Split CC Purchase at `15:25:50Z`). Both are recorded below with their exact observed before/after balances without altering timestamps or amounts.
+> **Conceptual Workflow vs. Actual Chronological Event Order (`2026-11-28`):**
+> - **Conceptual Steps:** The Sprint 1 Golden Journey consists of Login/Opening Balance (`Step 1`), Income (`Step 2`), Split Credit Card Purchase (`Step 3`), and Credit Card Partial Repayment (`Step 4`). In the live Cloud Run database, the `45,000.00 THB` Salary total was already persisted prior to the live demo.
+> - **Actual Chronological Execution Timeline (`UTC`):**
+>   1. `14:40:31Z` — `DEMO-LIVE-01a`: Login & Dashboard (`48,400.00` cash, `5,400.00` CC debt, `45,000.00` income, `12,000.00` expense).
+>   2. `14:43:01Z` — `DEMO-LIVE-01b`: Partial CC Repayment (`600.00 THB` → `47,800.00` cash, `4,800.00` CC debt).
+>   3. `15:23:45Z` — `DEMO-LIVE-02f`: Duplicate `20,000.00 THB` `Salary` transaction (`F-14`).
+>   4. `15:25:50Z` — `DEMO-LIVE-01c`: Split CC Purchase (`300.00 THB`: `Dining 100.00` + `Grocery 200.00` → `5,100.00` CC debt).
 
 | Golden Journey Step | Sprint 1 Feature / AC | Live Action Executed on Cloud Run (`467eb4c`) | Verified Live Result & Evidence |
 |---|---|---|---|
