@@ -4,8 +4,8 @@
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **Deliverable:** Final Project Delivery (Part D — Independent Acceptance & Post-Change Re-Testing)  
 > **Team:** Pilaiwan Churdchu (`67070503492`, `@Pilaiwan3492`) & Aphichaya Klinhual (`67070503447`, `@Apichaya251400`)  
-> **Work Package:** `WP-13` ([Issue #69](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/69))  
-> **Assessed Product Baseline:** `v0.2.0-sprint2-rc` (`467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade`, Cloud Run revision `whatsss-00030-k42` at https://whatsss-sipqw4logq-as.a.run.app) + `WP-13` Cross-Sprint E2E & Access Suite (`server/tests/e2e/final-release-journey.test.ts`, targeting `v1.0.0-final` via `WP-14` / [Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70))  
+> **Work Package:** `WP-13` ([Issue #69](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/69) / [PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71))  
+> **Assessed Product Baseline:** `v0.2.0-sprint2-rc` (`467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade`, Cloud Run revision `whatsss-00030-k42` at https://whatsss-sipqw4logq-as.a.run.app) + `WP-13` Cross-Sprint E2E & Access Suite (`server/tests/e2e/final-release-journey.test.ts`, Verified Implementation SHA `d287a72058743fb18888e40a5e7c653289c38aea`, CI [Run `46922362574`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/46922362574) & [Run `46957855557`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/46957855557), targeting `v1.0.0-final` via `WP-14` / [Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70))  
 > **Document Revision:** `v1.0-wp13` (`2026-12-02`)
 
 ---
