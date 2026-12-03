@@ -1,28 +1,29 @@
-# Final Project Delivery — Independent UAT & Post-Change Re-Test Records (Part D)
+# Final Project Delivery — Reused Independent UAT Baseline & Cross-Teammate Acceptance Re-Test Records (Part D)
 ## Project: Whatsss — Personal Finance Management Web Application (Theme 7)
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
-> **Deliverable:** Final Project Delivery (Part D — Independent Acceptance & Post-Change Re-Testing)  
+> **Deliverable:** Final Project Delivery (Part D — Reused Independent UAT Baseline, Cross-Teammate Acceptance Re-Testing & Automated Live PG16 Verification)  
 > **Team:** Pilaiwan Churdchu (`67070503492`, `@Pilaiwan3492`) & Aphichaya Klinhual (`67070503447`, `@Apichaya251400`)  
 > **Work Package:** `WP-13` ([Issue #69](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/69) / [PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71))  
-> **Assessed Product Baseline:** `v0.2.0-sprint2-rc` (`467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade`, Cloud Run revision `whatsss-00030-k42` at https://whatsss-sipqw4logq-as.a.run.app) + `WP-13` Cross-Sprint E2E & Access Suite (`server/tests/e2e/final-release-journey.test.ts`, Verified Implementation SHA `d287a72058743fb18888e40a5e7c653289c38aea`, CI [Run `46922362574`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/46922362574) & [Run `46957855557`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/46957855557), targeting `v1.0.0-final` via `WP-14` / [Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70))  
-> **Document Revision:** `v1.0-wp13` (`2026-12-02`)
+> **Assessed Product Baseline:** Deployed Cloud Run `v0.2.0-sprint2-rc` (`467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade`, revision `whatsss-00030-k42` at https://whatsss-sipqw4logq-as.a.run.app) + `WP-13` Cross-Sprint E2E & Access Suite (`server/tests/e2e/final-release-journey.test.ts`, Verified Implementation SHA `d287a72058743fb18888e40a5e7c653289c38aea`, CI [Run `46922362574`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/46922362574) & [Run `46957855557`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/46957855557)). **Note:** Final `v1.0.0-final` promotion to `main`, Cloud Run deployment, and post-redeployment restart verification remain tracked under `WP-14` ([Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70)).  
+> **Document Revision:** `v1.1-wp13` (`2026-12-03`)
 
 ---
 
-## 1. Independence & Acceptance Governance Policy
+## 1. Independence & Verification Authority Separation
 
-To honor the Final Delivery rule that *"a developer's self-check does not replace independent acceptance"*, this record explicitly separates **three distinct verification authorities** without conflating them:
+To honor the Final Delivery rule that *"a developer's self-check does not replace independent acceptance"*, this record classifies every execution under **four explicit, non-overlapping authority levels** and **does not claim** that Sprint 2–3 journeys underwent a brand-new external partner UAT on `v1.0.0-final`:
 
-1. **External Independent Partner UAT Team (Lab 6 — Sprint 1 Baseline & `DEF-OUT-01` Retest):**
+1. **`[EXT-UAT]` Reused External Independent Partner UAT Baseline (Lab 6 — Sprint 1 & `DEF-OUT-01` Retest):**
    - **Testers:** SingSlot Partner Team (`@lephirada` & `@Phenwatsa`) on [Issue #38](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/38).
    - **Scope:** Executed Sprint 1 UAT (`UAT-S1-01`..`UAT-S1-06`) on Cloud Run `whatsss-00020-65k` (`ba2f9dd`), reported critical defect `DEF-OUT-01` (case-insensitive `roleGuard.ts` bypass) plus audit items `AUDIT-01`..`04`, and performed independent retest sign-off after [PR #43](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/43) / [PR #44](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/44) (`098c28f7beefd34c5c0cf70a0f04630f865b282c`, evidence [`partd-03-partner-retest-def-out-01.png`](../../labs/lab-06/evidence/partd-03-partner-retest-def-out-01.png)).
-2. **Non-Author Cross-Teammate Acceptance Re-Testing (Lab 7, Sprint 2 & Sprint 3 Features):**
-   - Because each Work Package was implemented by one student and reviewed/accepted by the non-author teammate (`R-09`), every feature added after Sprint 1 was acceptance-checked by the **non-author teammate** across peer-reviewed PRs and live Cloud Run verification (`whatsss-00030-k42`, `467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade`):
-     - Features authored by **`@Apichaya251400`** (`WP-08` `F-10`/`F-11`, `WP-09` `F-12`/`F-13`, Lab 7 Frontend `RepaymentForm`) were reviewed and live-verified on Cloud Run by **`@Pilaiwan3492`** (`DEMO-LIVE-02a`..`02d`).
-     - Features authored by **`@Pilaiwan3492`** (Lab 7 Backend `BR-07 v1.1`, `WP-10` `F-14`/`F-15`, `WP-11` `F-16`/`F-19`, `WP-12` `F-17`/`F-18`) were reviewed and independently regression-verified by **`@Apichaya251400`** (PR #51/#52/#63/#64/#66 approvals + `WP-13` `TEST-FINAL-E2E-01` & `TEST-FINAL-SEC-01`).
-3. **Final Release Tag Re-Confirmation Gate (`WP-14` / `v1.0.0-final`):**
-   - All results recorded below reflect verified executions against `098c28f` (Lab 6), `467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade` (`v0.2.0-sprint2-rc`, Cloud Run `whatsss-00030-k42`), and the `WP-13` CI suite on `feat/final-verification-and-traceability`. Upon final promotion to `main` (`v1.0.0-final`) in `WP-14` ([Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70)), post-deployment smoke and restart-durability checks will be re-executed against the final Cloud Run revision and recorded in the Final Delivery Report.
+2. **`[PEER-LIVE]` Non-Author Cross-Teammate Live Cloud Run Acceptance Re-Test (`v0.2.0-sprint2-rc`, `whatsss-00030-k42`):**
+   - Features authored by **`@Apichaya251400`** (`WP-08` `F-10`/`F-11`, `WP-09` `F-12`/`F-13`, Lab 7 Frontend `RepaymentForm`) were reviewed and live-tested on Cloud Run (`whatsss-00030-k42`, `467eb4c`) by non-author teammate **`@Pilaiwan3492`** (`DEMO-LIVE-01b`, `DEMO-LIVE-02a`..`02d`).
+   - Features authored by **`@Pilaiwan3492`** (Lab 7 Backend `BR-07 v1.1`, `WP-10` `F-14`/`F-15`, `WP-11` `F-16`/`F-19`, `WP-12` `F-17`/`F-18`) were reviewed and peer-approved (`PR #51`, `#52`, `#63`, `#64`, `#66`) by non-author teammate **`@Apichaya251400`**.
+3. **`[AUTO-PG16]` Automated Live PostgreSQL 16 E2E & Access Regression (`WP-13`, Commit `d287a72`):**
+   - `TEST-FINAL-E2E-01` and `TEST-FINAL-SEC-01` (`server/tests/e2e/final-release-journey.test.ts`, authored by `@Apichaya251400`, CI [Run `46922362574`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/46922362574) & [Run `46957855557`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/46957855557)) provide automated cross-sprint and security regression corroboration against real PostgreSQL 16 (`whatsss_test`), complementing — not replacing — human UAT.
+4. **`[PENDING-WP14]` Final `v1.0.0-final` Deployment & Post-Redeployment Restart Re-Test Gate:**
+   - Final promotion to `main`, Cloud Run deployment of `v1.0.0-final`, and post-redeployment durable-data restart verification are explicitly queued for **`WP-14` ([Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70))** and are **not** claimed complete in `WP-13`.
 
 ---
 
@@ -60,6 +61,10 @@ To verify every feature added after Lab 6 without relying on developer self-chec
 
 ## 4. Summary & Honest Disclosure for Final Delivery Sign-Off
 
-* **Total UAT & Re-Test Cases Verified:** **14 / 14 `PASS`** (`6` reused Lab 6 baseline cases `UAT-S1-01`..`06` + `8` post-Lab-6 / Sprint 2–3 cross-teammate acceptance cases `UAT-L7-01`, `UAT-S2-01`..`04`, `UAT-S3-01`..`03`), **`0` `FAIL`**, **`0` `BLOCKED`**.
+* **Categorized Verification Breakdown (`14` Tracked Cases — Zero Overclaiming):**
+  * **Reused External Partner UAT Baseline (`[EXT-UAT]`, SingSlot Team, Lab 6):** `6 / 6` cases (`UAT-S1-01`..`UAT-S1-06`) passed on Sprint 1 baseline + `DEF-OUT-01` independent retest sign-off (`098c28f`).
+  * **Cross-Teammate Acceptance Re-Test (`[PEER-LIVE]` + PR Reviews on `v0.2.0-sprint2-rc` / `whatsss-00030-k42`):** `8 / 8` post-Lab-6 / Sprint 2–3 journeys (`UAT-L7-01`, `UAT-S2-01`..`04`, `UAT-S3-01`..`03`) verified by non-author teammates (with live Cloud Run screenshots `DEMO-LIVE-01..03` for `UAT-L7-01` and `UAT-S2-01..02` by `@Pilaiwan3492`, and PR reviews + Live PG16 E2E by `@Apichaya251400` for `UAT-S2-03..S3-03`).
+  * **Automated Live PostgreSQL 16 Corroboration (`[AUTO-PG16]`, `WP-13`, `d287a72`):** `TEST-FINAL-E2E-01` and `TEST-FINAL-SEC-01` (`47` backend security assertions) passed in CI ([Run `46922362574`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/46922362574) & [Run `46957855557`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/46957855557)).
+  * **Remaining Final Release Gate (`[PENDING-WP14]`):** Final `v1.0.0-final` tag promotion to `main`, Cloud Run deployment, and post-redeployment durable-data restart check (`UAT-S1-05` final re-confirmation) remain explicitly tracked in **`WP-14` ([Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70))** — **not** claimed complete in `WP-13`.
 * **Critical Defect Disposition:** `DEF-OUT-01` (Critical, Lab 6) remains verified resolved and regression-guarded not only on Sprint 1 endpoints (`roleGuard.test.ts`, `access.test.ts`) but across all mixed-case Sprint 2 and Sprint 3 financial endpoints (`/api/Accounts/`, `/api/Transactions/loan-given`, `/api/Transactions/:id/audit-history`, `/api/Reports/categories`) in `TEST-FINAL-SEC-01`.
-* **Disclosure on External vs. Cross-Teammate UAT Scope:** External Partner Team (SingSlot) independent testing occurred during Lab 6 (`UAT-S1-01`..`06` + `DEF-OUT-01` retest). Subsequent Lab 7, Sprint 2, and Sprint 3 journeys were acceptance-tested by the non-author teammate across peer-reviewed PRs (`PR #51`–`#66`), live Cloud Run demonstrations (`whatsss-00030-k42`), and Live PostgreSQL 16 E2E suites (`WP-13`), with final `v1.0.0-final` post-deployment restart verification scheduled in `WP-14` ([Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70)).
+* **Limitation Disclosed Plainly:** External independent partner UAT (`SingSlot` team) was performed during Lab 6 on Sprint 1 (`098c28f`) and was **not** re-run externally on Sprint 2–3; post-Lab-6 acceptance relies on non-author cross-teammate review/live verification (`[PEER-LIVE]`) plus automated Live PostgreSQL 16 E2E/access verification (`[AUTO-PG16]`).
