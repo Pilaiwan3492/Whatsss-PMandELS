@@ -619,6 +619,14 @@ describe('E2E Integration Test: Final Three-Sprint Release Journey & Access Matr
     expect(costMatch).not.toBeNull();
     expect(Number(costMatch![1])).toBeGreaterThanOrEqual(10);
 
+    // Seed positive balances on User A Checking and User B loan accounts so cross-tenant
+    // loan-recovery / loan-repayment attempts fail strictly on BR-01 ownership (404 NOT_FOUND)
+    // rather than zero-balance or insufficient-funds checks.
+    await prisma.account.update({
+      where: { id: userA.accounts!.checking.id },
+      data: { opening_balance: new Prisma.Decimal('5000.00') }
+    });
+
     // Seed real Sprint 2/3 records owned by User B so cross-tenant checks use real persisted UUIDs
     const userBLoanGiven = await prisma.account.create({
       data: {
@@ -627,7 +635,7 @@ describe('E2E Integration Test: Final Three-Sprint Release Journey & Access Matr
         normalized_name: 'user b friend loan',
         type: 'LOAN_GIVEN',
         subtype: 'DEFAULT',
-        opening_balance: new Prisma.Decimal('0.00')
+        opening_balance: new Prisma.Decimal('1000.00')
       }
     });
     const userBGenLoan = await prisma.account.create({
@@ -637,7 +645,7 @@ describe('E2E Integration Test: Final Three-Sprint Release Journey & Access Matr
         normalized_name: 'user b personal loan',
         type: 'LOAN_TAKEN',
         subtype: 'GENERAL_LOAN',
-        opening_balance: new Prisma.Decimal('0.00')
+        opening_balance: new Prisma.Decimal('1000.00')
       }
     });
     const userBExpenseRes = await request(app)
@@ -780,6 +788,21 @@ describe('E2E Integration Test: Final Three-Sprint Release Journey & Access Matr
     // -------------------------------------------------------------------------
     // 5. CROSS-USER TENANCY ISOLATION ACROSS ALL SPRINT 2–3 ENDPOINTS (404 BR-01)
     // -------------------------------------------------------------------------
+    const txCountBeforeCrossTenant = await prisma.transaction.count({
+      where: { user_id: { in: [userA.user.id, userB.user.id] } }
+    });
+    const allocCountBeforeCrossTenant = await prisma.allocationLine.count({
+      where: { transaction: { user_id: { in: [userA.user.id, userB.user.id] } } }
+    });
+    const userAAccountsBeforeRes = await request(app).get('/api/accounts').set('Cookie', userA.cookie);
+    const userBAccountsBeforeRes = await request(app).get('/api/accounts').set('Cookie', userB.cookie);
+    expect(userAAccountsBeforeRes.status).toBe(200);
+    expect(userBAccountsBeforeRes.status).toBe(200);
+    const snapshotBalances = (accounts: Array<{ id: string; current_balance: number }>) =>
+      Object.fromEntries(accounts.map((a) => [a.id, a.current_balance]));
+    const userABalancesBefore = snapshotBalances(userAAccountsBeforeRes.body.data.accounts);
+    const userBBalancesBefore = snapshotBalances(userBAccountsBeforeRes.body.data.accounts);
+
     const crossTenant404Checks: Array<{
       method: 'get' | 'post' | 'patch' | 'put';
       path: string;
@@ -812,6 +835,17 @@ describe('E2E Integration Test: Final Three-Sprint Release Journey & Access Matr
       },
       {
         method: 'post',
+        path: '/api/transactions/loan-recovery',
+        body: {
+          from_account_id: userBLoanGiven.id,
+          to_account_id: userA.accounts!.checking.id,
+          amount: '100.00',
+          transaction_date: '2026-11-16',
+          description: 'Cross-Tenant Loan Recovery'
+        }
+      },
+      {
+        method: 'post',
         path: '/api/transactions/loan-borrowing',
         body: {
           from_account_id: userBGenLoan.id,
@@ -819,6 +853,17 @@ describe('E2E Integration Test: Final Three-Sprint Release Journey & Access Matr
           amount: '100.00',
           transaction_date: '2026-11-16',
           description: 'Cross-Tenant Loan Borrowing'
+        }
+      },
+      {
+        method: 'post',
+        path: '/api/transactions/loan-repayment',
+        body: {
+          from_account_id: userA.accounts!.checking.id,
+          to_account_id: userBGenLoan.id,
+          amount: '100.00',
+          transaction_date: '2026-11-16',
+          description: 'Cross-Tenant Loan Repayment'
         }
       },
       { method: 'patch', path: `/api/transactions/${userBTxnId}/favorite`, body: { is_favorite: true } },
@@ -845,6 +890,23 @@ describe('E2E Integration Test: Final Three-Sprint Release Journey & Access Matr
       expect(res.status, `Cross-tenant ${check.method.toUpperCase()} ${check.path}`).toBe(404);
       expect(res.body.error.code).toBe('NOT_FOUND');
     }
+
+    // Confirm zero transactions/allocations were created and zero account balances changed across all 12 cross-tenant attempts
+    const txCountAfterCrossTenant = await prisma.transaction.count({
+      where: { user_id: { in: [userA.user.id, userB.user.id] } }
+    });
+    const allocCountAfterCrossTenant = await prisma.allocationLine.count({
+      where: { transaction: { user_id: { in: [userA.user.id, userB.user.id] } } }
+    });
+    expect(txCountAfterCrossTenant).toBe(txCountBeforeCrossTenant);
+    expect(allocCountAfterCrossTenant).toBe(allocCountBeforeCrossTenant);
+
+    const userAAccountsAfterRes = await request(app).get('/api/accounts').set('Cookie', userA.cookie);
+    const userBAccountsAfterRes = await request(app).get('/api/accounts').set('Cookie', userB.cookie);
+    expect(userAAccountsAfterRes.status).toBe(200);
+    expect(userBAccountsAfterRes.status).toBe(200);
+    expect(snapshotBalances(userAAccountsAfterRes.body.data.accounts)).toEqual(userABalancesBefore);
+    expect(snapshotBalances(userBAccountsAfterRes.body.data.accounts)).toEqual(userBBalancesBefore);
 
     // Cross-tenant search & category report return zero User B data
     const crossSearchRes = await request(app)
