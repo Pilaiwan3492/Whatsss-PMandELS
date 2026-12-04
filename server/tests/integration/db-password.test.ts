@@ -1,7 +1,10 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcrypt';
 import crypto from 'crypto';
+import request from 'supertest';
+import { app, sanitizeLogMessage } from '../../src/app.js';
+import { provisionAdmin } from '../../prisma/seed.js';
 
 /**
  * Integration Test: PostgreSQL Database-Backed Password Persistence Verification
@@ -215,6 +218,168 @@ describe('Integration Test: PostgreSQL Live Database Password Persistence (TEST-
       await prisma.$executeRawUnsafe(`REVOKE ALL PRIVILEGES ON SCHEMA public FROM "${roleName}"`).catch(() => {});
       await prisma.$executeRawUnsafe(`REVOKE ALL PRIVILEGES ON DATABASE "${dbName}" FROM "${roleName}"`).catch(() => {});
       await prisma.$executeRawUnsafe(`DROP ROLE IF EXISTS "${roleName}"`).catch(() => {});
+    }
+  });
+
+  it('TEST-AUTH-04-LOG: ensures Login (valid, invalid, unknown, disabled) and User Creation/Provisioning never write plaintext passwords or password_hash to logs (NFR-SEC-01)', async (ctx) => {
+    if (!isDbConnected) {
+      ctx.skip();
+      return;
+    }
+
+    const TRUSTED_ORIGIN = 'http://localhost:5173';
+    const tokenSuffix = crypto.randomBytes(6).toString('hex');
+    const uniqueUsername = `test_log_user_${tokenSuffix}`;
+    const sentinelPassword = `SentinelLoginPass!_${tokenSuffix}`;
+    const wrongSentinelPassword = `WrongLoginPass!_${tokenSuffix}`;
+    const unknownSentinelPassword = `UnknownLoginPass!_${tokenSuffix}`;
+    const adminSentinelPassword = `AdminProvisionPass!_${tokenSuffix}`;
+
+    const capturedLogs: string[] = [];
+    const recordArgs = (...args: unknown[]): void => {
+      capturedLogs.push(
+        args
+          .map((arg) => {
+            if (typeof arg === 'string') return arg;
+            try {
+              return JSON.stringify(arg);
+            } catch {
+              return String(arg);
+            }
+          })
+          .join(' ')
+      );
+    };
+
+    const origStdoutWrite = process.stdout.write.bind(process.stdout);
+    const origStderrWrite = process.stderr.write.bind(process.stderr);
+
+    const logSpy = vi.spyOn(console, 'log').mockImplementation((...args: unknown[]) => recordArgs(...args));
+    const infoSpy = vi.spyOn(console, 'info').mockImplementation((...args: unknown[]) => recordArgs(...args));
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation((...args: unknown[]) => recordArgs(...args));
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => recordArgs(...args));
+    const debugSpy = vi.spyOn(console, 'debug').mockImplementation((...args: unknown[]) => recordArgs(...args));
+    const stdoutSpy = vi.spyOn(process.stdout, 'write').mockImplementation(((chunk: any, ...args: any[]) => {
+      capturedLogs.push(String(chunk));
+      return origStdoutWrite(chunk, ...args);
+    }) as any);
+    const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(((chunk: any, ...args: any[]) => {
+      capturedLogs.push(String(chunk));
+      return origStderrWrite(chunk, ...args);
+    }) as any);
+
+    let createdUserId: string | null = null;
+    try {
+      // 1. User Creation in Live PostgreSQL 16
+      const sentinelHash = await bcrypt.hash(sentinelPassword, 10);
+      const createdUser = await prisma.user.create({
+        data: {
+          username: uniqueUsername,
+          email: `${uniqueUsername}@test.local`,
+          password_hash: sentinelHash,
+          role: 'USER',
+          is_active: true
+        }
+      });
+      createdUserId = createdUser.id;
+
+      // 2. Production Admin User Provisioning path (exercises real console.log in seed.ts)
+      const provisionClient = {
+        user: {
+          findFirst: vi.fn().mockResolvedValue(null),
+          findUnique: vi.fn().mockResolvedValue(null),
+          create: vi.fn().mockResolvedValue({ id: `prov-${tokenSuffix}` })
+        }
+      };
+      await provisionAdmin(provisionClient, adminSentinelPassword, `admin_${tokenSuffix}@whatsss.local`, 10);
+      expect(provisionClient.user.create).toHaveBeenCalledTimes(1);
+      const provisionedHash = provisionClient.user.create.mock.calls[0][0].data.password_hash;
+      expect(provisionedHash).toMatch(BCRYPT_REGEX);
+      expect(provisionedHash).not.toContain(adminSentinelPassword);
+
+      // 3. Real HTTP Login flows against Live PostgreSQL 16 (valid, wrong password, unknown user, disabled user)
+      const validRes = await request(app)
+        .post('/api/auth/login')
+        .set('Origin', TRUSTED_ORIGIN)
+        .set('Content-Type', 'application/json')
+        .send({ username: uniqueUsername, password: sentinelPassword });
+      expect(validRes.status).toBe(200);
+      expect(validRes.body.success).toBe(true);
+
+      const wrongRes = await request(app)
+        .post('/api/auth/login')
+        .set('Origin', TRUSTED_ORIGIN)
+        .set('Content-Type', 'application/json')
+        .send({ username: uniqueUsername, password: wrongSentinelPassword });
+      expect(wrongRes.status).toBe(401);
+      expect(wrongRes.body.error?.code).toBe('INVALID_CREDENTIALS');
+
+      const unknownRes = await request(app)
+        .post('/api/auth/login')
+        .set('Origin', TRUSTED_ORIGIN)
+        .set('Content-Type', 'application/json')
+        .send({ username: `nonexistent_${tokenSuffix}`, password: unknownSentinelPassword });
+      expect(unknownRes.status).toBe(401);
+      expect(unknownRes.body.error?.code).toBe('INVALID_CREDENTIALS');
+
+      await prisma.user.update({
+        where: { id: createdUser.id },
+        data: { is_active: false }
+      });
+
+      const disabledRes = await request(app)
+        .post('/api/auth/login')
+        .set('Origin', TRUSTED_ORIGIN)
+        .set('Content-Type', 'application/json')
+        .send({ username: uniqueUsername, password: sentinelPassword });
+      expect(disabledRes.status).toBe(403);
+      expect(disabledRes.body.error?.code).toBe('ACCOUNT_DISABLED');
+
+      // 4. Verify log sanitizer redacts inline password forms & URI credentials
+      const sanitizedSamples = [
+        sanitizeLogMessage(`login error password=${sentinelPassword}`),
+        sanitizeLogMessage(`db connect postgresql://whatsss:${sentinelPassword}@localhost:5432/whatsss`),
+        sanitizeLogMessage(`callback?password=${wrongSentinelPassword}&token=abc123`)
+      ];
+      for (const sample of sanitizedSamples) {
+        expect(sample).not.toContain(sentinelPassword);
+        expect(sample).not.toContain(wrongSentinelPassword);
+      }
+
+      // 5. Assert zero plaintext password or password_hash leakage across ALL captured logs & HTTP responses
+      const combinedLogs = capturedLogs.join('\n');
+      const combinedResponses = JSON.stringify([
+        { body: validRes.body, headers: validRes.headers },
+        { body: wrongRes.body, headers: wrongRes.headers },
+        { body: unknownRes.body, headers: unknownRes.headers },
+        { body: disabledRes.body, headers: disabledRes.headers }
+      ]);
+
+      const forbiddenSecrets = [
+        sentinelPassword,
+        wrongSentinelPassword,
+        unknownSentinelPassword,
+        adminSentinelPassword,
+        sentinelHash,
+        provisionedHash
+      ];
+
+      for (const secret of forbiddenSecrets) {
+        expect(combinedLogs).not.toContain(secret);
+        expect(combinedResponses).not.toContain(secret);
+      }
+    } finally {
+      logSpy.mockRestore();
+      infoSpy.mockRestore();
+      warnSpy.mockRestore();
+      errorSpy.mockRestore();
+      debugSpy.mockRestore();
+      stdoutSpy.mockRestore();
+      stderrSpy.mockRestore();
+
+      if (createdUserId) {
+        await prisma.user.delete({ where: { id: createdUserId } });
+      }
     }
   });
 });
