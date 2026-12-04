@@ -221,7 +221,7 @@ describe('Integration Test: PostgreSQL Live Database Password Persistence (TEST-
     }
   });
 
-  it('TEST-AUTH-04-LOG: ensures Login (valid, invalid, unknown, disabled) and User Creation/Provisioning never write plaintext passwords or password_hash to logs (NFR-SEC-01)', async (ctx) => {
+  it('TEST-AUTH-04-LOG: ensures live HTTP Login, Live PG16 provisionAdmin() (rolled-back tx), and test fixture creation never write plaintext passwords or password_hash to logs (NFR-SEC-01)', async (ctx) => {
     if (!isDbConnected) {
       ctx.skip();
       return;
@@ -234,6 +234,7 @@ describe('Integration Test: PostgreSQL Live Database Password Persistence (TEST-
     const wrongSentinelPassword = `WrongLoginPass!_${tokenSuffix}`;
     const unknownSentinelPassword = `UnknownLoginPass!_${tokenSuffix}`;
     const adminSentinelPassword = `AdminProvisionPass!_${tokenSuffix}`;
+    const adminRepeatPassword = `AdminRepeatPass!_${tokenSuffix}`;
 
     const capturedLogs: string[] = [];
     const recordArgs = (...args: unknown[]): void => {
@@ -270,7 +271,7 @@ describe('Integration Test: PostgreSQL Live Database Password Persistence (TEST-
 
     let createdUserId: string | null = null;
     try {
-      // 1. User Creation in Live PostgreSQL 16
+      // 1. Direct Live PG16 Test Fixture User Creation (Whatsss has no public user registration API)
       const sentinelHash = await bcrypt.hash(sentinelPassword, 10);
       const createdUser = await prisma.user.create({
         data: {
@@ -283,19 +284,47 @@ describe('Integration Test: PostgreSQL Live Database Password Persistence (TEST-
       });
       createdUserId = createdUser.id;
 
-      // 2. Production Admin User Provisioning path (exercises real console.log in seed.ts)
-      const provisionClient = {
-        user: {
-          findFirst: vi.fn().mockResolvedValue(null),
-          findUnique: vi.fn().mockResolvedValue(null),
-          create: vi.fn().mockResolvedValue({ id: `prov-${tokenSuffix}` })
+      // 2. Real Live PostgreSQL 16 Production Admin Provisioning (provisionAdmin inside atomically rolled-back tx)
+      //    Exercises both initial admin creation and idempotent existing-admin branches against real PostgreSQL
+      //    without mutating or leaking changes to seeded admin_demo or other concurrent test suites.
+      let provisionedHash = '';
+      const ROLLBACK_SENTINEL = 'ROLLBACK_PROVISION_ADMIN_LOG_TEST';
+      try {
+        await prisma.$transaction(
+          async (tx) => {
+            await tx.user.deleteMany({ where: { role: 'ADMIN' } });
+
+            await provisionAdmin(tx, adminSentinelPassword, `admin_${tokenSuffix}@whatsss.local`, 10);
+
+            const persistedAdmin = await tx.user.findUnique({ where: { username: 'admin' } });
+            expect(persistedAdmin).not.toBeNull();
+            if (!persistedAdmin) {
+              throw new Error('Expected provisionAdmin() to insert admin row in Live PostgreSQL 16');
+            }
+            expect(persistedAdmin.role).toBe('ADMIN');
+            expect(persistedAdmin.password_hash).toMatch(BCRYPT_REGEX);
+            expect(persistedAdmin.password_hash).not.toContain(adminSentinelPassword);
+            expect(await bcrypt.compare(adminSentinelPassword, persistedAdmin.password_hash)).toBe(true);
+            provisionedHash = persistedAdmin.password_hash;
+
+            // Exercise idempotent existing-admin branch as well
+            await provisionAdmin(tx, adminRepeatPassword, `admin_${tokenSuffix}@whatsss.local`, 10);
+
+            throw new Error(ROLLBACK_SENTINEL);
+          },
+          { maxWait: 10000, timeout: 15000 }
+        );
+      } catch (err: any) {
+        if (err?.message !== ROLLBACK_SENTINEL) {
+          throw err;
         }
-      };
-      await provisionAdmin(provisionClient, adminSentinelPassword, `admin_${tokenSuffix}@whatsss.local`, 10);
-      expect(provisionClient.user.create).toHaveBeenCalledTimes(1);
-      const provisionedHash = provisionClient.user.create.mock.calls[0][0].data.password_hash;
+      }
       expect(provisionedHash).toMatch(BCRYPT_REGEX);
-      expect(provisionedHash).not.toContain(adminSentinelPassword);
+
+      // Confirm rollback left seeded admin_demo completely intact in Live PostgreSQL 16
+      const intactAdminDemo = await prisma.user.findUnique({ where: { username: 'admin_demo' } });
+      expect(intactAdminDemo).not.toBeNull();
+      expect(intactAdminDemo?.role).toBe('ADMIN');
 
       // 3. Real HTTP Login flows against Live PostgreSQL 16 (valid, wrong password, unknown user, disabled user)
       const validRes = await request(app)
@@ -360,6 +389,7 @@ describe('Integration Test: PostgreSQL Live Database Password Persistence (TEST-
         wrongSentinelPassword,
         unknownSentinelPassword,
         adminSentinelPassword,
+        adminRepeatPassword,
         sentinelHash,
         provisionedHash
       ];
