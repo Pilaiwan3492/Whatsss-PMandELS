@@ -1,8 +1,9 @@
-# CPE 334 Final Project Delivery — Whatsss (`v1.0.0-final`)
+# CPE 334 Final Project Delivery — Whatsss (`v1.0.0-final` Preparation Draft)
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **Assessment:** Final Project Delivery (100 points / 10% of course grade) | **Due:** 13 December 2026, 23:59  
-> **Document Status:** `v0.9-prep` *(Pre-Release Preparation Draft — `Refs #70`. Final `v1.0.0-final` commit SHA, CI outputs, post-deploy persistence proof, embedded `PR #71` appendices, YouTube URL, and compiled PDF page numbers will be finalized after `PR #71` merges and `v1.0.0-final` deploys.)*
+> **Document Status:** `v0.9-prep` — **Pre-Release Preparation Draft (`WP-14`, `Refs #70` / `PR #72`)**  
+> *(This preparation draft does **not** represent completed final release, deployment, or acceptance. Final `v1.0.0-final` commit SHA, final CI outputs, Cloud Run redeployment & persistence verification, merged `PR #71` appendices, YouTube video link, and compiled PDF page numbers remain **PENDING**.)*
 
 ---
 
@@ -14,9 +15,10 @@
 | **Student 2** | Aphichaya Klinhual — Student ID: `67070503447` (`@Apichaya251400`) |
 | **Assigned Theme & Context** | Theme 7 — Personal Money and Expense Logging System (**Whatsss**) |
 | **Repository URL** | https://github.com/Pilaiwan3492/Whatsss-PMandELS |
-| **Submitted Tag & Commit (`main`)** | `v1.0.0-final` — `[PENDING: final main merge commit SHA after PR #71 & WP-14 release]` |
+| **Target Final Tag & Commit (`main`)** | `v1.0.0-final` — `[PENDING: final main merge commit SHA after PR #71 & WP-14 release]` |
+| **Latest Historical Deployed Release** | `v0.2.0-sprint2-rc` (`467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade`, Cloud Run `whatsss-00030-k42`) |
 | **Deployed Application URL** | https://whatsss-sipqw4logq-as.a.run.app |
-| **Deployed Cloud Run Version** | `[PENDING: Cloud Run revision ID, image digest & APP_COMMIT_SHA on v1.0.0-final]` |
+| **Target Final Cloud Run Version** | `[PENDING: Cloud Run revision ID, image digest & APP_COMMIT_SHA for v1.0.0-final]` |
 
 ---
 
@@ -24,10 +26,10 @@
 
 | Rubric Part | Points | Section / Included Artifacts | PDF Page Ref |
 |---|:---:|---|:---:|
-| **Part A — Final Working Product** | 35 | §1 Complete Product Feature Table (`F-01`..`F-19`) & Selected Live Program Demonstrations (Persistence, Rule Rejection, Backend Access Restrictions) | `[TBD]` |
+| **Part A — Final Working Product** | 35 | §1 Product Feature Table (`F-01`..`F-19`) & Final Live Program Demonstrations (Persistence, Rule Rejection, Backend Access Restrictions) | `[TBD]` |
 | **Part B — Engineering Process & Team Evidence** | 15 | §2 Three-Sprint Release & History Table, 2 Selected Issue/PR Chains (Sprint 2 & Sprint 3), TDD Red/Green Evidence, Contribution Table & AI-Use Declaration | `[TBD]` |
 | **Part C — Final Requirements & Verification Traceability** | 20 | §3 Verification Summary + Embedded Appendices A–E (Final SRS, Feature Inventory, System-Level SDS, Sprint 1–3 Feature Contracts/STS, Final Traceability Matrix) | `[TBD]` |
-| **Part D — Final QA & Product Definition of Done** | 20 | §4 Final Build/Test/CI Output, 2 Automated Test Excerpts, Independent UAT/Re-Test Summary, Defect & Technical Debt Register, Product DoD Review, GCP Deployment & Reproducible Setup Summary | `[TBD]` |
+| **Part D — Final QA & Product Definition of Done** | 20 | §4 Final Build/Test/CI Output, 2 Automated Test Excerpts, UAT/Re-Test Summary, Defect & Technical Debt Register, Product DoD Review, GCP Deployment & Reproducible Setup Summary | `[TBD]` |
 | **Part E — Demonstration Video** | 10 | §5 Video Title, YouTube Link (Anyone with Link, `<= 4 min`), Assessed Release & Timestamp Index | `[TBD]` |
 | **Total** | **100** | Self-contained Final Delivery PDF (`cpe334-final-project-delivery.pdf`) | — |
 
@@ -35,29 +37,29 @@
 
 ## 1. Part A — Final Working Product (35 Points)
 
-### 1.1 Complete Three-Sprint Product Completion Table (`F-01`..`F-19`)
+### 1.1 Product Feature Completion Table (`F-01`..`F-19`)
 
-| Feature ID | Feature Name | Sprint | Linked FR / BR | Status | Notes / Verification Reference |
-|---|---|:---:|---|:---:|---|
-| `F-01` | User Authentication (HttpOnly JWT Login/Logout/Session) | S1 | `FR-01`, `NFR-SEC-01`, `NFR-SEC-02` | **COMPLETE** | Verified on `v0.1.0-sprint1`, `v0.2.0-sprint2-rc`, `TEST-AUTH-04-LOG` (`PR #71`); final check on `v1.0.0-final` pending. |
-| `F-02` | Role-Based Access Control & Tenant Isolation (`401`/`403`/`404`) | S1 + Lab 6 | `FR-02`, `BR-01`, `BR-10`, `NFR-SEC-02` | **COMPLETE** | Hardened in Lab 6 (`DEF-OUT-01`, `PR #43`) and expanded in `TEST-FINAL-SEC-01` (`PR #71`). |
-| `F-03` | Five Account Types & Opening Balance | S1 | `FR-05`, `FR-06`, `BR-02` | **COMPLETE** | Opening balance excluded from Income/Expense summaries (`BR-02`). |
-| `F-04` | Income Transaction Processing | S1 | `FR-07`, `BR-03` | **COMPLETE** | Atomic balance update with row locking. |
-| `F-05` | Credit Card Purchase Transaction | S1 | `FR-08`, `BR-04` | **COMPLETE** | Increases `LOAN_TAKEN` (`CREDIT_CARD`) debt and expense summary. |
-| `F-06` | Multi-Line Split Allocation Engine | S1 | `FR-08`, `BR-05`, `BR-06` | **COMPLETE** | Enforces exact mathematical sum equality (`422` on mismatch). |
-| `F-07` | Credit Card Debt Repayment (`BR-07 v1.1`) | S1 + Lab 7 | `FR-09`, `BR-07`, `BR-08` | **COMPLETE** | Lab 7 `BR-07 v1.1`: min `100.00 THB` (unless full settlement), zero-debt guard, `500.00 THB` cash reserve; excluded from expense (`BR-08`). |
-| `F-08` | Financial Summaries & Transaction History | S1 | `FR-10`, `FR-11` | **COMPLETE** | Dashboard balances, income/expense totals, and chronological ledger. |
-| `F-09` | Golden Domain Journey UI | S1 | `FR-01`..`FR-11` | **COMPLETE** | End-to-end UI + API + PostgreSQL persistence verified (`DEMO-LIVE-01`). |
-| `F-10` | Custom Account Management (Create/Rename/List) | S2 | `FR-12`, `BR-02` | **COMPLETE** | Delivered in `WP-08` (`PR #62`). |
-| `F-11` | Internal Cash Transfer | S2 | `FR-13`, `BR-08` | **COMPLETE** | Atomic transfer between `CASH` accounts; excluded from income/expense (`WP-08`, `PR #62`). |
-| `F-12` | Peer Lending (`LOAN_GIVEN`) & Loan Recovery | S2 | `FR-14`, `BR-08`, `BR-09` | **COMPLETE** | Delivered in `WP-09` (`PR #65`); guards overpayment and archived accounts. |
-| `F-13` | General Borrowing (`LOAN_TAKEN` / `GENERAL_LOAN`) & Repayment | S2 | `FR-15`, `BR-08`, `BR-09` | **COMPLETE** | Subtype separation from `CREDIT_CARD` (`WP-09`, `PR #65`). |
-| `F-14` | Favorite & Duplicate Transactions | S2 | `FR-16` | **COMPLETE** | Toggle favorite and clone transaction with `is_favorite = false` (`WP-10`, `PR #63`). |
-| `F-15` | Multi-Criteria Search & Filtering | S2 | `FR-17` | **COMPLETE** | Filter by text, account, type, date range, and favorites (`WP-10`, `PR #63`). |
-| `F-16` | Atomic Transaction Corrections | S2 | `FR-18`, `BR-06` | **COMPLETE** | Reverses prior balances and applies updated amounts/allocations atomically (`WP-11`, `PR #64`). |
-| `F-17` | Category Spending Breakdown Reports | S3 | `FR-20`, `BR-08` | **COMPLETE** | Date-filtered category totals & percentages excluding repayments/transfers/loans (`WP-12`, `PR #66`). |
-| `F-18` | Immutable Audit History & Zero-Balance Account Archival | S3 | `FR-19`, `FR-21` | **COMPLETE** | Before/after correction snapshots; blocks archiving non-zero balance accounts (`WP-12`, `PR #66`). |
-| `F-19` | Admin User Directory & Account Governance | S2 | `FR-03`, `FR-04`, `BR-10` | **COMPLETE** | Non-financial user directory, enable/disable user, self-disable guard (`WP-11`, `PR #64`). |
+| Feature ID | Feature Name | Sprint | Linked FR / BR | Historical Status (`v0.2.0-sprint2-rc`) | Final Release Status (`v1.0.0-final`) |
+|---|---|:---:|---|---|---|
+| `F-01` | User Authentication (HttpOnly JWT Login/Logout/Session) | S1 | `FR-01`, `NFR-SEC-01`, `NFR-SEC-02` | Implemented & deployed (`v0.1.0-sprint1`, `v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** (`PR #71` `TEST-AUTH-04-LOG` pre-final green) |
+| `F-02` | Role-Based Access Control & Tenant Isolation (`401`/`403`/`404`) | S1 + Lab 6 | `FR-02`, `BR-01`, `BR-10`, `NFR-SEC-02` | Implemented & hardened (`DEF-OUT-01` `098c28f`, `v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** (`PR #71` `TEST-FINAL-SEC-01` pre-final green) |
+| `F-03` | Five Account Types & Opening Balance | S1 | `FR-05`, `FR-06`, `BR-02` | Implemented & deployed (`v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-04` | Income Transaction Processing | S1 | `FR-07`, `BR-03` | Implemented & deployed (`v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-05` | Credit Card Purchase Transaction | S1 | `FR-08`, `BR-04` | Implemented & deployed (`v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-06` | Multi-Line Split Allocation Engine | S1 | `FR-08`, `BR-05`, `BR-06` | Implemented & deployed (`v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-07` | Credit Card Debt Repayment (`BR-07 v1.1`) | S1 + Lab 7 | `FR-09`, `BR-07`, `BR-08` | Implemented & deployed (`9054b45`, `v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-08` | Financial Summaries & Transaction History | S1 | `FR-10`, `FR-11` | Implemented & deployed (`v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-09` | Golden Domain Journey UI | S1 | `FR-01`..`FR-11` | Implemented & deployed (`v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-10` | Custom Account Management (Create/Rename/List) | S2 | `FR-12`, `BR-02` | Implemented & deployed (`WP-08`, `v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-11` | Internal Cash Transfer | S2 | `FR-13`, `BR-08` | Implemented & deployed (`WP-08`, `v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-12` | Peer Lending (`LOAN_GIVEN`) & Loan Recovery | S2 | `FR-14`, `BR-08`, `BR-09` | Implemented & deployed (`WP-09`, `v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-13` | General Borrowing (`LOAN_TAKEN` / `GENERAL_LOAN`) & Repayment | S2 | `FR-15`, `BR-08`, `BR-09` | Implemented & deployed (`WP-09`, `v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-14` | Favorite & Duplicate Transactions | S2 | `FR-16` | Implemented & deployed (`WP-10`, `v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-15` | Multi-Criteria Search & Filtering | S2 | `FR-17` | Implemented & deployed (`WP-10`, `v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-16` | Atomic Transaction Corrections | S2 | `FR-18`, `BR-06` | Implemented & deployed (`WP-11`, `v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-17` | Category Spending Breakdown Reports | S3 | `FR-20`, `BR-08` | Implemented & deployed (`WP-12`, `v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-18` | Immutable Audit History & Zero-Balance Account Archival | S3 | `FR-19`, `FR-21` | Implemented & deployed (`WP-12`, `v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
+| `F-19` | Admin User Directory & Account Governance | S2 | `FR-03`, `FR-04`, `BR-10` | Implemented & deployed (`WP-11`, `v0.2.0-sprint2-rc`) | **Pending `v1.0.0-final` CI & deploy** |
 
 > **Honest Non-Baseline / Pending NFR Disclosure:**
 > * `NFR-DATA-02` (Automated Backup / PITR Proposal): **`INCOMPLETE`** (Proposal Pending Approval — never merged into `NFR-DATA-01`).
@@ -76,15 +78,15 @@
 
 ### 2.1 Three-Sprint Release & History Table
 
-| Milestone / Release | Date | Branch / PR Chain | Tag / Main Commit | Key Engineering Outcome |
+| Milestone / Release | Date | Branch / PR Chain | Tag / Main Commit | Status & Key Engineering Outcome |
 |---|---|---|---:|---|
-| **Deliverable 1 Baseline** | 2026-11-06 | `docs/sprint-1-baseline` → `sprint-1` ([PR #1](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/1)) | `bd81ca6` | Frozen SRS, Feature Inventory (`F-01`..`F-19`), System SDS, Sprint 1 Contracts & STS before code. |
-| **Sprint 1 Release** | 2026-11-10 | `WP-01`..`WP-06` ([PR #8](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/8)–[#13](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/13)) → `main` ([PR #14](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/14)) | `v0.1.0-sprint1` (`f84e7b1`) | Working vertical slice (`F-01`..`F-09`) with auth, RBAC, PostgreSQL persistence, and automated tests. |
-| **Lab 5 Cloud & CI/CD** | 2026-11-13 – 2026-11-14 | [PR #24](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/24)–[#28](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/28), [#30](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/30)–[#36](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/36) → `main` | `ba2f9dd` | Single-container Dockerfile, `docker-compose.yml` (C-03), GitHub Actions CI (`ci.yml`) & Cloud Run CD (`deploy.yml`), persistence C-05/C-06. |
-| **Lab 6 Independent UAT & Fix** | 2026-11-21 – 2026-11-22 | [PR #39](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/39)–[#46](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/46) → `main` ([PR #44](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/44)) | `098c28f` / `69e6ac5` | Partner UAT (`SingSlot`), TDD Red/Green fix for `DEF-OUT-01` (case-insensitive `roleGuard`), retest sign-off. |
-| **Lab 7 Maintenance (`BR-07 v1.1`)** | 2026-11-25 – 2026-11-26 | Contract [PR #51](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/51) → Backend [PR #52](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/52) → UI [PR #53](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/53) → `main` ([PR #54](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/54)) | `9054b45` | Contract-first change to `F-07`/`BR-07 v1.1` with RED/GREEN TDD (`1bf411d` → `aab601d`) and Cloud Run redeploy. |
-| **Deliverable 2 (`WP-07`..`WP-12`)** | 2026-11-26 – 2026-11-28 | Contracts [PR #61](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/61) → Features [PR #62](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/62)–[#66](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/66) → `main` ([PR #67](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/67), [#68](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/68)) | `v0.2.0-sprint2-rc` (`467eb4c` / `69c0086`) | Complete Sprint 2 & 3 feature implementation (`F-10`..`F-19`), `548/548` backend + `104/104` frontend tests, Cloud Run Deploy #13 (`whatsss-00030-k42`). |
-| **Final Delivery (`WP-13` & `WP-14`)** | `[PENDING]` | `WP-13` ([Issue #69](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/69) / [PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71)) + `WP-14` ([Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70)) → `staging-lab5` → `main` | `v1.0.0-final` `[PENDING]` | Final cross-sprint E2E/security/password-log suite, UAT/re-test reconciliation, durable redeploy verification, Final PDF & Demo Video. |
+| **Deliverable 1 Baseline** | 2026-11-06 | `docs/sprint-1-baseline` → `sprint-1` ([PR #1](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/1)) | `bd81ca6` | **Historical:** Frozen SRS, Feature Inventory (`F-01`..`F-19`), System SDS, Sprint 1 Contracts & STS before code. |
+| **Sprint 1 Release** | 2026-11-10 | `WP-01`..`WP-06` ([PR #8](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/8)–[#13](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/13)) → `main` ([PR #14](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/14)) | `v0.1.0-sprint1` (`f84e7b1`) | **Historical:** Working vertical slice (`F-01`..`F-09`) with auth, RBAC, PostgreSQL persistence, and automated tests. |
+| **Lab 5 Cloud & CI/CD** | 2026-11-13 – 2026-11-14 | [PR #24](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/24)–[#28](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/28), [#30](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/30)–[#36](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/36) → `main` | `ba2f9dd` | **Historical:** Single-container Dockerfile, `docker-compose.yml` (C-03), GitHub Actions CI (`ci.yml`) & Cloud Run CD (`deploy.yml`), persistence C-05/C-06. |
+| **Lab 6 Independent UAT & Fix** | 2026-11-21 – 2026-11-22 | [PR #39](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/39)–[#46](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/46) → `main` ([PR #44](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/44)) | `098c28f` / `69e6ac5` | **Historical:** Partner UAT (`SingSlot`), TDD Red/Green fix for `DEF-OUT-01` (case-insensitive `roleGuard` URL path), retest sign-off. |
+| **Lab 7 Maintenance (`BR-07 v1.1`)** | 2026-11-25 – 2026-11-26 | Contract [PR #51](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/51) → Backend [PR #52](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/52) → UI [PR #53](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/53) → `main` ([PR #54](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/54)) | `9054b45` | **Historical:** Contract-first change to `F-07`/`BR-07 v1.1` with RED/GREEN TDD (`1bf411d` → `aab601d`) and Cloud Run redeploy. |
+| **Deliverable 2 (`WP-07`..`WP-12`)** | 2026-11-26 – 2026-11-28 | Contracts [PR #61](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/61) → Features [PR #62](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/62)–[#66](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/66) → `main` ([PR #67](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/67), [#68](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/68)) | `v0.2.0-sprint2-rc` (`467eb4c` / `69c0086`) | **Historical (Latest Deployed):** Sprint 2 & 3 feature implementation (`F-10`..`F-19`), `548/548` backend + `104/104` frontend tests, Cloud Run Deploy #13 (`whatsss-00030-k42`). |
+| **Target Final Delivery (`WP-13` & `WP-14`)** | `PENDING` | `WP-13` ([PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71) open) + `WP-14` ([PR #72](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/72) open prep) → `staging-lab5` → `main` | `v1.0.0-final` `[PENDING]` | **Pending:** Merge `PR #71` & `PR #72`, promote `staging-lab5` → `main`, run final CI, deploy `v1.0.0-final` to Cloud Run, verify post-restart persistence, record demo video & compile final PDF. |
 
 ---
 
@@ -110,7 +112,7 @@
 * **Contracts Before Code:** Established in [PR #61](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/61) (`docs/sprints/sprint-3/feature-contracts.md`) before implementation.
 * **Branch & Roles:** `feat/sprint3-reports-audit-archival` → `staging-lab5` | **Author:** `@Pilaiwan3492` | **Reviewer:** `@Apichaya251400`
 * **Timeline & Commits (`2026-11-27` – `2026-11-28`):**
-  1. `a40010d`: Implemented `F-17` (`GET /api/reports/spending-by-category`) and `F-18` (`GET /api/transactions/:id/audit`, `PATCH /api/accounts/:id/archive`, `unarchive`).
+  1. `a40010d`: Implemented `F-17` (`GET /api/reports/categories`) and `F-18` (`GET /api/transactions/:id/audit-history`, `PATCH /api/accounts/:id/archive`).
   2. `c0f3e74`, `43020e1`, `0c12e9b`: Aligned Live PG16 fixtures and preserved audit-logged rows during test cleanup.
   3. `07d8734`, `f3df5d0`: Added concurrency coverage (`F-14` vs `F-16`) and archived-account coverage on `loan-recovery` and `loan-repayment` (`TEST-AUDIT-03`).
   4. **Substantive Review Fixes (`590b1ad`, `e23416a`):** Resolved `@Apichaya251400`'s review findings: `BIGINT` string serialization, UI race/error handling, immutable snapshot allocations, rounding tests, and clearing stale category report state on failed date-filter requests (`TEST-UI-REP-CAT-04` in `55fe673`).
@@ -122,101 +124,192 @@
 
 ### 2.4 Meaningful TDD (Red/Green) Evidence Summary
 
-| Defect / Rule Change | Branch / PR | RED Commit (Failing Test First) | GREEN Commit (Implementation Passing) | Verified Release |
+| Defect / Rule Change | Branch / PR | RED Verification (Failing Test Against Defective/Pre-Change Code) | GREEN Implementation & Passing Verification | Verified Release |
 |---|---|---|---|---|
-| **Lab 6 `DEF-OUT-01`:** Mixed-case `ADMIN` (`"admin"`, `"Admin"`) bypassing `roleGuard` (`BR-10`) | [PR #43](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/43) | `2468087` (failing regression test demonstrating mixed-case `roleGuard` bypass before normalization) | `2468087` → `4d7fc34` (`roleGuard` normalizes `req.user.role.toUpperCase()`, `TEST-ACCESS-02` green) | `098c28f` (Lab 6 `main` deploy) |
-| **Lab 7 `BR-07 v1.1`:** Min `100.00 THB` repayment (unless full settlement), zero-debt guard, `500.00 THB` cash reserve | [PR #52](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/52) | `1bf411d` (`test(lab7): add failing RED tests TEST-REPAY-07..16 for BR-07 v1.1`) | `aab601d` (`feat(lab7): implement BR-07 v1.1 min repayment, zero-debt, and cash reserve rules`) + `dfbb983` (Live PG16 `LIVE-01..09`) | `9054b45` (Lab 7 `main` deploy) |
+| **Lab 6 `DEF-OUT-01`:** Case-sensitive URL path bypass in `server/src/middlewares/roleGuard.ts` (allowing `/api/Accounts`, `/API/ACCOUNTS` to bypass `BR-10`) | [PR #43](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/43) | **Defective baseline:** `d5202f8` (`roleGuard.ts` without `.toLowerCase()`). File-scoped checkout of `roleGuard.ts` from `d5202f8` failed `server/tests/unit/roleGuard.test.ts` (`DEF-OUT-01 Regression`, `1 failed \| 3 passed`; screenshot `EVD-PARTD-01` in `docs/labs/lab-06/defect-resolution.md`). | **Combined test + fix commit:** `2468087` (`fix(lab-06): resolve DEF-OUT-01 case-insensitive roleGuard bypass with RED-GREEN regression tests (#37)`), restoring `roleGuard.ts` at `2468087` (`4/4` unit + `access.test.ts` HTTP integration; `EVD-PARTD-02`); merged in `4d7fc34`. | `098c28f` ([PR #44](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/44), Lab 6 `main` deploy) |
+| **Lab 7 `BR-07 v1.1`:** Min `100.00 THB` repayment (unless full settlement), zero-debt guard, `500.00 THB` cash reserve | [PR #52](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/52) | **RED commit:** `1bf411d` (`test(lab7): add failing RED tests TEST-REPAY-07..16 for BR-07 v1.1`). | **GREEN commit:** `aab601d` (`feat(lab7): implement BR-07 v1.1 min repayment, zero-debt, and cash reserve rules`) + `dfbb983` (Live PG16 `LIVE-01..09`); merged in `7700cba`. | `9054b45` ([PR #54](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/54), Lab 7 `main` deploy) |
 
 ### 2.5 Team Contributions & AI-Use Declaration
-* Full dual-student contribution and reciprocal review log: [`docs/contribution-log.md`](../contribution-log.md) *(embedded in final PDF)*.
-* Full AI-use declaration and human oversight record: [`docs/ai-use-declaration.md`](../ai-use-declaration.md) *(embedded in final PDF)*.
+* Full dual-student contribution and reciprocal review log: [`docs/contribution-log.md`](../contribution-log.md) *(to be embedded in final PDF)*.
+* Full AI-use declaration and human oversight record: [`docs/ai-use-declaration.md`](../ai-use-declaration.md) *(to be embedded in final PDF; pending teammate confirmation on PR #72)*.
 
 ---
 
 ## 3. Part C — Final Requirements & Verification Traceability (20 Points)
 
-`[PENDING: After PR #71 merges to staging-lab5 and v1.0.0-final is tagged on main, embed the complete synchronized source documents directly as Appendices A–E in this self-contained PDF with internal page references:]`
+`[PENDING: PR #71 (WP-13) is currently open and pending peer review & merge. Once PR #71 merges to staging-lab5 and v1.0.0-final is tagged on main, embed the complete synchronized source documents from the final main commit directly as Appendices A–E in the self-contained PDF with internal page references:]`
 
-* **Appendix A:** Complete Final SRS (`docs/srs.md`) — `[TBD Page]`
-* **Appendix B:** Complete Feature Inventory (`docs/features.md`) — `[TBD Page]`
-* **Appendix C:** System-Level SDS (`docs/system-sds.md`) — `[TBD Page]`
-* **Appendix D:** Sprint 1–3 Feature Contracts & Software Test Specifications (`docs/sprints/sprint-1/feature-contracts.md`, `docs/sprints/sprint-2/feature-contracts.md`, `docs/sprints/sprint-3/feature-contracts.md`, `docs/sprints/sprint-1/test-specification.md`, `docs/sprints/sprint-2/test-specification.md`) — `[TBD Page]`
-* **Appendix E:** Final Requirement-to-Verification Traceability Matrix (`docs/traceability.md`) — `[TBD Page]`
+* **Appendix A:** Complete Final SRS (`docs/srs.md` — updated on `PR #71`, pending merge) — `[TBD Page]`
+* **Appendix B:** Complete Feature Inventory (`docs/features.md` — updated on `PR #71`, pending merge) — `[TBD Page]`
+* **Appendix C:** System-Level SDS (`docs/system-sds.md` — updated on `PR #71`, pending merge) — `[TBD Page]`
+* **Appendix D:** Sprint 1–3 Feature Contracts & Software Test Specifications (`[TBD Page]`):
+  * [`docs/sprints/sprint-1/feature-contracts.md`](../sprints/sprint-1/feature-contracts.md) & [`docs/sprints/sprint-1/test-specification.md`](../sprints/sprint-1/test-specification.md)
+  * [`docs/sprints/sprint-2/feature-contracts.md`](../sprints/sprint-2/feature-contracts.md) & [`docs/sprints/sprint-2/test-specification.md`](../sprints/sprint-2/test-specification.md) *(updated on `PR #71`, pending merge)*
+  * [`docs/sprints/sprint-3/feature-contracts.md`](../sprints/sprint-3/feature-contracts.md) *(updated on `PR #71`, pending merge)* & [`docs/sprints/sprint-3/test-specification.md`](../sprints/sprint-3/test-specification.md)
+* **Appendix E:** Final Requirement-to-Verification Traceability Matrix (`docs/traceability.md` — updated on `PR #71`, pending merge) — `[TBD Page]`
 
 ---
 
 ## 4. Part D — Final QA & Product Definition of Done (20 Points)
 
-### 4.1 Final Automated Build, Test & CI Verification
-`[PENDING: Populate with exact commands, final main commit SHA (v1.0.0-final), and CI run outputs (pass/fail/skip counts for backend unit/integration/Live PG16 and frontend Vitest) after PR #71 merges and v1.0.0-final is released.]`
+### 4.1 Pre-Final Automated Build, Test & CI Verification (vs. Pending `v1.0.0-final`)
 
-### 4.2 Two Selected Automated Test Excerpts
-`[PENDING: Embed two short actual automated test excerpts with setup, assertions, and final CI execution output from v1.0.0-final:]`
-1. **Excerpt 1 (Domain / Cross-Feature Rule):** `TEST-FINAL-E2E-01` (or `BR-07 v1.1` / `BR-06` split allocation rule) from `server/tests/e2e/final-release-journey.test.ts`.
-2. **Excerpt 2 (Backend Access & Ownership Restriction):** `TEST-FINAL-SEC-01` (`401`/`403`/`404` matrix including mixed-case `ADMIN` `DEF-OUT-01` and cross-tenant loan endpoints) from `server/tests/e2e/final-release-journey.test.ts`.
+> **Important Evidence Distinction:** The results below are **historical (`v0.2.0-sprint2-rc`)** and **pre-final (`WP-13` on open `PR #71`)**. They do **not** replace the mandatory final CI run on the `v1.0.0-final` commit on `main`.
 
-### 4.3 Independent UAT & Re-Test Summary
-`[PENDING: Link and summarize docs/sprints/sprint-3/final-uat-and-retest.md once PR #71 merges — strictly separating Lab 6 External Partner UAT (SingSlot, UAT-S1-01..06), Non-Author Cloud Run Verification, Peer PR Reviews, and Automated Live PG16 Regression.]`
+| Scope / Milestone | Commit SHA / Branch | GitHub Actions CI Run(s) | Verified Counts & Scope | Classification |
+|---|---|---|---|---|
+| **Historical Release (`v0.2.0-sprint2-rc`)** | `467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade` (`main`) | [Main CI #315 (`46151836583`)](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/46151836583) | `548/548` backend (incl. Live PG16), `104/104` frontend, `0` failed, `0` skipped; Docker & C-03 passed | **Historical Baseline** (`v0.2.0-sprint2-rc`) |
+| **`WP-13` Pre-Final Implementation (`PR #71`)** | `12ca0a3c4f6b08509bdaf1f3a9789b13d444a41d` (`feat/final-verification-and-traceability`) | [CI `47379324565`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47379324565) & [C-01 `47379335229`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47379335229) | **`551/551` backend (`43` files, `93` Live PG16 tests), `104/104` frontend (`10` files), `0` failed, `0` skipped**; Security matrix `53` checks (`51` HTTP + `2` privacy/hashing); Password-log integration (`db-password.test.ts`): `4/4` | **Pre-Final Evidence** *(Pending `PR #71` merge)* |
+| **`WP-13` Latest Doc Sync (`PR #71`)** | `d9b5502fd7a2c65249ddd6cd0afc0b8006edb1a2` (`feat/final-verification-and-traceability`) | [CI `47395499722`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47395499722) & [C-01 `47395507293`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47395507293) | All 6 CI & Docker checks passed (`completed / success`) | **Pre-Final Evidence** *(Pending `PR #71` merge)* |
+| **Final Release (`v1.0.0-final`)** | `[PENDING: main merge SHA]` | `[PENDING: Main CI & Deploy runs]` | Full backend + frontend + Live PG16 + Docker + C-03 on final `main` commit | **PENDING `v1.0.0-final`** |
+
+### 4.2 Two Selected Automated Test Excerpts (`PR #71` Pre-Final Suite — Final `v1.0.0-final` Run Pending)
+
+> **Source Notice:** The verbatim excerpts below are taken from `server/tests/e2e/final-release-journey.test.ts` on `PR #71` (`12ca0a3` / `d9b5502`, verified in CI [`47379324565`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47379324565)). After `PR #71` merges and `v1.0.0-final` is tagged, their execution output will be re-anchored to the final `main` CI run.
+
+#### Excerpt 1 — Domain & Cross-Feature Rule (`TEST-FINAL-E2E-01`: `BR-06` Split Balance & `BR-07 v1.1` Min Repayment Floor)
+```ts
+    // F-05 & F-06 Negative (BR-06): Unbalanced split rejected
+    const badSplitRes = await request(app)
+      .post('/api/transactions/expense')
+      .set('Origin', TRUSTED_ORIGIN)
+      .set('Content-Type', 'application/json')
+      .set('Cookie', tenant.cookie)
+      .send({
+        primary_account_id: accounts.cc.id,
+        total_amount: '3000.00',
+        transaction_date: '2026-11-03',
+        description: 'Unbalanced Split Attempt',
+        allocations: [
+          { target_account_id: accounts.dining.id, amount: '1000.00' },
+          { target_account_id: accounts.grocery.id, amount: '1500.00' }
+        ]
+      });
+    expect(badSplitRes.status).toBe(422);
+    expect(badSplitRes.body.error.code).toBe('ALLOCATION_SUM_MISMATCH');
+
+    // F-07 Negative (Lab 7 BR-07 v1.1): Partial repayment 200.00 < 500.00 minimum floor rejected
+    const badRepayRes = await request(app)
+      .post('/api/transactions/repayment')
+      .set('Origin', TRUSTED_ORIGIN)
+      .set('Content-Type', 'application/json')
+      .set('Cookie', tenant.cookie)
+      .send({
+        from_account_id: accounts.checking.id,
+        to_account_id: accounts.cc.id,
+        amount: '200.00',
+        transaction_date: '2026-11-04',
+        description: 'Below Floor Attempt'
+      });
+    expect(badRepayRes.status).toBe(422);
+    expect(badRepayRes.body.error.code).toBe('MIN_REPAYMENT_NOT_MET');
+```
+
+#### Excerpt 2 — Backend Access & Role Protection (`TEST-FINAL-SEC-01`: `BR-10` `ADMIN` Financial Privacy incl. `DEF-OUT-01` & `F-19` `USER` Guard)
+```ts
+    // 2. ADMIN FINANCIAL PRIVACY MATRIX (403 BR-10, incl. DEF-OUT-01 mixed-case)
+    const adminForbiddenFinancialChecks: Array<{
+      method: 'get' | 'post' | 'patch' | 'put';
+      path: string;
+      body?: object;
+    }> = [
+      { method: 'get', path: '/api/accounts' },
+      { method: 'get', path: '/api/Accounts/' },
+      { method: 'post', path: '/api/transactions/transfer', body: {} },
+      { method: 'post', path: '/api/Transactions/loan-given', body: {} },
+      { method: 'post', path: '/api/transactions/loan-recovery', body: {} },
+      { method: 'post', path: '/api/transactions/loan-borrowing', body: {} },
+      { method: 'post', path: '/api/transactions/loan-repayment', body: {} },
+      { method: 'get', path: `/api/Transactions/${userBTxnId}/audit-history` },
+      { method: 'get', path: '/api/Reports/categories' }
+    ];
+
+    for (const check of adminForbiddenFinancialChecks) {
+      let req = request(app)[check.method](check.path).set('Origin', TRUSTED_ORIGIN).set('Cookie', admin.cookie);
+      if (check.body !== undefined) {
+        req = req.set('Content-Type', 'application/json').send(check.body);
+      }
+      const res = await req;
+      expect(res.status, `Admin ${check.method.toUpperCase()} ${check.path}`).toBe(403);
+      expect(res.body.error.code).toBe('ADMIN_FINANCIAL_ACCESS_FORBIDDEN');
+    }
+
+    // 3. STANDARD USER BARRED FROM ADMIN ENDPOINTS (403 ADMIN_ONLY_ENDPOINT)
+    const userAdminGetRes = await request(app).get('/api/admin/users').set('Cookie', userA.cookie);
+    expect(userAdminGetRes.status).toBe(403);
+    expect(userAdminGetRes.body.error.code).toBe('ADMIN_ONLY_ENDPOINT');
+```
+
+### 4.3 Independent UAT & Re-Test Summary (Strictly Separated by Authority)
+
+| Authority Category | Tester(s) | Environment & Version | Scope & Result | Final `v1.0.0-final` Status |
+|---|---|---|---|---|
+| **External Partner UAT (`[EXT-UAT]`)** | SingSlot Partner Team (`@lephirada`, `@Phenwatsa`) | Cloud Run `whatsss-00020-65k` (`ba2f9dd`) → Retest `098c28f` | `6/6` Sprint 1 cases (`UAT-S1-01`..`06`) passed after `DEF-OUT-01` retest sign-off ([Issue #38](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/38)). Not re-run externally on Sprint 2–3. | Historical baseline |
+| **Non-Author Live Cloud Run UAT (`[PEER-LIVE]`)** | `@Pilaiwan3492` on `@Apichaya251400`'s features (`PEER-LIVE-01`..`03`); `@Apichaya251400` on `@Pilaiwan3492`'s features (`PEER-LIVE-04`..`09`) | Live Cloud Run **`whatsss-00030-k42` (`467eb4c`, `v0.2.0-sprint2-rc`)** | `9/9` non-author live cases covering `F-07` FE + `F-10`..`F-19` + `BR-10` passed on `whatsss-00030-k42` (recorded in `docs/sprints/sprint-3/final-uat-and-retest.md` on `PR #71`). | Historical RC (`whatsss-00030-k42`); **`v1.0.0-final` acceptance pending** |
+| **Non-Author Peer PR Reviews (`[PEER-PR]`)** | Reciprocal teammate reviews on GitHub | GitHub PRs `#51`–`#53`, `#62`–`#66`, `#71`, `#72` | `PEER-PR-01`..`04` (`PASS`); `PEER-PR-05` (`PR #71`) & `PR #72` (`INCOMPLETE` pending approval & merge). | **In Progress** |
+| **Automated Live PG16 Regression (`[AUTO-PG16]`)** | CI Runner (not Independent UAT) | GitHub Actions `whatsss_test` (`12ca0a3` / `d9b5502`) | `551/551` backend (`93` Live PG16) + `104/104` frontend on `PR #71` (pre-final). | **Pending `PR #71` merge & `v1.0.0-final` CI** |
 
 ### 4.4 Final Defect Status, Known Limitations & Technical Debt Register
 
-#### A. Defect Register (Resolved & Verified)
+#### A. Defect Register (Historical Resolution vs. Final-Release Re-Verification)
 
-| Defect ID | Severity | Affected Feature / Behavior | Root Cause & Fix | Fix / Re-Test Version | Status |
+| Defect ID | Severity | Affected Feature / Behavior | Root Cause & Historical Fix | Historical Fix Version | Final `v1.0.0-final` Re-Verification |
 |---|:---:|---|---|---|---|
-| `DEF-OUT-01` | **High (Security)** | `F-02` / `BR-10`: Mixed-case `ADMIN` role strings (`"admin"`, `"Admin"`) could bypass strict uppercase comparison in `roleGuard`. | Normalized `req.user.role.toUpperCase()` in `roleGuard` with RED/GREEN regression tests ([PR #43](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/43), `4d7fc34`). | Fixed `098c28f`; re-verified in `TEST-FINAL-SEC-01` (`PR #71`) & `[PENDING v1.0.0-final]` | **Closed / Verified** |
-| `DEF-OUT-02` | **Low (Contract)** | `F-01` / `AC-01-5`: Logout response contract clarification and session invalidation test coverage. | Aligned contract & added regression assertions in [PR #43](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/43) (`803d9bd`, `a507508`). | Fixed `098c28f`; re-verified on `v0.2.0-sprint2-rc` & `[PENDING v1.0.0-final]` | **Closed / Verified** |
-| `DEF-S3-01` | **Medium (Correctness)** | `F-17` / `F-18`: `BIGINT` aggregate serialization, stale category report remaining visible after failed date-filter request, and allocation snapshot fidelity (`PR #66` review). | Fixed in `590b1ad` and `e23416a`; added `TEST-UI-REP-CAT-04` (`55fe673`). | Fixed `5c687a6` / `467eb4c`; re-verified `[PENDING v1.0.0-final]` | **Closed / Verified** |
-| **Unresolved Critical Blockers** | — | **None.** Zero unresolved critical or high-severity defects remain open. | — | Confirmed as of `v0.9-prep` *(to be re-confirmed on `v1.0.0-final`)* | **0 Blockers** |
+| `DEF-OUT-01` | **High (Security)** | `F-02` / `BR-10`: Case-sensitive URL path matching in `roleGuard.ts` allowed mixed-case routes (`/api/Accounts`, `/API/ACCOUNTS`) to bypass `403`. | Normalized `prefix.toLowerCase()` and `path.toLowerCase()` in `roleGuard.ts` (`2468087`, merged `4d7fc34` [PR #43](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/43)). | **Historically Resolved** (`098c28f`, SingSlot retest `PASS`) | **PENDING** *(Pre-final `TEST-FINAL-SEC-01` green on `PR #71`; final `v1.0.0-final` run pending)* |
+| `DEF-OUT-02` | **Low (Contract)** | `F-01` / `AC-01-5`: Unauthenticated `POST /api/auth/logout` behavior clarification. | Aligned `AC-01-5` & SDS §7.6/§8 idempotent `200 OK` cookie-clear contract + regression tests (`803d9bd`, `a507508`, [PR #43](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/43)). | **Historically Closed (By-Design)** (`098c28f`) | **PENDING** *(Final `v1.0.0-final` regression pending)* |
+| `DEF-S3-01` | **Medium (Correctness)** | `F-17` / `F-18`: `BIGINT` `sequence_number` serialization, stale category report after failed date-filter request, and allocation snapshot fidelity. | Fixed in `590b1ad` & `e23416a` ([PR #66](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/66)); added `TEST-UI-REP-CAT-04` (`55fe673`). | **Historically Resolved** (`5c687a6` / `467eb4c`) | **PENDING** *(Final `v1.0.0-final` regression pending)* |
+
+> **Blocker Disclosure:** No unresolved Critical or High defects are currently known in `v0.2.0-sprint2-rc` or `PR #71`. However, **final zero-blocker sign-off cannot be declared until `PR #71` merges and `v1.0.0-final` passes final CI, Cloud Run deployment, and post-redeployment verification**.
 
 #### B. Known Limitations & Technical Debt
 
 | ID | Category | Description | Impact | Sensible Next Action |
 |---|---|---|---|---|
-| `LIM-01` | **Known Limitation (Unapproved Proposal)** | `NFR-DATA-02` (Automated scheduled DB backups & PITR runbook) remains a proposed enhancement not yet approved into the baseline. | Recovery relies on GCP Cloud SQL managed storage rather than a verified PITR drill. | Schedule formal backup/restore drill and promote `NFR-DATA-02` to approved scope in a post-course release. |
+| `LIM-01` | **Known Limitation (Unapproved Proposal)** | `NFR-DATA-02` (Automated scheduled DB backups & PITR runbook) remains a proposed enhancement not yet approved into the baseline (`INCOMPLETE`). | Recovery relies on GCP Cloud SQL managed storage rather than a verified PITR drill. | Schedule formal backup/restore drill and promote `NFR-DATA-02` to approved scope in a post-course release. |
 | `LIM-02` | **Known Limitation (Domain Scope)** | Single currency (`THB`) assumed across all accounts and reports; no multi-currency FX conversion. | Users cannot mix USD/THB accounts in a single ledger. | Introduce ISO-4217 currency code per account and FX rate table if multi-currency support is requested. |
 | `TD-01` | **Technical Debt** | `server/tests/fixtures/mockPrisma.ts` requires manual maintenance alongside Prisma schema evolutions in addition to Live PG16 tests. | Higher maintenance effort when adding new columns or relations. | Gradually consolidate mocked integration tests onto isolated Live PG16 transaction rollbacks so schema changes require updating one fixture layer. |
 | `TD-02` | **Technical Debt** | Frontend relies on Bootstrap 5 + inline state hooks without a centralized client query cache (e.g., TanStack Query). | Manual refetch orchestration across Dashboard, Accounts, and Transactions views after mutations. | Adopt a lightweight query-cache layer to centralize cache invalidation and optimistic UI states. |
 
 ### 4.5 Product Definition of Done (DoD) Review
 
-| DoD Criterion | Required Standard | Evidence Reference | Status |
-|---|---|---|:---:|
-| **1. Required Behavior (`F-01`..`F-19`)** | All Sprint 1–3 features and approved changes (`BR-07 v1.1`) implemented and working end-to-end. | §1.1 Feature Table; `v0.2.0-sprint2-rc` live demo; `TEST-FINAL-E2E-01` (`PR #71`). | **MET** *(final check on `v1.0.0-final`)* |
-| **2. Automated Tests & Regression** | Unit, mocked integration, Live PG16, E2E, and frontend suites pass with `0 failed`, `0 skipped` on final commit. | `PR #71` CI (`551/551` backend + `104/104` frontend); `[PENDING: v1.0.0-final main CI]`. | **PENDING `v1.0.0-final` CI** |
-| **3. Peer Review & Integration** | Every feature/fix branch reviewed by teammate, integrated via `staging-lab5`, and released to `main`. | §2.1–§2.3, `docs/contribution-log.md`; `PR #71` & `WP-14` PRs pending merge. | **IN PROGRESS** |
-| **4. Independent Acceptance (UAT)** | Lab 6 external partner UAT (`SingSlot`) reused and affected journeys re-tested with non-author verification. | `docs/sprints/sprint-3/final-uat-and-retest.md` (`PR #71`). | **PENDING `PR #71` MERGE** |
-| **5. Cloud Deployment & Durability** | Final tag `v1.0.0-final` deployed via `.github/workflows/deploy.yml` to GCP Cloud Run; durable data survives restart/redeploy. | `[PENDING: v1.0.0-final Cloud Run deploy & post-restart check]`. | **PENDING `v1.0.0-final` DEPLOY** |
-| **6. Documentation & Traceability** | Final SRS, Feature Inventory, System SDS, Contracts/STS, Traceability Matrix, Defect/Debt Register & PDF synchronized. | `README.md`, `contribution-log.md`, `ai-use-declaration.md` updated; appendices pending `PR #71`. | **IN PROGRESS** |
-| **7. Configuration & Safe Access** | No real secrets in Git/PDF; `.env.example`, Docker Compose, Prisma migration/seed & synthetic accounts reproducible. | `.env.example`, `docker-compose.yml`, `README.md`, Gitleaks CI scan. | **MET** |
+| DoD Criterion | Required Standard | Current Evidence & Status |
+|---|---|---|
+| **1. Required Behavior (`F-01`..`F-19`)** | All Sprint 1–3 features and approved changes (`BR-07 v1.1`) implemented and working end-to-end. | **Implemented & Historically Verified** on `v0.2.0-sprint2-rc` (`467eb4c`); **Final `v1.0.0-final` Verification Pending**. |
+| **2. Automated Tests & Regression** | Unit, mocked integration, Live PG16, E2E, and frontend suites pass with `0 failed`, `0 skipped` on final `main` commit. | **Partially Verified (Pre-Final):** `PR #71` CI green (`551/551` backend, `104/104` frontend); **Final `v1.0.0-final` CI Pending**. |
+| **3. Peer Review & Integration** | Every branch peer-reviewed, integrated via `staging-lab5`, and released to `main`. | **In Progress:** `WP-01`..`WP-12` merged; `PR #71` (`WP-13`) and `PR #72` (`WP-14` prep) open & pending review/merge. |
+| **4. Independent Acceptance (UAT)** | External partner UAT reused and Sprint 2–3 journeys verified by non-author tester; final release accepted. | **Historically Verified (RC):** `SingSlot` (`ba2f9dd`/`098c28f`) + `PEER-LIVE-01..09` (`whatsss-00030-k42`); **Final `v1.0.0-final` Acceptance Pending**. |
+| **5. Cloud Deployment & Durability** | Final tag `v1.0.0-final` deployed via `deploy.yml` to Cloud Run; durable data survives restart/redeploy. | **PENDING:** Latest deploy is `v0.2.0-sprint2-rc` (`whatsss-00030-k42`); `v1.0.0-final` deploy & post-redeploy persistence check not yet executed. |
+| **6. Clean-Clone & Reproducible Setup** | Clean-clone Docker build/run/test (`C-03`) and `README.md`/setup docs verified on final release. | **Pre-Final Docs Updated (`PR #72`)**; **Final `v1.0.0-final` C-03 & PDF Appendices Pending**. |
+| **7. Configuration & Safe Access** | No real secrets in Git/PDF; `.env.example`, Docker Compose, Prisma migration/seed & synthetic accounts documented. | **Prepared (`PR #72`)** — verified against `.env.example` and `docker-compose.yml`; final PDF secret scan **Pending**. |
 
-### 4.6 Deployment Evidence & Reproducible Setup Summary
-* **GCP Cloud Run Release (`v1.0.0-final`):** `[PENDING: Insert Deploy workflow run ID, revision ID, image digest, smoke_test.py output, and before/after restart persistence check.]`
+### 4.6 Deployment & Persistence Evidence (`v1.0.0-final` — Pending)
+
+| Deployment Gate / Artifact | Required Evidence on `v1.0.0-final` | Current Status |
+|---|---|---|
+| **Final Release Tag & `main` Commit SHA** | Immutable tag `v1.0.0-final` pointing to final `main` merge SHA | **PENDING** |
+| **CD Workflow Run (`.github/workflows/deploy.yml`)** | GitHub Actions Deploy run ID & `completed / success` status | **PENDING** |
+| **Cloud Run Revision, Image Digest & Traffic** | Revision ID (`whatsss-*`), Artifact Registry `sha256:...`, `100%` traffic | **PENDING** |
+| **Deployed `APP_COMMIT_SHA` & Smoke Tests** | `/api/health` returning matching `APP_COMMIT_SHA` + `deploy/smoke_test.py` HTTPS pass | **PENDING** |
+| **Before/After Redeployment Persistence (`NFR-DATA-01`)** | Record/balance snapshot before redeploy/restart vs. identical retrieved data after restart | **PENDING** |
+
 * **Reproducible Local & Docker Setup Summary** *(full reference in [`README.md`](../../README.md) and [`docs/labs/lab-05/deployment.md`](../labs/lab-05/deployment.md))*:
   * **Dependencies:** Node.js `>= 24.0.0`, npm `>= 10`, Docker & Docker Compose v2, PostgreSQL 16.
-  * **Environment Variables:** Copy `.env.example` to `.env` and set non-placeholder values for `POSTGRES_PASSWORD`, `DATABASE_URL`, `JWT_SECRET` (`>= 32` chars), `CLIENT_URL`, `SEED_ADMIN_PASSWORD` (`>= 12` chars), and optional `SEED_DEMO_DATA=true` + `SEED_DEMO_PASSWORD`.
-  * **Single-Command Docker Run (Build + Migrate + Seed + Serve on `:8080`):** `docker compose up --build -d` → verify `curl -f http://localhost:8080/api/health`.
+  * **Environment Variables:** Copy `.env.example` to `.env` and set non-placeholder values for `POSTGRES_PASSWORD`, `DATABASE_URL` (host), optional `DOCKER_DATABASE_URL` (only if credentials require URL-encoding), `JWT_SECRET` (`>= 32` chars), `CLIENT_URL`, `SEED_ADMIN_PASSWORD` (`>= 12` chars), and optional `SEED_DEMO_DATA=true` + `SEED_DEMO_PASSWORD`.
+  * **Single-Command Docker Run (Build + `prisma migrate deploy` + Seed + Serve on `:8080`):** `docker compose up --build -d` → verify `curl -f http://localhost:8080/api/health`.
   * **Host Build & Test Commands:** `cd server && npm ci && npm run prisma:generate && npx prisma migrate deploy && npm run prisma:seed && npm run build && npm test`; `cd client && npm ci && npm run build && npm test`.
-  * **Safe Synthetic Accounts:** `admin` (`admin@whatsss.local`), `user_demo` (`user_demo@whatsss.local`), and `user_other` (`user_other@whatsss.local`, provisioned via `npm run prisma:provision-user-b`). Passwords are never stored in Git or this PDF.
+  * **Safe Synthetic Accounts:** `admin` (`admin@whatsss.local`), `user_demo` (`user_demo@whatsss.local`), and `user_other` (`user_other@whatsss.local`, via `npm run prisma:provision-user-b`). Passwords are never stored in Git or this PDF.
 
 ---
 
 ## 5. Part E — Demonstration Video (10 Points)
 
-> **Requirement:** Actual running final product (`v1.0.0-final`) presented **together** by both students (`<= 4 minutes`), uploaded to YouTube with **"Anyone with the link"** viewing permissions.
+> **Status:** **PENDING** — Recording must be performed on the live deployed **`v1.0.0-final`** release. No YouTube URL, duration, or final timestamps are claimed prior to recording.
 
-| Field | Value |
-|---|---|
-| **Video Title** | `CPE 334 Final Project Demo — Whatsss Personal Money & Expense Logging System (v1.0.0-final)` |
-| **YouTube Access Link** | `[PENDING: Insert YouTube URL (Unlisted / Anyone with link) after recording on v1.0.0-final]` |
-| **Assessed Release Version** | `v1.0.0-final` (`[PENDING: main commit SHA]` / `https://whatsss-sipqw4logq-as.a.run.app`) |
-| **Presenters** | Pilaiwan Churdchu (`67070503492`) & Aphichaya Klinhual (`67070503447`) — presenting together |
-| **Total Duration** | `[PENDING: <= 04:00]` |
-
-### Planned Timestamp Index
-
-| Timestamp | Segment | Content Demonstrated |
-|---|---|---|
-| `00:00 – 00:35` | **Introduction** | Team introduction (both students together), Theme 7 overview, live Cloud Run URL & `v1.0.0-final` version verification (`/api/health`). |
-| `00:35 – 03:20` | **Product Demonstration** | Major cross-sprint workflows (`F-01`..`F-19`): login, split expense (`BR-06`), `BR-07 v1.1` repayment rule rejection + valid repayment (`BR-08`), transfer/loan/correction + audit trail, category report (`F-17`), zero-balance archive rejection & success (`F-18`), persisted data check, and `ADMIN` `403` barrier (`BR-10`) + User Directory (`F-19`). |
-| `03:20 – 04:00` | **Closing** | Completion status (`F-01`..`F-19` complete, 0 critical blockers), honest disclosure of limitations (`NFR-DATA-02`, single currency), and engineering handoff summary. |
+### Remaining Requirements for Final Video
+* **Presenters:** Both students (`Pilaiwan Churdchu` & `Aphichaya Klinhual`) must appear presenting **together** (not separately on a video conference call).
+* **Duration:** **Maximum 4 minutes** (`<= 04:00`).
+* **Required Content:**
+  1. **Introduction:** Team, Theme 7, live Cloud Run URL, and `v1.0.0-final` version identification.
+  2. **Product Demonstration:** Major cross-sprint workflows (`F-01`..`F-19`), persisted data retrieval, an important business rule, and a rejected/failure case.
+  3. **Closing:** Completion summary and honest disclosure of known limitations.
+* **Access & Metadata:** Upload to YouTube with **"Anyone with the link"** viewing permissions and record the final Video Title, YouTube URL, Assessed Release, and Timestamp Index here before compiling the final PDF.

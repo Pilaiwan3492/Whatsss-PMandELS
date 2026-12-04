@@ -4,7 +4,8 @@
 > **Semester:** 1/2026 | Group Project  
 > **Assigned Theme:** Theme 7 — Personal Money and Expense Logging System  
 > **Repository:** https://github.com/Pilaiwan3492/Whatsss-PMandELS  
-> **Live Cloud Run Deployment:** https://whatsss-sipqw4logq-as.a.run.app  
+> **Latest Deployed Cloud Run Release:** https://whatsss-sipqw4logq-as.a.run.app (`v0.2.0-sprint2-rc`, `467eb4c`, revision `whatsss-00030-k42`)  
+> **Target Final Release:** `v1.0.0-final` *(Pending `PR #71` merge, `main` release, and Cloud Run redeployment under `WP-14` / Issue `#70`)*
 
 ---
 
@@ -19,14 +20,14 @@
 
 **Whatsss** is a full-stack personal finance management web application built for multi-user environments with strict tenant isolation, immutable audit trails, and role-based financial privacy. Each regular user (`USER`) manages five domain account categories (`CASH`, `LOAN_TAKEN`, `LOAN_GIVEN`, `INCOME`, `EXPENSE`), while platform administrators (`ADMIN`) manage user governance and are strictly blocked from all user financial endpoints (`BR-10`, HTTP `403`).
 
-### Completed Product Scope (`F-01`..`F-19`)
+### Release History & Scope (`F-01`..`F-19`)
 
-| Sprint / Milestone | Features | Key Capabilities & Domain Rules |
+| Milestone / Tag | Features | Key Capabilities & Status |
 |---|---|---|
-| **Sprint 1 (`v0.1.0-sprint1`)** | `F-01`..`F-09` | HttpOnly JWT authentication (`FR-01`), RBAC & tenant isolation (`BR-01`, `BR-10`), 5 account types & opening balance (`BR-02`), income (`FR-07`), credit card purchase with split allocations (`BR-05`, `BR-06`), credit card repayment (`BR-07`, `BR-08`), summaries & Golden Journey UI (`F-08`, `F-09`). |
-| **Lab 5–7 Maintenance** | `F-01`, `F-02`, `F-07` | Single-container Docker & GCP Cloud Run CD pipeline (`deploy.yml`), case-insensitive `roleGuard` fix (`DEF-OUT-01`), and `BR-07 v1.1` repayment rules (min `100.00 THB` unless full settlement, zero-debt guard, `500.00 THB` cash reserve). |
-| **Sprint 2 (`v0.2.0-sprint2-rc`)** | `F-10`..`F-16`, `F-19` | Custom account CRUD (`F-10`), internal cash transfers (`F-11`), peer lending & recovery (`F-12`), general loans & repayment with subtype separation (`F-13`), favorite & duplicate transactions (`F-14`), multi-criteria search & filter (`F-15`), atomic transaction corrections (`F-16`), and Admin User Directory & Governance (`F-19`). |
-| **Sprint 3 (`v0.2.0-sprint2-rc` → `v1.0.0-final`)** | `F-17`, `F-18` | Category spending breakdown reports (`F-17`), immutable transaction correction audit history & zero-balance account archival/unarchival (`F-18`), and full cross-sprint regression & access verification. |
+| **Sprint 1 (`v0.1.0-sprint1`, `f84e7b1`)** | `F-01`..`F-09` | **Historical Release:** HttpOnly JWT authentication (`FR-01`), RBAC & tenant isolation (`BR-01`, `BR-10`), 5 account types & opening balance (`BR-02`), income (`FR-07`), credit card purchase with split allocations (`BR-05`, `BR-06`), credit card repayment (`BR-07`, `BR-08`), summaries & Golden Journey UI (`F-08`, `F-09`). |
+| **Lab 5–7 Maintenance (`ba2f9dd`, `098c28f`, `9054b45`)** | `F-01`, `F-02`, `F-07` | **Historical Releases:** Single-container Docker & GCP Cloud Run CD pipeline (`deploy.yml`), case-insensitive `roleGuard` URL path fix (`DEF-OUT-01`), and `BR-07 v1.1` repayment rules (min `100.00 THB` unless full settlement, zero-debt guard, `500.00 THB` cash reserve). |
+| **Sprint 2 & Sprint 3 RC (`v0.2.0-sprint2-rc`, `467eb4c`)** | `F-10`..`F-19` | **Latest Deployed Release on `main` & Cloud Run:** Includes Sprint 2 custom accounts (`F-10`), cash transfers (`F-11`), peer lending (`F-12`), general loans (`F-13`), favorite/duplicate (`F-14`), search/filter (`F-15`), atomic corrections (`F-16`), Admin User Directory (`F-19`), and Sprint 3 category spending reports (`F-17`) and immutable audit history & zero-balance account archival (`F-18`). |
+| **Target Final Delivery (`v1.0.0-final`)** | `F-01`..`F-19` | **Target Release (Pending):** Will integrate `WP-13` (`PR #71` final cross-sprint E2E, access matrix, password-log hygiene, UAT/traceability) and `WP-14` (`Issue #70` final PDF, `main` tag `v1.0.0-final`, Cloud Run redeploy, and post-restart durability verification). |
 
 ---
 
@@ -59,16 +60,16 @@ Whatsss-PMandELS/
 │   ├── release.sh                     # Cloud Run revision & CLIENT_URL verification script
 │   └── smoke_test.py                  # HTTPS-enforced post-deployment smoke test suite
 ├── docs/
-│   ├── srs.md                         # Final Software Requirements Specification
-│   ├── features.md                    # Complete Feature Inventory (F-01..F-19)
+│   ├── srs.md                         # Software Requirements Specification
+│   ├── features.md                    # Feature Inventory (F-01..F-19)
 │   ├── system-sds.md                  # System-Level Software Design Specification
 │   ├── traceability.md                # Requirements-to-Verification Traceability Matrix
 │   ├── decision-log.md                # Architecture & Engineering Decision Records
-│   ├── contribution-log.md            # Dual-student contribution & peer review log
+│   ├── contribution-log.md            # Dual-student contribution and peer review log
 │   ├── ai-use-declaration.md          # AI-Use Declaration across Sprints 1–3
 │   ├── labs/                          # Lab 5 (Cloud Run), Lab 6 (UAT), Lab 7 (Maintenance)
 │   ├── sprints/                       # Sprint 1, Sprint 2, and Sprint 3 contracts, STS & reports
-│   └── final-delivery/                # Final Delivery Report (Parts A–E) & self-contained PDF
+│   └── final-delivery/                # Final Delivery Report (WP-14)
 ├── client/                            # React + Vite + TypeScript frontend
 └── server/                            # Express + TypeScript + Prisma backend & test suites
 ```
@@ -93,22 +94,27 @@ cp .env.example .env
 
 > **Security Enforcement:** The server and seed scripts reject template placeholder strings (such as `replace_with` or `changeme`) at startup. **Never commit real passwords, JWT secrets, or production tokens to Git.**
 
-| Variable | Purpose | Local Docker Example / Constraint |
+| Variable | Purpose | Host vs. Docker / Example (from `.env.example` & `docker-compose.yml`) |
 |---|---|---|
-| `PORT` / `HOST` | HTTP listener | `8080` / `0.0.0.0` (split dev backend uses `5000`) |
+| `PORT` / `HOST` | HTTP listener | `8080` / `0.0.0.0` (Docker/Cloud Run); split dev backend defaults to `5000` |
 | `NODE_ENV` | Runtime mode | `production` (Docker) or `development` (split dev) |
 | `CLIENT_URL` | Strict CSRF/CORS origin (scheme + host + optional port) | `http://localhost:8080` (Docker) or `http://localhost:5173` (split dev) |
 | `POSTGRES_USER` / `POSTGRES_DB` / `POSTGRES_PORT` | Local Postgres container settings | `postgres` / `whatsss_db` / `5432` |
-| `POSTGRES_PASSWORD` | Local Postgres password | Local-only password (never reuse in Cloud SQL) |
-| `DATABASE_URL` | Prisma connection string (URL-encode special chars) | `postgresql://postgres:<LOCAL_PW>@localhost:5432/whatsss_db?schema=public` |
+| `POSTGRES_PASSWORD` | Local Postgres password (required in `.env`) | Local-only password (never reuse in Cloud SQL) |
+| `DATABASE_URL` | **Host-level** Prisma connection string | `postgresql://postgres:<LOCAL_PW>@localhost:5432/whatsss_db?schema=public` (URL-encode special characters) |
+| `DOCKER_DATABASE_URL` | **Optional Docker Compose override** for `migrate` & `app` containers | Only set if `POSTGRES_USER` or `POSTGRES_PASSWORD` contains special characters needing URL-encoding; otherwise `docker-compose.yml` constructs `postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-whatsss_db}?schema=public` automatically using internal host `postgres` |
 | `JWT_SECRET` | HS256 signing key | Random string `>= 32` chars (e.g., `openssl rand -hex 32`) |
 | `JWT_EXPIRES_IN` | Session cookie TTL | `24h` |
-| `APP_COMMIT_SHA` | Exposed in `/api/health` and `/api/ready` | Injected by CI/CD (default: `development`) |
+| `APP_COMMIT_SHA` | Exposed in `/api/health` and `/api/ready` | Injected during CI/CD build (default: `development`) |
 | `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` | Initial admin seed credentials | `admin@whatsss.local` / min `12` chars |
-| `SEED_DEMO_DATA` / `SEED_DEMO_EMAIL` / `SEED_DEMO_PASSWORD` | Optional synthetic demo user seed | `true` (local) / `user_demo@whatsss.local` / min `12` chars |
+| `SEED_DEMO_DATA` / `SEED_DEMO_EMAIL` / `SEED_DEMO_PASSWORD` | Optional synthetic demo user seed | `false` by default (`true` for local demo) / `user_demo@whatsss.local` / min `12` chars |
 | `VITE_API_BASE_URL` | Frontend API base URL | `/api` (single-container) or `http://localhost:5000/api` (split dev) |
 
-### 5.3 Option A — Single-Command Production-Parity Run (Docker Compose)
+### 5.3 Prisma Migrations: `migrate dev` vs. `migrate deploy`
+* **`npx prisma migrate deploy`** (used by `docker-compose.yml` `migrate` service, CI, and production Cloud Run): Applies existing, committed migration files in `server/prisma/migrations/` deterministically without prompting or creating new migration files.
+* **`npx prisma migrate dev`** (`npm run prisma:migrate` in `server/`): Intended only for local schema development; creates new migration SQL files from `schema.prisma` diffs and requires a shadow database. Do **not** use `migrate dev` in CI, Docker Compose production runs, or Cloud Run.
+
+### 5.4 Option A — Single-Command Production-Parity Run (Docker Compose)
 Builds the multi-stage image, starts PostgreSQL 16, runs `npx prisma migrate deploy && npm run prisma:seed`, and launches the app on `http://localhost:8080`:
 
 ```bash
@@ -123,7 +129,7 @@ To stop without deleting durable database data (stored in named volume `whatsss_
 docker compose down
 ```
 
-### 5.4 Option B — Local Split Development (Host Node.js + Docker PostgreSQL)
+### 5.5 Option B — Local Split Development (Host Node.js + Docker PostgreSQL)
 
 ```bash
 # 1. Start PostgreSQL 16 only
@@ -152,10 +158,10 @@ npm run dev
 # Frontend available at http://localhost:5173
 ```
 
-### 5.5 Build & Automated Test Commands
+### 5.6 Build & Automated Test Commands
 
 ```bash
-# Backend type-check/build and full test suite (unit, integration, e2e)
+# Backend type-check/build and full test suite (unit, mocked integration, live-DB tests when enabled)
 cd server
 npm run build
 npm test
@@ -166,9 +172,9 @@ npm run build
 npm test
 ```
 
-> **Live PostgreSQL 16 Integration Tests:** Tests in `server/tests/integration/db-*.test.ts` and `server/tests/e2e/` execute against a real PostgreSQL 16 instance when `DATABASE_URL` points to an isolated test database (as configured automatically in `.github/workflows/ci.yml`).
+> **Live PostgreSQL 16 Integration Tests:** Tests in `server/tests/integration/db-*.test.ts` and `server/tests/e2e/` execute against a real PostgreSQL 16 instance (`whatsss_test`) when `CI=true` or `ALLOW_LIVE_DB_TESTS=true` with `DATABASE_URL` pointing to an isolated test database (as configured automatically in `.github/workflows/ci.yml`).
 
-### 5.6 Synthetic Test Accounts & Safe Access
+### 5.7 Synthetic Test Accounts & Safe Access
 All seeded data is synthetic. Passwords are supplied exclusively via environment variables (`SEED_ADMIN_PASSWORD`, `SEED_DEMO_PASSWORD`) or the private course handoff — never stored in Git or reports.
 
 | Role | Username | Default Email | Scope |
@@ -182,6 +188,8 @@ All seeded data is synthetic. Passwords are supplied exclusively via environment
 ## 6. Cloud Deployment & CI/CD Pipeline (GCP Cloud Run)
 
 Detailed cloud architecture, IAM/Secret Manager setup, rollback steps, and persistence runbooks are maintained in [`docs/labs/lab-05/deployment.md`](docs/labs/lab-05/deployment.md).
+
+> **Deployment Status Note:** Documenting the CI/CD pipeline below describes the repository's automated release mechanism and historical verification on `v0.2.0-sprint2-rc` (`467eb4c`, revision `whatsss-00030-k42`). **It does not constitute evidence that `v1.0.0-final` has been deployed yet**; final `v1.0.0-final` deployment and post-redeployment durability verification remain tracked under `WP-14` ([Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70)).
 
 ### 6.1 Continuous Integration (`.github/workflows/ci.yml`)
 Runs on every Pull Request and push to `main` / `staging-lab5`:
