@@ -267,13 +267,13 @@
     expect(userAdminGetRes.body.error.code).toBe('ADMIN_ONLY_ENDPOINT');
 ```
 
-#### Pre-Final Execution Output for Excerpts 1 & 2 (`WP-13` / `staging-lab5` `58564ee` — Final `v1.0.0-final` Run Pending)
+#### Pre-Final Execution Output for Excerpts 1 & 2 (`WP-13` — Final `v1.0.0-final` Run Pending)
 * **Test File:** `server/tests/e2e/final-release-journey.test.ts` (`TEST-FINAL-E2E-01` & `TEST-FINAL-SEC-01`)
-* **Verified Commits & CI Runs:** Implementation `968d41fa96b56a0b5f25e2fca611a1c719cb6b2e` ([CI `47398069116`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47398069116)), Doc Sync `853665fcf0dfd035782f659b117883114a996c8e` ([CI `47400902702`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47400902702)), and `PR #71` `staging-lab5` merge `58564eebca1ac13d2a7bb75c88747daaca670524` ([CI `47407624787`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47407624787))
-* **Actual GitHub Actions CI Job Results (`47400902702` & `47407624787`):**
+* **Implementation Commit & Verified Test Counts (`968d41f`, [CI `47398069116`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47398069116); prior `12ca0a3` [CI `47379324565`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47379324565)):**
   * `Backend Test & Build`: **`completed / success`** (`551/551` backend tests across `43` files incl. `93` Live PostgreSQL 16 tests, `0` failed, `0` skipped; `TEST-FINAL-E2E-01` & `TEST-FINAL-SEC-01` passed)
   * `Frontend Test & Build`: **`completed / success`** (`104/104` frontend tests across `10` files, `0` failed, `0` skipped)
   * `Secret & Credential Leak Scan`, `Docker Container Build & Probe`, `Check C-03 Clean Clone Build & Run Verification`: **`completed / success`**
+* **Doc Sync & `staging-lab5` Merge Commit CI Status:** Doc sync `853665f` ([CI `47400902702`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47400902702)) and `PR #71` merge commit `58564ee` on `staging-lab5` ([CI `47407624787`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47407624787)) completed with all 5 CI jobs **`completed / success`**.
 * **Final `v1.0.0-final` Execution Output:** **`PENDING`** *(to be captured from the final `main` CI run after `staging-lab5` → `main` promotion)*.
 
 ### 4.3 Independent UAT & Re-Test Summary (Strictly Separated by Authority)
@@ -283,7 +283,7 @@
 | **External Partner UAT (`[EXT-UAT]`)** | SingSlot Partner Team (`@lephirada`, `@Phenwatsa`) | Cloud Run `whatsss-00020-65k` (`ba2f9dd`) → Retest `098c28f` | `6/6` Sprint 1 cases (`UAT-S1-01`..`06`) passed after `DEF-OUT-01` retest sign-off ([Issue #38](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/38)). Not re-run externally on Sprint 2–3. | Historical baseline |
 | **Non-Author Live Cloud Run UAT (`[PEER-LIVE]`)** | `@Pilaiwan3492` on `@Apichaya251400`'s features (`PEER-LIVE-01`..`03`); `@Apichaya251400` on `@Pilaiwan3492`'s features (`PEER-LIVE-04`..`09`) | Live Cloud Run **`whatsss-00030-k42` (`467eb4c`, `v0.2.0-sprint2-rc`)** | `9/9` non-author live cases covering `F-07` FE + `F-10`..`F-19` + `BR-10` passed on `whatsss-00030-k42` (recorded in [`docs/sprints/sprint-3/final-uat-and-retest.md`](../sprints/sprint-3/final-uat-and-retest.md)). | Historical RC (`whatsss-00030-k42`); **`v1.0.0-final` acceptance pending** |
 | **Non-Author Peer PR Reviews (`[PEER-PR]`)** | Reciprocal teammate reviews on GitHub | GitHub PRs `#51`–`#53`, `#62`–`#66`, `#71`, `#72` | `PEER-PR-01`..`04` (`PASS`); `PEER-PR-05` (`PR #71` approved by `@Pilaiwan3492` at `2026-12-04T19:22:09Z`, merged `58564ee` — `PASS`); `PR #72` (`INCOMPLETE` pending `@Apichaya251400` review & merge). | **In Progress (`PR #72` pending)** |
-| **Automated Live PG16 Regression (`[AUTO-PG16]`)** | CI Runner (not Independent UAT) | GitHub Actions `whatsss_test` (`58564ee` `staging-lab5`) | `551/551` backend (`93` Live PG16) + `104/104` frontend merged into `staging-lab5` (CI `47407624787`). | **Pending `v1.0.0-final` `main` CI** |
+| **Automated Live PG16 Regression (`[AUTO-PG16]`)** | CI Runner (not Independent UAT) | GitHub Actions `whatsss_test` (`968d41f` & `staging-lab5` `58564ee`) | Implementation `968d41f` (CI `47398069116`): `551/551` backend (`93` Live PG16) + `104/104` frontend; `staging-lab5` merge `58564ee` (CI `47407624787`): all 5 CI jobs `completed / success`. | **Pending `v1.0.0-final` `main` CI** |
 
 ### 4.4 Final Defect Status, Known Limitations & Technical Debt Register
 
