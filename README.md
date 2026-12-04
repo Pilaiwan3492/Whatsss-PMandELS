@@ -25,7 +25,7 @@
 | Milestone / Tag | Features | Key Capabilities & Status |
 |---|---|---|
 | **Sprint 1 (`v0.1.0-sprint1`, `f84e7b1`)** | `F-01`..`F-09` | **Historical Release:** HttpOnly JWT authentication (`FR-01`), RBAC & tenant isolation (`BR-01`, `BR-10`), 5 account types & opening balance (`BR-02`), income (`FR-07`), credit card purchase with split allocations (`BR-05`, `BR-06`), credit card repayment (`BR-07`, `BR-08`), summaries & Golden Journey UI (`F-08`, `F-09`). |
-| **Lab 5–7 Maintenance (`ba2f9dd`, `098c28f`, `9054b45`)** | `F-01`, `F-02`, `F-07` | **Historical Releases:** Single-container Docker & GCP Cloud Run CD pipeline (`deploy.yml`), case-insensitive `roleGuard` URL path fix (`DEF-OUT-01`), and `BR-07 v1.1` repayment rules (min `100.00 THB` unless full settlement, zero-debt guard, `500.00 THB` cash reserve). |
+| **Lab 5–7 Maintenance (`ba2f9dd`, `098c28f`, `9054b45`)** | `F-01`, `F-02`, `F-07` | **Historical Releases:** Single-container Docker & GCP Cloud Run CD pipeline (`deploy.yml`), case-insensitive `roleGuard` URL path fix (`DEF-OUT-01`), and `BR-07 v1.1` repayment rules (min `500.00 THB` or `10%` of debt unless full settlement, zero-debt guard, `100.00 THB` cash reserve). |
 | **Sprint 2 & Sprint 3 RC (`v0.2.0-sprint2-rc`, `467eb4c`)** | `F-10`..`F-19` | **Latest Deployed Release on `main` & Cloud Run:** Includes Sprint 2 custom accounts (`F-10`), cash transfers (`F-11`), peer lending (`F-12`), general loans (`F-13`), favorite/duplicate (`F-14`), search/filter (`F-15`), atomic corrections (`F-16`), Admin User Directory (`F-19`), and Sprint 3 category spending reports (`F-17`) and immutable audit history & zero-balance account archival (`F-18`). |
 | **Target Final Delivery (`v1.0.0-final`)** | `F-01`..`F-19` | **Target Release (Pending):** Will integrate `WP-13` (`PR #71` final cross-sprint E2E, access matrix, password-log hygiene, UAT/traceability) and `WP-14` (`Issue #70` final PDF, `main` tag `v1.0.0-final`, Cloud Run redeploy, and post-restart durability verification). |
 
@@ -79,8 +79,7 @@ Whatsss-PMandELS/
 ## 5. Reproducible Setup & Execution Guide
 
 ### 5.1 Prerequisites
-* **Node.js:** `>= 24.0.0` (`node -v`) — see `.nvmrc` and `engines` in `server/package.json` / `client/package.json`
-* **npm:** `>= 10` (`npm -v`)
+* **Node.js:** `>= 24.0.0` (`node -v`) with bundled **npm** (`npm -v`) — see `.nvmrc` (`24`), `Dockerfile` (`node:24-alpine`), and `engines.node` in `server/package.json` / `client/package.json`
 * **Docker & Docker Compose:** Docker Desktop or Docker Engine with Compose v2 (`docker compose version`)
 
 ### 5.2 Environment Configuration (`.env`)
@@ -150,17 +149,17 @@ npm run prisma:provision-user-b
 npm run dev
 ```
 
-In a second terminal:
+In a second terminal (from the repository root `Whatsss-PMandELS/`):
 
 ```bash
 cd client
 npm ci
-# Set CLIENT_URL=http://localhost:5173 in root .env and VITE_API_BASE_URL=http://localhost:5000/api
+# Ensure client/.env (or environment) sets VITE_API_BASE_URL=http://localhost:5000/api
 npm run dev
 # Frontend available at http://localhost:5173
 ```
 
-### 5.6 Build & Automated Test Commands
+### 5.6 Build & Automated Test Commands (from repository root `Whatsss-PMandELS/`)
 
 ```bash
 # Backend type-check/build and full test suite (unit, mocked integration, live-DB tests when enabled)

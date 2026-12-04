@@ -67,7 +67,7 @@
 
 ### 1.2 Selected Final Program Demonstrations (`v1.0.0-final`)
 `[PENDING: Capture live Cloud Run screenshots and API/curl transcripts on v1.0.0-final after deployment covering:]`
-1. **Cross-Sprint Major Workflow (`F-01`..`F-18`):** Login → Account creation/transfer → Split expense → `BR-07 v1.1` repayment → Correction + Audit History → Category Report → Zero-balance Archive.
+1. **Cross-Sprint Major Workflow (`F-01`..`F-19`):** Login → Account creation/transfer → Split expense → `BR-07 v1.1` repayment → Correction + Audit History → Category Report → Zero-balance Archive → Admin User Directory (`F-19`) & `BR-10` financial privacy barrier.
 2. **Persistence After Restart / Redeployment (`NFR-DATA-01`):** Record state before Cloud Run redeployment/restart and verify identical persisted balances and transactions afterward.
 3. **Meaningful Domain Rule Rejections:** Split mismatch (`422`, `BR-06`), `BR-07 v1.1` minimum repayment / cash reserve violation (`422`), and non-zero balance archive rejection (`ACCOUNT_BALANCE_NON_ZERO`).
 4. **Backend API Access & Ownership Restrictions (`NFR-SEC-02`, `BR-01`, `BR-10`):** Direct backend HTTP responses showing unauthenticated `401`, `ADMIN` on user financial endpoint `403`, `USER` on `/api/admin/users` `403`, and cross-tenant record access `404`.
@@ -127,7 +127,7 @@
 | Defect / Rule Change | Branch / PR | RED Verification (Failing Test Against Defective/Pre-Change Code) | GREEN Implementation & Passing Verification | Verified Release |
 |---|---|---|---|---|
 | **Lab 6 `DEF-OUT-01`:** Case-sensitive URL path bypass in `server/src/middlewares/roleGuard.ts` (allowing `/api/Accounts`, `/API/ACCOUNTS` to bypass `BR-10`) | [PR #43](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/43) | **Defective baseline:** `d5202f8` (`roleGuard.ts` without `.toLowerCase()`). File-scoped checkout of `roleGuard.ts` from `d5202f8` failed `server/tests/unit/roleGuard.test.ts` (`DEF-OUT-01 Regression`, `1 failed \| 3 passed`; screenshot `EVD-PARTD-01` in `docs/labs/lab-06/defect-resolution.md`). | **Combined test + fix commit:** `2468087` (`fix(lab-06): resolve DEF-OUT-01 case-insensitive roleGuard bypass with RED-GREEN regression tests (#37)`), restoring `roleGuard.ts` at `2468087` (`4/4` unit + `access.test.ts` HTTP integration; `EVD-PARTD-02`); merged in `4d7fc34`. | `098c28f` ([PR #44](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/44), Lab 6 `main` deploy) |
-| **Lab 7 `BR-07 v1.1`:** Min `100.00 THB` repayment (unless full settlement), zero-debt guard, `500.00 THB` cash reserve | [PR #52](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/52) | **RED commit:** `1bf411d` (`test(lab7): add failing RED tests TEST-REPAY-07..16 for BR-07 v1.1`). | **GREEN commit:** `aab601d` (`feat(lab7): implement BR-07 v1.1 min repayment, zero-debt, and cash reserve rules`) + `dfbb983` (Live PG16 `LIVE-01..09`); merged in `7700cba`. | `9054b45` ([PR #54](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/54), Lab 7 `main` deploy) |
+| **Lab 7 `BR-07 v1.1`:** Min `500.00 THB` or `10%` of debt repayment (unless full settlement), zero-debt guard, `100.00 THB` cash reserve | [PR #52](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/52) | **RED commit:** `1bf411d` (`test(lab7): add failing RED tests TEST-REPAY-07..16 for BR-07 v1.1`). | **GREEN commit:** `aab601d` (`feat(lab7): implement BR-07 v1.1 min repayment, zero-debt, and cash reserve rules`) + `dfbb983` (Live PG16 `LIVE-01..09`); merged in `7700cba`. | `9054b45` ([PR #54](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/54), Lab 7 `main` deploy) |
 
 ### 2.5 Team Contributions & AI-Use Declaration
 * Full dual-student contribution and reciprocal review log: [`docs/contribution-log.md`](../contribution-log.md) *(to be embedded in final PDF)*.
@@ -167,10 +167,10 @@
 * **Appendix A:** Complete Final SRS (`docs/srs.md` — updated on `PR #71`, pending merge) — `[TBD Page]`
 * **Appendix B:** Complete Feature Inventory (`docs/features.md` — updated on `PR #71`, pending merge) — `[TBD Page]`
 * **Appendix C:** System-Level SDS (`docs/system-sds.md` — updated on `PR #71`, pending merge) — `[TBD Page]`
-* **Appendix D:** Sprint 1–3 Feature Contracts & Software Test Specifications (`[TBD Page]`):
-  * [`docs/sprints/sprint-1/feature-contracts.md`](../sprints/sprint-1/feature-contracts.md) & [`docs/sprints/sprint-1/test-specification.md`](../sprints/sprint-1/test-specification.md)
-  * [`docs/sprints/sprint-2/feature-contracts.md`](../sprints/sprint-2/feature-contracts.md) & [`docs/sprints/sprint-2/test-specification.md`](../sprints/sprint-2/test-specification.md) *(updated on `PR #71`, pending merge)*
-  * [`docs/sprints/sprint-3/feature-contracts.md`](../sprints/sprint-3/feature-contracts.md) *(updated on `PR #71`, pending merge)* & [`docs/sprints/sprint-3/test-specification.md`](../sprints/sprint-3/test-specification.md)
+* **Appendix D:** Sprint 1–3 Feature Contracts & Authoritative Software Test Specifications (`[TBD Page]`):
+  * [`docs/sprints/sprint-1/feature-contracts.md`](../sprints/sprint-1/feature-contracts.md) & [`docs/sprints/sprint-1/test-specification.md`](../sprints/sprint-1/test-specification.md) *(Sprint 1 + Lab 7 STS)*
+  * [`docs/sprints/sprint-2/feature-contracts.md`](../sprints/sprint-2/feature-contracts.md) & [`docs/sprints/sprint-2/test-specification.md`](../sprints/sprint-2/test-specification.md) *(Authoritative Sprint 2 & Sprint 3 STS for `F-10`..`F-19`, owned by `WP-12`/`WP-13`, updated on `PR #71` pending merge)*
+  * [`docs/sprints/sprint-3/feature-contracts.md`](../sprints/sprint-3/feature-contracts.md) *(updated on `PR #71`, pending merge)*
 * **Appendix E:** Final Requirement-to-Verification Traceability Matrix (`docs/traceability.md` — updated on `PR #71`, pending merge) — `[TBD Page]`
 
 ---
@@ -192,7 +192,8 @@
 
 > **Source Notice:** The verbatim excerpts below are taken from `server/tests/e2e/final-release-journey.test.ts` on `PR #71` (`968d41f` / `853665f`, verified in CI [`47398069116`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47398069116)). After `PR #71` merges and `v1.0.0-final` is tagged, their execution output will be re-anchored to the final `main` CI run.
 
-#### Excerpt 1 — Domain & Cross-Feature Rule (`TEST-FINAL-E2E-01`: `BR-06` Split Balance & `BR-07 v1.1` Min Repayment Floor)
+#### Excerpt 1 — Domain & Cross-Feature Rule (`TEST-FINAL-E2E-01`: `BR-06` Split Balance & `BR-07 v1.1` Minimum Repayment Floor `500.00 THB`)
+*(Note: Tests `BR-06` split sum validation `422 ALLOCATION_SUM_MISMATCH` and `BR-07 v1.1` `MIN_REPAYMENT_FLOOR` `500.00 THB` rejection `422 MIN_REPAYMENT_NOT_MET`; `MIN_CASH_RESERVE` `100.00 THB` is verified in `db-repayment.test.ts`.)*
 ```ts
     // F-05 & F-06 Negative (BR-06): Unbalanced split rejected
     const badSplitRes = await request(app)
@@ -265,6 +266,15 @@
     expect(userAdminGetRes.body.error.code).toBe('ADMIN_ONLY_ENDPOINT');
 ```
 
+#### Pre-Final Execution Output for Excerpts 1 & 2 (`PR #71`, Pending Merge & Final `v1.0.0-final` Run)
+* **Test File:** `server/tests/e2e/final-release-journey.test.ts` (`TEST-FINAL-E2E-01` & `TEST-FINAL-SEC-01`)
+* **Verified Commits & CI Runs:** `968d41fa96b56a0b5f25e2fca611a1c719cb6b2e` ([CI `47398069116`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47398069116)) and `853665fcf0dfd035782f659b117883114a996c8e` ([CI `47400902702`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47400902702))
+* **Actual GitHub Actions CI Job Results (`47400902702`):**
+  * `Backend Test & Build`: **`completed / success`** (`551/551` backend tests across `43` files incl. `93` Live PostgreSQL 16 tests, `0` failed, `0` skipped; `TEST-FINAL-E2E-01` & `TEST-FINAL-SEC-01` passed)
+  * `Frontend Test & Build`: **`completed / success`** (`104/104` frontend tests across `10` files, `0` failed, `0` skipped)
+  * `Secret & Credential Leak Scan`, `Docker Container Build & Probe`, `Check C-03 Clean Clone Build & Run Verification`: **`completed / success`**
+* **Final `v1.0.0-final` Execution Output:** **`PENDING`** *(to be captured from the final `main` CI run after `PR #71` merges)*.
+
 ### 4.3 Independent UAT & Re-Test Summary (Strictly Separated by Authority)
 
 | Authority Category | Tester(s) | Environment & Version | Scope & Result | Final `v1.0.0-final` Status |
@@ -314,14 +324,14 @@
 | **Final Release Tag & `main` Commit SHA** | Immutable tag `v1.0.0-final` pointing to final `main` merge SHA | **PENDING** |
 | **CD Workflow Run (`.github/workflows/deploy.yml`)** | GitHub Actions Deploy run ID & `completed / success` status | **PENDING** |
 | **Cloud Run Revision, Image Digest & Traffic** | Revision ID (`whatsss-*`), Artifact Registry `sha256:...`, `100%` traffic | **PENDING** |
-| **Deployed `APP_COMMIT_SHA` & Smoke Tests** | `/api/health` returning matching `APP_COMMIT_SHA` + `deploy/smoke_test.py` HTTPS pass | **PENDING** |
+| **Deployed `APP_COMMIT_SHA` & Smoke Tests** | `/api/health` (matching `APP_COMMIT_SHA`), `/api/ready`, and `deploy/smoke_test.py` HTTPS pass | **PENDING** |
 | **Before/After Redeployment Persistence (`NFR-DATA-01`)** | Record/balance snapshot before redeploy/restart vs. identical retrieved data after restart | **PENDING** |
 
 * **Reproducible Local & Docker Setup Summary** *(full reference in [`README.md`](../../README.md) and [`docs/labs/lab-05/deployment.md`](../labs/lab-05/deployment.md))*:
-  * **Dependencies:** Node.js `>= 24.0.0`, npm `>= 10`, Docker & Docker Compose v2, PostgreSQL 16.
+  * **Dependencies:** Node.js `>= 24.0.0` with bundled `npm`, Docker & Docker Compose v2, PostgreSQL 16.
   * **Environment Variables:** Copy `.env.example` to `.env` and set non-placeholder values for `POSTGRES_PASSWORD`, `DATABASE_URL` (host), optional `DOCKER_DATABASE_URL` (only if credentials require URL-encoding), `JWT_SECRET` (`>= 32` chars), `CLIENT_URL`, `SEED_ADMIN_PASSWORD` (`>= 12` chars), and optional `SEED_DEMO_DATA=true` + `SEED_DEMO_PASSWORD`.
-  * **Single-Command Docker Run (Build + `prisma migrate deploy` + Seed + Serve on `:8080`):** `docker compose up --build -d` → verify `curl -f http://localhost:8080/api/health`.
-  * **Host Build & Test Commands:** `cd server && npm ci && npm run prisma:generate && npx prisma migrate deploy && npm run prisma:seed && npm run build && npm test`; `cd client && npm ci && npm run build && npm test`.
+  * **Single-Command Docker Run (Build + `prisma migrate deploy` + Seed + Serve on `:8080`, from repo root):** `docker compose up --build -d` → verify `curl -f http://localhost:8080/api/health`.
+  * **Host Build & Test Commands (from repo root):** `cd server && cp ../.env .env && npm ci && npm run prisma:generate && npx prisma migrate deploy && npm run prisma:seed && npm run build && npm test`; then `cd ../client && npm ci && npm run build && npm test`.
   * **Safe Synthetic Accounts:** `admin` (`admin@whatsss.local`), `user_demo` (`user_demo@whatsss.local`), and `user_other` (`user_other@whatsss.local`, via `npm run prisma:provision-user-b`). Passwords are never stored in Git or this PDF.
 
 ---
