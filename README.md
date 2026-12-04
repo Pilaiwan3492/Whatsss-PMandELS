@@ -92,7 +92,7 @@ cd Whatsss-PMandELS
 cp .env.example .env
 ```
 
-> **Security Enforcement:** The server and seed scripts reject template placeholder strings (such as `replace_with` or `changeme`) at startup. **Never commit real passwords, JWT secrets, or production tokens to Git.**
+> **Security Enforcement (`server/src/config/env.ts`):** The server and seed scripts reject template placeholder strings (`replace_with`, `placeholder`, `changeme`, `your_secret`, `example_secret`) in `JWT_SECRET` (when `NODE_ENV !== 'test'`) and require valid `DATABASE_URL` and `CLIENT_URL` (HTTPS for non-loopback hosts) in production. **Never commit real passwords, JWT secrets, or production tokens to Git.**
 
 | Variable | Purpose | Host vs. Docker / Example (from `.env.example` & `docker-compose.yml`) |
 |---|---|---|
@@ -135,8 +135,10 @@ docker compose down
 # 1. Start PostgreSQL 16 only
 docker compose up -d postgres
 
-# 2. Install dependencies, generate Prisma client, migrate & seed
+# 2. Install dependencies, configure server/.env (since env.ts loads .env from cwd), generate Prisma client, migrate & seed
 cd server
+cp ../.env .env
+# Ensure CLIENT_URL=http://localhost:5173 and DATABASE_URL uses localhost:5432 in server/.env
 npm ci
 npm run prisma:generate
 npx prisma migrate deploy
