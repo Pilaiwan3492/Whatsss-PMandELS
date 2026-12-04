@@ -1,37 +1,35 @@
-# AI-Use Declaration (Section 8.4)
+# AI-Use Declaration
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents  
 > **Project:** Whatsss — Personal Finance Management Web Application (Theme 7)  
-> **Team Members:** Pilaiwan Churdchu (67070503492), Aphichaya Klinhual (67070503447)  
-> **Assessment:** Project Deliverable 1  
+> **Team Members:** Pilaiwan Churdchu (`67070503492`, `@Pilaiwan3492`), Aphichaya Klinhual (`67070503447`, `@Apichaya251400`)  
+> **Assessment Scope:** Sprints 1–3, Labs 5–7, and Final Project Delivery (`v1.0.0-final`)  
+> **Document Version:** `v2.0-final-prep` (`Refs #70`)
 
 ---
 
-## 1. Declared AI Tools & Agents
-* **Antigravity AI Coding Assistant** (Powered by Google Gemini Models) — Assisted with repository scaffolding, document formatting, and engineering contract structuring.
-* **ChatGPT (OpenAI)** — Assisted team members with requirements auditing, boundary verification, and review checklists.
+## 1. Declared AI Tools & Coding Assistants
+
+* **Antigravity AI Coding Assistant (Google Gemini Models):** Assisted with repository scaffolding, TypeScript/React/Express/Prisma implementation drafts, Vitest/Supertest test generation, CI/CD workflow refinement, and engineering documentation formatting.
+* **ChatGPT (OpenAI):** Assisted team members with requirements auditing, boundary-case analysis, code review checklists, and documentation consistency checks.
 
 ---
 
-## 2. Actual AI Assistance Performed to Date (Repository Baseline Setup)
+## 2. Summary of AI Assistance & Human Verification Across Sprints 1–3
 
-### Oversight Level Definitions & Completion Status
-* **Human Verification:** Active domain validation, manual schema calibration, and rule inspection conducted directly by the authoring student on all AI-suggested content prior to commit.
-* **Peer Review (Process Definition):** Independent technical evaluation, architectural verification, and critique required to be conducted by the second team member on GitHub Pull Request #1.
-* **Pending Peer Review (Current Status):** Formal status denoting that while author-level human verification has been conducted, teammate peer review and formal PR sign-off on GitHub remain pending prior to merging into `sprint-1`. No peer review is claimed as completed until submitted and recorded on GitHub.
-
-| Engineering Activity | Actual AI Assistance to Date | Human Oversight Action Performed | Pending Verification Required | Status |
-|---|---|---|---|:---:|
-| **Repository Scaffolding & Configuration** | Assisted in drafting `README.md`, `.gitignore`, `.env.example`, `docker-compose.yml`, and `.github/` templates. | Team initialized repository structure and aligned local paths with course directory guidelines. | Formal peer inspection of baseline configuration files on GitHub PR #1. | [Pending Peer Review] |
-| **Requirements Baseline Structuring (Part A)** | Formatted SRS document (`docs/srs.md`) ensuring structural separation between full product scope and Sprint 1 Golden Slice. | Team defined stakeholder context, validated Theme 7 domain rules, and set user/admin privacy boundaries. | Final student sign-off on frozen requirements baseline prior to PR #1 merge. | [Pending Peer Review] |
-| **Feature Inventory & Traceability (Part B & D)** | Structured `docs/features.md`, `docs/traceability.md`, and roadmap `docs/sprints/plan.md` mapping requirements to features. | Team reviewed feature allocations (`F-01..F-19`), approved scope addition `F-18` (`FR-21`), and assigned admin features `F-19` (`FR-03`, `FR-04`). | Teammate peer verification of PR #1 traceability matrix on GitHub. | [Pending Peer Review] |
-| **Engineering Contracts & Test Specifications (Part E)** | Drafted `feature-contracts.md`, `test-specification.md`, and `dod.md` specifying API schemas, UI behaviors, and test matrices. | Team calibrated double-entry accounting rules, repayment boundary conditions, and test fixtures (`TEST-REPAY-03..04`). | Substantive peer review approval of PR #1 contracts prior to beginning implementation work packages. | [Pending Peer Review] |
+| Engineering Activity | AI Assistance Used | Human Verification & Oversight Performed | Teammate Peer Review & CI Verification |
+|---|---|---|---|
+| **Requirements, Contracts & Traceability (`docs/srs.md`, `features.md`, `system-sds.md`, `feature-contracts.md`, `traceability.md`)** | Drafted structured SRS/SDS sections, API contract tables, schema evolution plans, and traceability matrix updates across Sprint 1 (`PR #1`), Lab 7 (`PR #51`), Sprint 2/3 (`PR #61`), and Final Delivery (`PR #71`). | Both students calibrated Theme 7 domain rules (`BR-01`..`BR-10`), verified `NFR-DATA-01` vs `NFR-DATA-02` scope honesty, and ensured zero silent deletion of baseline requirements. | Peer-reviewed on GitHub (`PR #1`, `#51`, `#61`, `#68`, `#71`) with substantive comments and corrections prior to merge. |
+| **Backend & Frontend Implementation (`server/src/`, `client/src/`)** | Generated initial boilerplate and refactoring proposals for Express controllers/services, Prisma atomic transactions, row-locking (`FOR UPDATE`), and React/Bootstrap UI views (`F-01`..`F-19`). | Students manually inspected all financial math (split allocation, `BR-07 v1.1` repayment bounds, `BR-08` exclusion, `BIGINT`/decimal serialization), RBAC (`roleGuard`), and tenant isolation (`404` concealment). | Every implementation PR (`#8`–`#13`, `#43`, `#52`–`#53`, `#62`–`#66`) underwent reciprocal teammate review and passed all automated CI checks. |
+| **Automated Testing & TDD (`server/tests/`, `client/src/**/*.test.tsx`)** | Assisted in drafting unit, mocked integration, Live PostgreSQL 16 integration, and cross-sprint E2E/security test cases (`TEST-REPAY-07..16`, `TEST-FINAL-E2E-01`, `TEST-FINAL-SEC-01`, `TEST-AUTH-04-LOG`). | Students executed Red/Green TDD cycles (`DEF-OUT-01` in `PR #43`, `BR-07 v1.1` in `PR #52`), hardened negative assertions, and verified zero skipped/disabled required tests. | Verified by GitHub Actions CI (`ci.yml` + `ci-docker.yml`) on every commit with real PostgreSQL 16 execution. |
+| **Containerization, CI/CD & Cloud Run (`Dockerfile`, `docker-compose.yml`, `.github/workflows/`, `deploy/`)** | Assisted with multi-stage Dockerfile optimization, GitHub Actions workflow steps, `deploy/release.sh` JSON parsing fallback, and HTTPS-enforced `deploy/smoke_test.py`. | Students manually configured GCP Cloud Run, Cloud SQL, Artifact Registry, Secret Manager, and verified live post-deployment smoke tests and persistence across restarts. | Verified via live GitHub Actions Deploy runs and Check C-03 clean-clone container probes. |
+| **Final Delivery Report & Process Evidence (`docs/final-delivery/`, `README.md`, `contribution-log.md`)** | Assisted in organizing release history, Issue/PR chain summaries, defect/debt register tables, and reproducible setup instructions. | Students cross-checked every commit SHA, PR number, CI run ID, UAT record, and defect status against live GitHub and GCP Cloud Run evidence. | Peer-reviewed on `WP-14` PRs prior to `v1.0.0-final` release and LEB2 submission. |
 
 ---
 
-## 3. Student Ownership Statement
+## 3. Student Ownership & Integrity Statement
 
 Both team members affirm that:
-1. All AI-assisted outputs are treated strictly as proposals and drafts until critically reviewed, tested, and validated by human team members.
-2. The team understands and takes complete responsibility for the technical correctness, architectural integrity, and security compliance of all artifacts in this repository.
-3. No planned test or automated verification claim shall be recorded as an executed result without genuine supporting evidence from local execution.
+1. All AI-generated code, tests, configurations, and documentation were treated strictly as drafts until critically reviewed, executed, and validated by the authoring student and peer-reviewed by the teammate.
+2. No test result, CI run, UAT sign-off, or deployment evidence has been fabricated; every cited result corresponds to genuine execution recorded in GitHub Actions, Git history, or GCP Cloud Run.
+3. Both students understand and accept full technical accountability for the delivered product (`Whatsss`) and can independently explain any requirement, design decision, security control, or test case during assessment.
