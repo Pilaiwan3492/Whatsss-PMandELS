@@ -252,22 +252,34 @@ describe('Integration Test: PostgreSQL Live Database Password Persistence (TEST-
       );
     };
 
-    const origStdoutWrite = process.stdout.write.bind(process.stdout);
-    const origStderrWrite = process.stderr.write.bind(process.stderr);
+    // Buffer all console/stdout/stderr writes in memory without forwarding raw chunks
+    // to the original streams so neither passing nor failing runs can ever leak secrets to CI logs.
+    const bufferStreamWrite = (
+      chunk: Uint8Array | string,
+      encodingOrCb?: BufferEncoding | ((err?: Error | null) => void),
+      cb?: (err?: Error | null) => void
+    ): boolean => {
+      const encoding = typeof encodingOrCb === 'string' ? encodingOrCb : undefined;
+      const text = Buffer.isBuffer(chunk)
+        ? chunk.toString(encoding ?? 'utf8')
+        : chunk instanceof Uint8Array
+          ? Buffer.from(chunk).toString(encoding ?? 'utf8')
+          : String(chunk);
+      capturedLogs.push(text);
+      const callback = typeof encodingOrCb === 'function' ? encodingOrCb : cb;
+      if (typeof callback === 'function') {
+        callback(null);
+      }
+      return true;
+    };
 
     const logSpy = vi.spyOn(console, 'log').mockImplementation((...args: unknown[]) => recordArgs(...args));
     const infoSpy = vi.spyOn(console, 'info').mockImplementation((...args: unknown[]) => recordArgs(...args));
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation((...args: unknown[]) => recordArgs(...args));
     const errorSpy = vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => recordArgs(...args));
     const debugSpy = vi.spyOn(console, 'debug').mockImplementation((...args: unknown[]) => recordArgs(...args));
-    const stdoutSpy = vi.spyOn(process.stdout, 'write').mockImplementation(((chunk: any, ...args: any[]) => {
-      capturedLogs.push(String(chunk));
-      return origStdoutWrite(chunk, ...args);
-    }) as any);
-    const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(((chunk: any, ...args: any[]) => {
-      capturedLogs.push(String(chunk));
-      return origStderrWrite(chunk, ...args);
-    }) as any);
+    const stdoutSpy = vi.spyOn(process.stdout, 'write').mockImplementation(bufferStreamWrite as any);
+    const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(bufferStreamWrite as any);
 
     let createdUserId: string | null = null;
     try {
@@ -302,8 +314,14 @@ describe('Integration Test: PostgreSQL Live Database Password Persistence (TEST-
               throw new Error('Expected provisionAdmin() to insert admin row in Live PostgreSQL 16');
             }
             expect(persistedAdmin.role).toBe('ADMIN');
-            expect(persistedAdmin.password_hash).toMatch(BCRYPT_REGEX);
-            expect(persistedAdmin.password_hash).not.toContain(adminSentinelPassword);
+            expect(
+              BCRYPT_REGEX.test(persistedAdmin.password_hash),
+              'persisted admin password_hash must match bcrypt format'
+            ).toBe(true);
+            expect(
+              persistedAdmin.password_hash.includes(adminSentinelPassword),
+              'persisted admin password_hash must not contain plaintext password'
+            ).toBe(false);
             expect(await bcrypt.compare(adminSentinelPassword, persistedAdmin.password_hash)).toBe(true);
             provisionedHash = persistedAdmin.password_hash;
 
@@ -319,7 +337,10 @@ describe('Integration Test: PostgreSQL Live Database Password Persistence (TEST-
           throw err;
         }
       }
-      expect(provisionedHash).toMatch(BCRYPT_REGEX);
+      expect(
+        BCRYPT_REGEX.test(provisionedHash),
+        'provisioned admin hash must match bcrypt format'
+      ).toBe(true);
 
       // Confirm rollback left seeded admin_demo completely intact in Live PostgreSQL 16
       const intactAdminDemo = await prisma.user.findUnique({ where: { username: 'admin_demo' } });
@@ -371,11 +392,14 @@ describe('Integration Test: PostgreSQL Live Database Password Persistence (TEST-
         sanitizeLogMessage(`callback?password=${wrongSentinelPassword}&token=abc123`)
       ];
       for (const sample of sanitizedSamples) {
-        expect(sample).not.toContain(sentinelPassword);
-        expect(sample).not.toContain(wrongSentinelPassword);
+        expect(
+          sample.includes(sentinelPassword) || sample.includes(wrongSentinelPassword),
+          'sanitizeLogMessage() must redact all plaintext password values'
+        ).toBe(false);
       }
 
-      // 5. Assert zero plaintext password or password_hash leakage across ALL captured logs & HTTP responses
+      // 5. Assert zero plaintext password or password_hash leakage across ALL buffered logs & HTTP responses.
+      //    Use boolean assertions with symbolic labels so even a failing run never prints raw secrets to CI logs.
       const combinedLogs = capturedLogs.join('\n');
       const combinedResponses = JSON.stringify([
         { body: validRes.body, headers: validRes.headers },
@@ -384,19 +408,25 @@ describe('Integration Test: PostgreSQL Live Database Password Persistence (TEST-
         { body: disabledRes.body, headers: disabledRes.headers }
       ]);
 
-      const forbiddenSecrets = [
-        sentinelPassword,
-        wrongSentinelPassword,
-        unknownSentinelPassword,
-        adminSentinelPassword,
-        adminRepeatPassword,
-        sentinelHash,
-        provisionedHash
+      const forbiddenSecrets: Array<{ label: string; value: string }> = [
+        { label: 'sentinelPassword', value: sentinelPassword },
+        { label: 'wrongSentinelPassword', value: wrongSentinelPassword },
+        { label: 'unknownSentinelPassword', value: unknownSentinelPassword },
+        { label: 'adminSentinelPassword', value: adminSentinelPassword },
+        { label: 'adminRepeatPassword', value: adminRepeatPassword },
+        { label: 'sentinelHash', value: sentinelHash },
+        { label: 'provisionedHash', value: provisionedHash }
       ];
 
-      for (const secret of forbiddenSecrets) {
-        expect(combinedLogs).not.toContain(secret);
-        expect(combinedResponses).not.toContain(secret);
+      for (const { label, value } of forbiddenSecrets) {
+        expect(
+          value.length > 0 && combinedLogs.includes(value),
+          `Secret leak detected in buffered logs for [${label}] (raw stream output suppressed)`
+        ).toBe(false);
+        expect(
+          value.length > 0 && combinedResponses.includes(value),
+          `Secret leak detected in HTTP responses for [${label}] (raw response omitted)`
+        ).toBe(false);
       }
     } finally {
       logSpy.mockRestore();
