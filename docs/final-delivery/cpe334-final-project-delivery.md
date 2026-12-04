@@ -3,7 +3,7 @@
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **Assessment:** Final Project Delivery (100 points / 10% of course grade) | **Due:** 13 December 2026, 23:59  
 > **Document Status:** `v0.9-prep` — **Pre-Release Preparation Draft (`WP-14`, `Refs #70` / `PR #72`)**  
-> *(This preparation draft does **not** represent completed final release, deployment, or acceptance. Final `v1.0.0-final` commit SHA, final CI outputs, Cloud Run redeployment & persistence verification, merged `PR #71` appendices, YouTube video link, and compiled PDF page numbers remain **PENDING**.)*
+> *(WP-13 [PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71) has been merged into `staging-lab5` (`58564ee`). However, promotion to `main`, final CI, `v1.0.0-final` deployment, post-deployment persistence verification, final UAT, YouTube video, and compiled PDF remain **PENDING**. This preparation draft does **not** represent completed final release, deployment, or acceptance.)*
 
 ---
 
@@ -15,7 +15,7 @@
 | **Student 2** | Aphichaya Klinhual — Student ID: `67070503447` (`@Apichaya251400`) |
 | **Assigned Theme & Context** | Theme 7 — Personal Money and Expense Logging System (**Whatsss**) |
 | **Repository URL** | https://github.com/Pilaiwan3492/Whatsss-PMandELS |
-| **Target Final Tag & Commit (`main`)** | `v1.0.0-final` — `[PENDING: final main merge commit SHA after PR #71 & WP-14 release]` |
+| **Target Final Tag & Commit (`main`)** | `v1.0.0-final` — `[PENDING: final main merge commit SHA after staging-lab5 -> main promotion]` |
 | **Latest Historical Deployed Release** | `v0.2.0-sprint2-rc` (`467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade`, Cloud Run `whatsss-00030-k42`) |
 | **Deployed Application URL** | https://whatsss-sipqw4logq-as.a.run.app |
 | **Target Final Cloud Run Version** | `[PENDING: Cloud Run revision ID, image digest & APP_COMMIT_SHA for v1.0.0-final]` |
@@ -39,7 +39,7 @@
 
 ### 1.1 Product Feature Completion Table (`F-01`..`F-19`)
 
-| Feature ID | Feature Name | Sprint | Linked FR / BR / AC | Historical Evidence (`v0.2.0-sprint2-rc`, `467eb4c`) | Pre-Final (`PR #71`) & Final Status (`v1.0.0-final`) |
+| Feature ID | Feature Name | Sprint | Linked FR / BR / AC | Historical Evidence (`v0.2.0-sprint2-rc`, `467eb4c`) | Pre-Final (`WP-13` / `staging-lab5` `58564ee`) & Final Status (`v1.0.0-final`) |
 |---|---|:---:|---|---|---|
 | `F-01` | User Authentication (HttpOnly JWT Login/Logout/Session) | S1 | `FR-01`, `NFR-SEC-01`, `NFR-SEC-02`, `AC-01-1`..`01-5` | **Historically Verified:** `PR #8` (`b29ba59`), `auth.test.ts`, `db-password.test.ts`, `DEMO-LIVE-01` (`467eb4c`) | **Pre-Final Verified (`PR #71` `968d41f` `TEST-AUTH-04-LOG`); Final `v1.0.0-final` Pending** |
 | `F-02` | Role-Based Access Control & Tenant Isolation (`401`/`403`/`404`) | S1 + Lab 6 | `FR-02`, `BR-01`, `BR-10`, `NFR-SEC-02`, `AC-02-1`..`02-4` | **Historically Verified:** `PR #8`, `DEF-OUT-01` (`PR #43`, `098c28f`), `access.test.ts`, `roleGuard.test.ts` (`467eb4c`) | **Pre-Final Verified (`PR #71` `TEST-FINAL-SEC-01` 53 checks); Final `v1.0.0-final` Pending** |
@@ -86,7 +86,7 @@
 | **Lab 6 Independent UAT & Fix** | 2026-11-21 – 2026-11-22 | [PR #39](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/39)–[#46](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/46) → `main` ([PR #44](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/44)) | `098c28f` / `69e6ac5` | **Historical:** Partner UAT (`SingSlot`), TDD Red/Green fix for `DEF-OUT-01` (case-insensitive `roleGuard` URL path), retest sign-off. |
 | **Lab 7 Maintenance (`BR-07 v1.1`)** | 2026-11-25 – 2026-11-26 | Contract [PR #51](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/51) → Backend [PR #52](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/52) → UI [PR #53](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/53) → `main` ([PR #54](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/54)) | `9054b45` | **Historical:** Contract-first change to `F-07`/`BR-07 v1.1` with RED/GREEN TDD (`1bf411d` → `aab601d`) and Cloud Run redeploy. |
 | **Deliverable 2 (`WP-07`..`WP-12`)** | 2026-11-26 – 2026-11-28 | Contracts [PR #61](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/61) → Features [PR #62](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/62)–[#66](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/66) → `main` ([PR #67](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/67), [#68](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/68)) | `v0.2.0-sprint2-rc` (`467eb4c` / `69c0086`) | **Historical (Latest Deployed):** Sprint 2 & 3 feature implementation (`F-10`..`F-19`), `548/548` backend + `104/104` frontend tests, Cloud Run Deploy #13 (`whatsss-00030-k42`). |
-| **Target Final Delivery (`WP-13` & `WP-14`)** | `PENDING` | `WP-13` ([PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71) open) + `WP-14` ([PR #72](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/72) open prep) → `staging-lab5` → `main` | `v1.0.0-final` `[PENDING]` | **Pending:** Merge `PR #71` & `PR #72`, promote `staging-lab5` → `main`, run final CI, deploy `v1.0.0-final` to Cloud Run, verify post-restart persistence, record demo video & compile final PDF. |
+| **Target Final Delivery (`WP-13` & `WP-14`)** | `PENDING` | `WP-13` ([PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71) merged `58564ee`) + `WP-14` ([PR #72](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/72) open prep) → `staging-lab5` → `main` | `v1.0.0-final` `[PENDING]` | **Pending:** `WP-13` (`PR #71`) is merged into `staging-lab5`. Merge `PR #72`, promote `staging-lab5` → `main`, run final CI, deploy `v1.0.0-final` to Cloud Run, verify post-restart persistence, record demo video & compile final PDF. |
 
 ---
 
@@ -162,16 +162,16 @@
 | `NFR-PERF-01`, `NFR-USAB-01` | Draft header labels never specified as SRS measurable targets | — | — | Not baseline requirements in `docs/srs.md` | **`SKIPPED`** |
 
 ### 3.2 Embedded Engineering Appendices (Pending Final Compilation)
-`[PENDING: PR #71 (WP-13) is currently open and pending peer review & merge. Once PR #71 merges to staging-lab5 and v1.0.0-final is tagged on main, embed the complete synchronized source documents from the final main commit directly as Appendices A–E in the self-contained PDF with internal page references:]`
+`[PENDING: WP-13 (PR #71) has been merged into staging-lab5 (58564ee). Once staging-lab5 is promoted to main and v1.0.0-final is tagged, embed the complete synchronized source documents from the final main commit directly as Appendices A–E in the self-contained PDF with internal page references:]`
 
-* **Appendix A:** Complete Final SRS (`docs/srs.md` — updated on `PR #71`, pending merge) — `[TBD Page]`
-* **Appendix B:** Complete Feature Inventory (`docs/features.md` — updated on `PR #71`, pending merge) — `[TBD Page]`
-* **Appendix C:** System-Level SDS (`docs/system-sds.md` — updated on `PR #71`, pending merge) — `[TBD Page]`
+* **Appendix A:** Complete Final SRS (`docs/srs.md` — updated in `WP-13` `58564ee` on `staging-lab5`) — `[TBD Page]`
+* **Appendix B:** Complete Feature Inventory (`docs/features.md` — updated in `WP-13` `58564ee` on `staging-lab5`) — `[TBD Page]`
+* **Appendix C:** System-Level SDS (`docs/system-sds.md` — updated in `WP-13` `58564ee` on `staging-lab5`) — `[TBD Page]`
 * **Appendix D:** Sprint 1–3 Feature Contracts & Authoritative Software Test Specifications (`[TBD Page]`):
   * [`docs/sprints/sprint-1/feature-contracts.md`](../sprints/sprint-1/feature-contracts.md) & [`docs/sprints/sprint-1/test-specification.md`](../sprints/sprint-1/test-specification.md) *(Sprint 1 + Lab 7 STS)*
-  * [`docs/sprints/sprint-2/feature-contracts.md`](../sprints/sprint-2/feature-contracts.md) & [`docs/sprints/sprint-2/test-specification.md`](../sprints/sprint-2/test-specification.md) *(Authoritative Sprint 2 & Sprint 3 STS for `F-10`..`F-19`, owned by `WP-12`/`WP-13`, updated on `PR #71` pending merge)*
-  * [`docs/sprints/sprint-3/feature-contracts.md`](../sprints/sprint-3/feature-contracts.md) *(updated on `PR #71`, pending merge)*
-* **Appendix E:** Final Requirement-to-Verification Traceability Matrix (`docs/traceability.md` — updated on `PR #71`, pending merge) — `[TBD Page]`
+  * [`docs/sprints/sprint-2/feature-contracts.md`](../sprints/sprint-2/feature-contracts.md) & [`docs/sprints/sprint-2/test-specification.md`](../sprints/sprint-2/test-specification.md) *(Authoritative Sprint 2 & Sprint 3 STS for `F-10`..`F-19`, owned by `WP-12`/`WP-13`, updated in `58564ee`)*
+  * [`docs/sprints/sprint-3/feature-contracts.md`](../sprints/sprint-3/feature-contracts.md) *(updated in `58564ee`)*
+* **Appendix E:** Final Requirement-to-Verification Traceability Matrix (`docs/traceability.md` — updated in `WP-13` `58564ee` on `staging-lab5`) — `[TBD Page]`
 
 ---
 
@@ -179,18 +179,19 @@
 
 ### 4.1 Pre-Final Automated Build, Test & CI Verification (vs. Pending `v1.0.0-final`)
 
-> **Important Evidence Distinction:** The results below are **historical (`v0.2.0-sprint2-rc`)** and **pre-final (`WP-13` on open `PR #71`)**. They do **not** replace the mandatory final CI run on the `v1.0.0-final` commit on `main`.
+> **Important Evidence Distinction:** The results below distinguish **historical (`v0.2.0-sprint2-rc`)**, **`WP-13` implementation/doc-sync commits (`968d41f`, `853665f`)**, and the **`PR #71` merge commit on `staging-lab5` (`58564ee`)**. They do **not** replace the mandatory final CI run on the `v1.0.0-final` commit on `main`.
 
 | Scope / Milestone | Commit SHA / Branch | GitHub Actions CI Run(s) | Verified Counts & Scope | Classification |
 |---|---|---|---|---|
 | **Historical Release (`v0.2.0-sprint2-rc`)** | `467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade` (`main`) | [Main CI #315 (`46151836583`)](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/46151836583) | `548/548` backend (incl. Live PG16), `104/104` frontend, `0` failed, `0` skipped; Docker & C-03 passed | **Historical Baseline** (`v0.2.0-sprint2-rc`) |
-| **`WP-13` Pre-Final Implementation (`PR #71`)** | `968d41fa96b56a0b5f25e2fca611a1c719cb6b2e` (prior `12ca0a3`, `e7466a4`, `b067692`, `d287a72`) | [CI `47398069116`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47398069116) & [C-01 `47398079542`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47398079542) | **`551/551` backend (`43` files, `93` Live PG16 tests), `104/104` frontend (`10` files), `0` failed, `0` skipped**; Security matrix `53` checks (`51` HTTP + `2` privacy/hashing); Password-log integration (`db-password.test.ts`): `4/4` | **Pre-Final Evidence** *(Pending `PR #71` merge)* |
-| **`WP-13` Latest Doc Sync (`PR #71`)** | `853665fcf0dfd035782f659b117883114a996c8e` (`feat/final-verification-and-traceability`) | [CI `47400902702`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47400902702) & [C-01 `47400914598`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47400914598) | All 6 CI & Docker checks passed (`completed / success`) | **Pre-Final Evidence** *(Pending `PR #71` merge)* |
-| **Final Release (`v1.0.0-final`)** | `[PENDING: main merge SHA]` | `[PENDING: Main CI & Deploy runs]` | Full backend + frontend + Live PG16 + Docker + C-03 on final `main` commit | **PENDING `v1.0.0-final`** |
+| **`WP-13` Implementation Commit (`PR #71`)** | `968d41fa96b56a0b5f25e2fca611a1c719cb6b2e` (prior `12ca0a3`, `e7466a4`, `b067692`, `d287a72`) | [CI `47398069116`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47398069116) & [C-01 `47398079542`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47398079542) | **`551/551` backend (`43` files, `93` Live PG16 tests), `104/104` frontend (`10` files), `0` failed, `0` skipped**; Security matrix `53` checks (`51` HTTP + `2` privacy/hashing); Password-log integration (`db-password.test.ts`): `4/4` | **Pre-Final Implementation** (`PR #71`) |
+| **`WP-13` Doc Sync Commits (`PR #71`)** | `853665fcf0dfd035782f659b117883114a996c8e` (final `PR #71` doc commit: `07104d7`) | [CI `47400902702`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47400902702) & [C-01 `47400914598`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47400914598) (`853665f`) | All 6 CI & Docker checks passed (`completed / success`) on `853665f` | **Pre-Final Doc Sync** (`PR #71`) |
+| **`PR #71` Merge Commit (`staging-lab5`)** | `58564eebca1ac13d2a7bb75c88747daaca670524` (`staging-lab5`) | [CI `47407624787`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47407624787) | `Continuous Integration (CI)` `completed / success` on `staging-lab5` merge commit `58564ee` | **Staging Integration** (`staging-lab5`) |
+| **Final Release (`v1.0.0-final`)** | `[PENDING: main merge SHA]` | **`Not yet verified` / `[PENDING: Main CI & Deploy runs]`** | Full backend + frontend + Live PG16 + Docker + C-03 on final `main` commit | **PENDING `v1.0.0-final`** |
 
-### 4.2 Two Selected Automated Test Excerpts (`PR #71` Pre-Final Suite — Final `v1.0.0-final` Run Pending)
+### 4.2 Two Selected Automated Test Excerpts (`WP-13` Staging Suite — Final `v1.0.0-final` Run Pending)
 
-> **Source Notice:** The verbatim excerpts below are taken from `server/tests/e2e/final-release-journey.test.ts` on `PR #71` (`968d41f` / `853665f`, verified in CI [`47398069116`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47398069116)). After `PR #71` merges and `v1.0.0-final` is tagged, their execution output will be re-anchored to the final `main` CI run.
+> **Source Notice:** The verbatim excerpts below are from `server/tests/e2e/final-release-journey.test.ts` (merged into `staging-lab5` via `PR #71` at `58564ee`, CI [`47407624787`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47407624787); prior implementation commit `968d41f` CI [`47398069116`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47398069116)). Final `v1.0.0-final` execution output on `main` remains **PENDING**.
 
 #### Excerpt 1 — Domain & Cross-Feature Rule (`TEST-FINAL-E2E-01`: `BR-06` Split Balance & `BR-07 v1.1` Minimum Repayment Floor `500.00 THB`)
 *(Note: Tests `BR-06` split sum validation `422 ALLOCATION_SUM_MISMATCH` and `BR-07 v1.1` `MIN_REPAYMENT_FLOOR` `500.00 THB` rejection `422 MIN_REPAYMENT_NOT_MET`; `MIN_CASH_RESERVE` `100.00 THB` is verified in `db-repayment.test.ts`.)*
@@ -266,23 +267,23 @@
     expect(userAdminGetRes.body.error.code).toBe('ADMIN_ONLY_ENDPOINT');
 ```
 
-#### Pre-Final Execution Output for Excerpts 1 & 2 (`PR #71`, Pending Merge & Final `v1.0.0-final` Run)
+#### Pre-Final Execution Output for Excerpts 1 & 2 (`WP-13` / `staging-lab5` `58564ee` — Final `v1.0.0-final` Run Pending)
 * **Test File:** `server/tests/e2e/final-release-journey.test.ts` (`TEST-FINAL-E2E-01` & `TEST-FINAL-SEC-01`)
-* **Verified Commits & CI Runs:** `968d41fa96b56a0b5f25e2fca611a1c719cb6b2e` ([CI `47398069116`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47398069116)) and `853665fcf0dfd035782f659b117883114a996c8e` ([CI `47400902702`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47400902702))
-* **Actual GitHub Actions CI Job Results (`47400902702`):**
+* **Verified Commits & CI Runs:** Implementation `968d41fa96b56a0b5f25e2fca611a1c719cb6b2e` ([CI `47398069116`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47398069116)), Doc Sync `853665fcf0dfd035782f659b117883114a996c8e` ([CI `47400902702`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47400902702)), and `PR #71` `staging-lab5` merge `58564eebca1ac13d2a7bb75c88747daaca670524` ([CI `47407624787`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47407624787))
+* **Actual GitHub Actions CI Job Results (`47400902702` & `47407624787`):**
   * `Backend Test & Build`: **`completed / success`** (`551/551` backend tests across `43` files incl. `93` Live PostgreSQL 16 tests, `0` failed, `0` skipped; `TEST-FINAL-E2E-01` & `TEST-FINAL-SEC-01` passed)
   * `Frontend Test & Build`: **`completed / success`** (`104/104` frontend tests across `10` files, `0` failed, `0` skipped)
   * `Secret & Credential Leak Scan`, `Docker Container Build & Probe`, `Check C-03 Clean Clone Build & Run Verification`: **`completed / success`**
-* **Final `v1.0.0-final` Execution Output:** **`PENDING`** *(to be captured from the final `main` CI run after `PR #71` merges)*.
+* **Final `v1.0.0-final` Execution Output:** **`PENDING`** *(to be captured from the final `main` CI run after `staging-lab5` → `main` promotion)*.
 
 ### 4.3 Independent UAT & Re-Test Summary (Strictly Separated by Authority)
 
 | Authority Category | Tester(s) | Environment & Version | Scope & Result | Final `v1.0.0-final` Status |
 |---|---|---|---|---|
 | **External Partner UAT (`[EXT-UAT]`)** | SingSlot Partner Team (`@lephirada`, `@Phenwatsa`) | Cloud Run `whatsss-00020-65k` (`ba2f9dd`) → Retest `098c28f` | `6/6` Sprint 1 cases (`UAT-S1-01`..`06`) passed after `DEF-OUT-01` retest sign-off ([Issue #38](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/38)). Not re-run externally on Sprint 2–3. | Historical baseline |
-| **Non-Author Live Cloud Run UAT (`[PEER-LIVE]`)** | `@Pilaiwan3492` on `@Apichaya251400`'s features (`PEER-LIVE-01`..`03`); `@Apichaya251400` on `@Pilaiwan3492`'s features (`PEER-LIVE-04`..`09`) | Live Cloud Run **`whatsss-00030-k42` (`467eb4c`, `v0.2.0-sprint2-rc`)** | `9/9` non-author live cases covering `F-07` FE + `F-10`..`F-19` + `BR-10` passed on `whatsss-00030-k42` (recorded in `docs/sprints/sprint-3/final-uat-and-retest.md` on `PR #71`). | Historical RC (`whatsss-00030-k42`); **`v1.0.0-final` acceptance pending** |
-| **Non-Author Peer PR Reviews (`[PEER-PR]`)** | Reciprocal teammate reviews on GitHub | GitHub PRs `#51`–`#53`, `#62`–`#66`, `#71`, `#72` | `PEER-PR-01`..`04` (`PASS`); `PEER-PR-05` (`PR #71`) & `PR #72` (`INCOMPLETE` pending approval & merge). | **In Progress** |
-| **Automated Live PG16 Regression (`[AUTO-PG16]`)** | CI Runner (not Independent UAT) | GitHub Actions `whatsss_test` (`968d41f` / `853665f`) | `551/551` backend (`93` Live PG16) + `104/104` frontend on `PR #71` (pre-final). | **Pending `PR #71` merge & `v1.0.0-final` CI** |
+| **Non-Author Live Cloud Run UAT (`[PEER-LIVE]`)** | `@Pilaiwan3492` on `@Apichaya251400`'s features (`PEER-LIVE-01`..`03`); `@Apichaya251400` on `@Pilaiwan3492`'s features (`PEER-LIVE-04`..`09`) | Live Cloud Run **`whatsss-00030-k42` (`467eb4c`, `v0.2.0-sprint2-rc`)** | `9/9` non-author live cases covering `F-07` FE + `F-10`..`F-19` + `BR-10` passed on `whatsss-00030-k42` (recorded in [`docs/sprints/sprint-3/final-uat-and-retest.md`](../sprints/sprint-3/final-uat-and-retest.md)). | Historical RC (`whatsss-00030-k42`); **`v1.0.0-final` acceptance pending** |
+| **Non-Author Peer PR Reviews (`[PEER-PR]`)** | Reciprocal teammate reviews on GitHub | GitHub PRs `#51`–`#53`, `#62`–`#66`, `#71`, `#72` | `PEER-PR-01`..`04` (`PASS`); `PEER-PR-05` (`PR #71` approved by `@Pilaiwan3492` at `2026-12-04T19:22:09Z`, merged `58564ee` — `PASS`); `PR #72` (`INCOMPLETE` pending `@Apichaya251400` review & merge). | **In Progress (`PR #72` pending)** |
+| **Automated Live PG16 Regression (`[AUTO-PG16]`)** | CI Runner (not Independent UAT) | GitHub Actions `whatsss_test` (`58564ee` `staging-lab5`) | `551/551` backend (`93` Live PG16) + `104/104` frontend merged into `staging-lab5` (CI `47407624787`). | **Pending `v1.0.0-final` `main` CI** |
 
 ### 4.4 Final Defect Status, Known Limitations & Technical Debt Register
 
@@ -290,11 +291,12 @@
 
 | Defect ID | Severity | Affected Feature / Behavior | Root Cause & Historical Fix | Historical Fix Version | Final `v1.0.0-final` Re-Verification |
 |---|:---:|---|---|---|---|
-| `DEF-OUT-01` | **High (Security)** | `F-02` / `BR-10`: Case-sensitive URL path matching in `roleGuard.ts` allowed mixed-case routes (`/api/Accounts`, `/API/ACCOUNTS`) to bypass `403`. | Normalized `prefix.toLowerCase()` and `path.toLowerCase()` in `roleGuard.ts` (`2468087`, merged `4d7fc34` [PR #43](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/43)). | **Historically Resolved** (`098c28f`, SingSlot retest `PASS`) | **PENDING** *(Pre-final `TEST-FINAL-SEC-01` green on `PR #71`; final `v1.0.0-final` run pending)* |
+| `DEF-OUT-01` | **High (Security)** | `F-02` / `BR-10`: Case-sensitive URL path matching in `roleGuard.ts` allowed mixed-case routes (`/api/Accounts`, `/API/ACCOUNTS`) to bypass `403`. | Normalized `prefix.toLowerCase()` and `path.toLowerCase()` in `roleGuard.ts` (`2468087`, merged `4d7fc34` [PR #43](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/43)). | **Historically Resolved** (`098c28f`, SingSlot retest `PASS`) | **PENDING** *(Pre-final `TEST-FINAL-SEC-01` green in `WP-13` / `58564ee`; final `v1.0.0-final` run pending)* |
 | `DEF-OUT-02` | **Low (Contract)** | `F-01` / `AC-01-5`: Unauthenticated `POST /api/auth/logout` behavior clarification. | Aligned `AC-01-5` & SDS §7.6/§8 idempotent `200 OK` cookie-clear contract + regression tests (`803d9bd`, `a507508`, [PR #43](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/43)). | **Historically Closed (By-Design)** (`098c28f`) | **PENDING** *(Final `v1.0.0-final` regression pending)* |
 | `DEF-S3-01` | **Medium (Correctness)** | `F-17` / `F-18`: `BIGINT` `sequence_number` serialization, stale category report after failed date-filter request, and allocation snapshot fidelity. | Fixed in `590b1ad` & `e23416a` ([PR #66](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/66)); added `TEST-UI-REP-CAT-04` (`55fe673`). | **Historically Resolved** (`5c687a6` / `467eb4c`) | **PENDING** *(Final `v1.0.0-final` regression pending)* |
+| `CHG-BR07-v1.1` | **Approved Change (Business Rule)** | `F-07` / `BR-07 v1.1`: Credit card repayment floor (`500.00 THB` or `10%`, full settlement if `< 500.00`), zero-debt guard, and `100.00 THB` cash reserve. | Contract-first change (`PR #51` `c358630`), backend TDD (`PR #52` `7700cba`), UI (`PR #53` `31597de`), released `9054b45` (`PR #54`). | **Historically Verified** (`9054b45`, `v0.2.0-sprint2-rc`) | **PENDING** *(Pre-final `TEST-FINAL-E2E-01` green in `58564ee`; final `v1.0.0-final` run pending)* |
 
-> **Blocker Disclosure:** No unresolved Critical or High defects are currently known in `v0.2.0-sprint2-rc` or `PR #71`. However, **final zero-blocker sign-off cannot be declared until `PR #71` merges and `v1.0.0-final` passes final CI, Cloud Run deployment, and post-redeployment verification**.
+> **Blocker Disclosure:** No unresolved Critical or High defects are currently known in `v0.2.0-sprint2-rc` or `staging-lab5` (`58564ee`). However, **final zero-blocker sign-off cannot be declared until `staging-lab5` is promoted to `main` (`v1.0.0-final`) and passes final CI, Cloud Run deployment, and post-redeployment verification**.
 
 #### B. Known Limitations & Technical Debt
 
@@ -310,8 +312,8 @@
 | DoD Criterion | Required Standard | Current Evidence & Status |
 |---|---|---|
 | **1. Required Behavior (`F-01`..`F-19`)** | All Sprint 1–3 features and approved changes (`BR-07 v1.1`) implemented and working end-to-end. | **Implemented & Historically Verified** on `v0.2.0-sprint2-rc` (`467eb4c`); **Final `v1.0.0-final` Verification Pending**. |
-| **2. Automated Tests & Regression** | Unit, mocked integration, Live PG16, E2E, and frontend suites pass with `0 failed`, `0 skipped` on final `main` commit. | **Partially Verified (Pre-Final):** `PR #71` CI green (`551/551` backend, `104/104` frontend); **Final `v1.0.0-final` CI Pending**. |
-| **3. Peer Review & Integration** | Every branch peer-reviewed, integrated via `staging-lab5`, and released to `main`. | **In Progress:** `WP-01`..`WP-12` merged; `PR #71` (`WP-13`) and `PR #72` (`WP-14` prep) open & pending review/merge. |
+| **2. Automated Tests & Regression** | Unit, mocked integration, Live PG16, E2E, and frontend suites pass with `0 failed`, `0 skipped` on final `main` commit. | **Pre-final evidence only:** `WP-13` (`PR #71`) merged into `staging-lab5` (`58564ee`, CI `47407624787`); **Final `v1.0.0-final` `main` CI Pending**. |
+| **3. Peer Review & Integration** | Every branch peer-reviewed, integrated via `staging-lab5`, and released to `main`. | **In Progress:** `WP-01`..`WP-13` merged into `staging-lab5` (`58564ee`); `PR #72` (`WP-14` prep) open & pending review; `staging-lab5` → `main` release **Pending**. |
 | **4. Independent Acceptance (UAT)** | External partner UAT reused and Sprint 2–3 journeys verified by non-author tester; final release accepted. | **Historically Verified (RC):** `SingSlot` (`ba2f9dd`/`098c28f`) + `PEER-LIVE-01..09` (`whatsss-00030-k42`); **Final `v1.0.0-final` Acceptance Pending**. |
 | **5. Cloud Deployment & Durability** | Final tag `v1.0.0-final` deployed via `deploy.yml` to Cloud Run; durable data survives restart/redeploy. | **PENDING:** Latest deploy is `v0.2.0-sprint2-rc` (`whatsss-00030-k42`); `v1.0.0-final` deploy & post-redeploy persistence check not yet executed. |
 | **6. Clean-Clone & Reproducible Setup** | Clean-clone Docker build/run/test (`C-03`) and `README.md`/setup docs verified on final release. | **Pre-Final Docs Updated (`PR #72`)**; **Final `v1.0.0-final` C-03 & PDF Appendices Pending**. |

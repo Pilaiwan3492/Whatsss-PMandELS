@@ -5,7 +5,8 @@
 > **Assigned Theme:** Theme 7 — Personal Money and Expense Logging System  
 > **Repository:** https://github.com/Pilaiwan3492/Whatsss-PMandELS  
 > **Latest Deployed Cloud Run Release:** https://whatsss-sipqw4logq-as.a.run.app (`v0.2.0-sprint2-rc`, `467eb4c`, revision `whatsss-00030-k42`)  
-> **Target Final Release:** `v1.0.0-final` *(Pending `PR #71` merge, `main` release, and Cloud Run redeployment under `WP-14` / Issue `#70`)*
+> **Staging Integration Status:** `WP-13` ([PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71)) has been merged into `staging-lab5` (`58564ee`).  
+> **Target Final Release:** `v1.0.0-final` *(Promotion to `main`, final CI, `v1.0.0-final` Cloud Run deployment, and post-deployment verification remain pending under `WP-14` / Issue `#70`.)*
 
 ---
 
@@ -27,7 +28,7 @@
 | **Sprint 1 (`v0.1.0-sprint1`, `f84e7b1`)** | `F-01`..`F-09` | **Historical Release:** HttpOnly JWT authentication (`FR-01`), RBAC & tenant isolation (`BR-01`, `BR-10`), 5 account types & opening balance (`BR-02`), income (`FR-07`), credit card purchase with split allocations (`BR-05`, `BR-06`), credit card repayment (`BR-07`, `BR-08`), summaries & Golden Journey UI (`F-08`, `F-09`). |
 | **Lab 5–7 Maintenance (`ba2f9dd`, `098c28f`, `9054b45`)** | `F-01`, `F-02`, `F-07` | **Historical Releases:** Single-container Docker & GCP Cloud Run CD pipeline (`deploy.yml`), case-insensitive `roleGuard` URL path fix (`DEF-OUT-01`), and `BR-07 v1.1` repayment rules (min `500.00 THB` or `10%` of debt unless full settlement, zero-debt guard, `100.00 THB` cash reserve). |
 | **Sprint 2 & Sprint 3 RC (`v0.2.0-sprint2-rc`, `467eb4c`)** | `F-10`..`F-19` | **Latest Deployed Release on `main` & Cloud Run:** Includes Sprint 2 custom accounts (`F-10`), cash transfers (`F-11`), peer lending (`F-12`), general loans (`F-13`), favorite/duplicate (`F-14`), search/filter (`F-15`), atomic corrections (`F-16`), Admin User Directory (`F-19`), and Sprint 3 category spending reports (`F-17`) and immutable audit history & zero-balance account archival (`F-18`). |
-| **Target Final Delivery (`v1.0.0-final`)** | `F-01`..`F-19` | **Target Release (Pending):** Will integrate `WP-13` (`PR #71` final cross-sprint E2E, access matrix, password-log hygiene, UAT/traceability) and `WP-14` (`Issue #70` final PDF, `main` tag `v1.0.0-final`, Cloud Run redeploy, and post-restart durability verification). |
+| **Target Final Delivery (`v1.0.0-final`)** | `F-01`..`F-19` | **Target Release (Pending):** `WP-13` (`PR #71`, `58564ee`) has been merged into `staging-lab5`. Promotion to `main`, final CI, `v1.0.0-final` Cloud Run deployment, post-restart durability verification, demo video, and final PDF remain pending under `WP-14` / Issue `#70`. |
 
 ---
 
