@@ -131,7 +131,7 @@
 
 ### 2.5 Team Contributions & AI-Use Declaration
 * Full dual-student contribution and reciprocal review log: [`docs/contribution-log.md`](../contribution-log.md) *(to be embedded in final PDF)*.
-* Full AI-use declaration and human oversight record: [`docs/ai-use-declaration.md`](../ai-use-declaration.md) *(to be embedded in final PDF; pending teammate confirmation on PR #72)*.
+* Full AI-use declaration and human oversight record: [`docs/ai-use-declaration.md`](../ai-use-declaration.md) *(to be embedded in final PDF; teammate confirmation provided by `@Apichaya251400` on PR #72 at `2026-12-04T19:48:05Z`; final `v1.0.0-final` sign-off pending)*.
 
 ---
 
@@ -282,7 +282,7 @@
 |---|---|---|---|---|
 | **External Partner UAT (`[EXT-UAT]`)** | SingSlot Partner Team (`@lephirada`, `@Phenwatsa`) | Cloud Run `whatsss-00020-65k` (`ba2f9dd`) → Retest `098c28f` | `6/6` Sprint 1 cases (`UAT-S1-01`..`06`) passed after `DEF-OUT-01` retest sign-off ([Issue #38](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/38)). Not re-run externally on Sprint 2–3. | Historical baseline |
 | **Non-Author Live Cloud Run UAT (`[PEER-LIVE]`)** | `@Pilaiwan3492` on `@Apichaya251400`'s features (`PEER-LIVE-01`..`03`); `@Apichaya251400` on `@Pilaiwan3492`'s features (`PEER-LIVE-04`..`09`) | Live Cloud Run **`whatsss-00030-k42` (`467eb4c`, `v0.2.0-sprint2-rc`)** | `9/9` non-author live cases covering `F-07` FE + `F-10`..`F-19` + `BR-10` passed on `whatsss-00030-k42` (recorded in [`docs/sprints/sprint-3/final-uat-and-retest.md`](../sprints/sprint-3/final-uat-and-retest.md)). | Historical RC (`whatsss-00030-k42`); **`v1.0.0-final` acceptance pending** |
-| **Non-Author Peer PR Reviews (`[PEER-PR]`)** | Reciprocal teammate reviews on GitHub | GitHub PRs `#51`–`#53`, `#62`–`#66`, `#71`, `#72` | `PEER-PR-01`..`04` (`PASS`); `PEER-PR-05` (`PR #71` approved by `@Pilaiwan3492` at `2026-12-04T19:22:09Z`, merged `58564ee` — `PASS`); `PR #72` (`INCOMPLETE` pending `@Apichaya251400` review & merge). | **In Progress (`PR #72` pending)** |
+| **Non-Author Peer PR Reviews (`[PEER-PR]`)** | Reciprocal teammate reviews on GitHub | GitHub PRs `#51`–`#53`, `#62`–`#66`, `#71`, `#72` | `PEER-PR-01`..`04` (`PASS`); `PEER-PR-05` (`PR #71` approved by `@Pilaiwan3492` at `2026-12-04T19:22:09Z`, merged `58564ee` — `PASS`); `PR #72` (`@Apichaya251400` confirmed AI-Use Declaration on `2026-12-04T19:48:05Z`; prior `CHANGES_REQUESTED` `2026-12-04T18:51:35Z`; final approval & merge pending). | **In Progress (`PR #72` final approval & merge pending)** |
 | **Automated Live PG16 Regression (`[AUTO-PG16]`)** | CI Runner (not Independent UAT) | GitHub Actions `whatsss_test` (`968d41f` & `staging-lab5` `58564ee`) | Implementation `968d41f` (CI `47398069116`): `551/551` backend (`93` Live PG16) + `104/104` frontend; `staging-lab5` merge `58564ee` (CI `47407624787`): all 5 CI jobs `completed / success`. | **Pending `v1.0.0-final` `main` CI** |
 
 ### 4.4 Final Defect Status, Known Limitations & Technical Debt Register
