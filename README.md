@@ -3,135 +3,210 @@
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents  
 > **Semester:** 1/2026 | Group Project  
 > **Assigned Theme:** Theme 7 — Personal Money and Expense Logging System  
+> **Repository:** https://github.com/Pilaiwan3492/Whatsss-PMandELS  
+> **Latest Deployed Cloud Run Release:** https://whatsss-sipqw4logq-as.a.run.app (`v0.2.0-sprint2-rc`, `467eb4c`, revision `whatsss-00030-k42`)  
+> **Staging Integration Status:** `WP-13` ([PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71)) has been merged into `staging-lab5` (`58564ee`).  
+> **Target Final Release:** `v1.0.0-final` *(Promotion to `main`, final CI, `v1.0.0-final` Cloud Run deployment, and post-deployment verification remain pending under `WP-14` / Issue `#70`.)*
 
 ---
 
 ## 1. Development Team (Pair Arrangement)
-* **Pilaiwan Churdchu** (Student ID: 67070503492)
-* **Aphichaya Klinhual** (Student ID: 67070503447)
+
+* **Pilaiwan Churdchu** (Student ID: `67070503492`, GitHub: `@Pilaiwan3492`)
+* **Aphichaya Klinhual** (Student ID: `67070503447`, GitHub: `@Apichaya251400`)
 
 ---
 
-## 2. Project Overview
+## 2. Project Overview & Three-Sprint Scope
 
-**Whatsss** is a personal finance management web application engineered for multi-user environments. Each user maintains complete privacy over their personal ledgers. The platform supports five distinct account categories (Cash, Loan Taken, Loan Given, Income, and Expense), enforces mathematical balance validation via multi-line allocation splits, and strictly separates platform administration from private user financial data.
+**Whatsss** is a full-stack personal finance management web application built for multi-user environments with strict tenant isolation, immutable audit trails, and role-based financial privacy. Each regular user (`USER`) manages five domain account categories (`CASH`, `LOAN_TAKEN`, `LOAN_GIVEN`, `INCOME`, `EXPENSE`), while platform administrators (`ADMIN`) manage user governance and are strictly blocked from all user financial endpoints (`BR-10`, HTTP `403`).
 
-### Frozen Engineering Baseline
-* **Product Scope:** Covers the complete Theme 7 Personal Money and Expense Logging System specification across a three-sprint development lifecycle.
-* **Sprint 1 Implementation Scope:** Restricted strictly to the foundational **Golden Domain Journey** (`F-01` to `F-09`) with authentication, backend authorization, persistence, and automated verification.
+### Release History & Scope (`F-01`..`F-19`)
 
----
-
-## 3. Sprint 1 Goal & Golden Domain Journey (3 Recorded Transactions)
-
-The goal of Sprint 1 is to deliver a verified, runnable vertical slice that executes the complete Theme 7 domain journey through UI, API, and database across exactly 3 recorded transactions and 4 allocation lines:
-
-1. **Opening Balance (Account Setup):** Record an initial starting balance for Checking Bank Account (`10,000.00 THB`). This establishes the starting cash balance and is strictly excluded from income/expense summaries per `BR-02`.
-2. **Transaction 1 — Salary Inflow:** Record salary received into the bank account (`20,000.00 THB` allocated to `Salary` income account) on date `2026-11-06`. Increases bank balance to `30,000.00 THB` and income summary to `20,000.00 THB`.
-3. **Transaction 2 — Credit Card Purchase:** Record a purchase charged to the credit card (`3,000.00 THB`) on date `2026-11-06` with split allocations across `Dining` (`1,000.00 THB`) and `Grocery` (`2,000.00 THB`). Increases credit card debt to `3,000.00 THB` and expense summary to `3,000.00 THB`.
-4. **Transaction 3 — Credit Card Debt Settlement:** Record full credit card debt repayment (`3,000.00 THB`) on date `2026-11-06` paid from the bank account. Decreases bank balance to `27,000.00 THB` and credit debt to `0.00 THB`. Excluded from expense summaries per `BR-08`.
-5. **Expected Final Verification State:**
-   * **Bank Balance:** `27,000.00 THB`
-   * **Credit Card Debt:** `0.00 THB`
-   * **Income Summary:** `20,000.00 THB`
-   * **Expense Summary:** `3,000.00 THB` (Repayment is strictly excluded from Expense per `BR-08`)
-   * **Transaction History:** Exactly 3 transactions with 4 allocation lines total.
-   * **Security:** Unauthenticated requests rejected (`401`); ADMIN barred from user financial data (`403`); cross-tenant access concealed (`404`).
-
-> **Testing Isolation Note:** Partial repayment (`TEST-REPAY-05`) and repayment boundary tests (`TEST-REPAY-03`, `TEST-REPAY-04`, `TEST-REPAY-06`) are independent test cases evaluated against isolated fixtures in the automated test suite. They do not alter the core Golden Journey sequence, which strictly encompasses the 3 transactions and 4 allocation lines above.
+| Milestone / Tag | Features | Key Capabilities & Status |
+|---|---|---|
+| **Sprint 1 (`v0.1.0-sprint1`, `f84e7b1`)** | `F-01`..`F-09` | **Historical Release:** HttpOnly JWT authentication (`FR-01`), RBAC & tenant isolation (`BR-01`, `BR-10`), 5 account types & opening balance (`BR-02`), income (`FR-07`), credit card purchase with split allocations (`BR-05`, `BR-06`), credit card repayment (`BR-07`, `BR-08`), summaries & Golden Journey UI (`F-08`, `F-09`). |
+| **Lab 5–7 Maintenance (`ba2f9dd`, `098c28f`, `9054b45`)** | `F-01`, `F-02`, `F-07` | **Historical Releases:** Single-container Docker & GCP Cloud Run CD pipeline (`deploy.yml`), case-insensitive `roleGuard` URL path fix (`DEF-OUT-01`), and `BR-07 v1.1` repayment rules (min `500.00 THB` or `10%` of debt unless full settlement, zero-debt guard, `100.00 THB` cash reserve). |
+| **Sprint 2 & Sprint 3 RC (`v0.2.0-sprint2-rc`, `467eb4c`)** | `F-10`..`F-19` | **Latest Deployed Release on `main` & Cloud Run:** Includes Sprint 2 custom accounts (`F-10`), cash transfers (`F-11`), peer lending (`F-12`), general loans (`F-13`), favorite/duplicate (`F-14`), search/filter (`F-15`), atomic corrections (`F-16`), Admin User Directory (`F-19`), and Sprint 3 category spending reports (`F-17`) and immutable audit history & zero-balance account archival (`F-18`). |
+| **Target Final Delivery (`v1.0.0-final`)** | `F-01`..`F-19` | **Target Release (Pending):** `WP-13` (`PR #71`, `58564ee`) has been merged into `staging-lab5`. Promotion to `main`, final CI, `v1.0.0-final` Cloud Run deployment, post-restart durability verification, demo video, and final PDF remain pending under `WP-14` / Issue `#70`. |
 
 ---
 
-## 4. Technology Stack (Team Decision)
+## 3. Technology Stack
 
-* **Frontend:** React 18, Vite, TypeScript, Bootstrap 5
-* **Backend:** Node.js, Express.js, TypeScript
-* **Database & ORM:** PostgreSQL 16, Prisma ORM
-* **Automated Testing Suite:** Vitest, Supertest
-* **Containerization:** Docker & Docker Compose (PostgreSQL local service; Cloud deployment planned for Lab 5)
+* **Frontend:** React 18, Vite 5, TypeScript 5, Bootstrap 5, React Router 6, Axios
+* **Backend:** Node.js (`>= 24.0.0`), Express 4, TypeScript 5, `bcrypt`, `jsonwebtoken`, `cookie-parser`
+* **Database & ORM:** PostgreSQL 16 (`postgres:16-alpine`), Prisma ORM 5
+* **Automated Testing:** Vitest, Supertest, Testing Library (`@testing-library/react`, `jsdom`), Live PostgreSQL 16 integration tests
+* **Containerization & Cloud:** Multi-stage `Dockerfile`, Docker Compose, GitHub Actions CI/CD, GCP Cloud Run, Artifact Registry, Cloud SQL (PostgreSQL 16)
 
 ---
 
-## 5. Repository Structure
+## 4. Repository Structure
 
 ```text
 Whatsss-PMandELS/
-├── README.md                          # Authoritative Project Guide & Baseline
-├── .gitignore                         # Git exclusion rules
-├── .env.example                       # Local environment configuration template
-├── docker-compose.yml                 # Local PostgreSQL 16 container definition
+├── README.md                          # Authoritative Setup, Run & Deployment Guide
+├── Dockerfile                         # Production multi-stage build (client + server)
+├── docker-compose.yml                 # Local PostgreSQL 16 + migrate + app stack
+├── .env.example                       # Environment variable template (safe placeholders only)
 ├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── feature.md                 # GitHub Issue template linked to FR/AC/DoD
-│   │   └── documentation.md           # Template for engineering doc updates
-│   └── PULL_REQUEST_TEMPLATE.md       # Enforces teammate substantive review & test evidence
-├── docs/                              # Engineering Deliverable Documentation
-│   ├── deliverable-1-header.md        # Deliverable 1 Preamble & Navigation Index
-│   ├── srs.md                         # Part A: Software Requirements Specification
-│   ├── features.md                    # Part B: Feature Inventory (F-01..F-19)
-│   ├── traceability.md                # Part B: Requirements-to-Feature-to-Sprint Matrix
-│   ├── system-sds.md                  # Part C: System-Level Software Design Specification
+│   ├── ISSUE_TEMPLATE/                # Feature & documentation issue templates
+│   ├── PULL_REQUEST_TEMPLATE.md       # Teammate review & test evidence checklist
+│   └── workflows/
+│       ├── ci.yml                     # Backend (incl. Live PG16), Frontend, Docker, Gitleaks, C-03
+│       ├── ci-docker.yml              # Container build & health probe gate
+│       └── deploy.yml                 # GCP Cloud Run CD pipeline & post-deploy smoke test
+├── deploy/
+│   ├── release.sh                     # Cloud Run revision & CLIENT_URL verification script
+│   └── smoke_test.py                  # HTTPS-enforced post-deployment smoke test suite
+├── docs/
+│   ├── srs.md                         # Software Requirements Specification
+│   ├── features.md                    # Feature Inventory (F-01..F-19)
+│   ├── system-sds.md                  # System-Level Software Design Specification
+│   ├── traceability.md                # Requirements-to-Verification Traceability Matrix
 │   ├── decision-log.md                # Architecture & Engineering Decision Records
-│   ├── contribution-log.md            # Dual-student contribution and review log
-│   ├── ai-use-declaration.md          # Section 8.4 AI Usage Declaration
-│   ├── sprints/
-│   │   ├── plan.md                    # Part D: Three-Sprint Product Roadmap
-│   │   └── sprint-1/
-│   │       ├── scope.md               # Sprint 1 Frozen Scope Agreement
-│   │       ├── issue-backlog.md       # Sprint 1 Implementation Backlog (6 Work Packages)
-│   │       ├── feature-contracts.md   # Part E: Feature SDS & API Contracts (F-01..F-09)
-│   │       ├── test-data.md           # Seed Data & Environment Setup Specification
-│   │       ├── test-specification.md  # Software Test Specification (STS)
-│   │       ├── dod.md                 # Product Definition of Done
-│   │       └── evidence-index.md      # Part F: Test logs, commit evidence & results
-├── client/                            # [Sprint 1 Frontend] Target React + Vite + TypeScript workspace
-└── server/                            # [Sprint 1 Backend] Target Express + TypeScript + Prisma workspace
+│   ├── contribution-log.md            # Dual-student contribution and peer review log
+│   ├── ai-use-declaration.md          # AI-Use Declaration across Sprints 1–3
+│   ├── labs/                          # Lab 5 (Cloud Run), Lab 6 (UAT), Lab 7 (Maintenance)
+│   ├── sprints/                       # Sprint 1, Sprint 2, and Sprint 3 contracts, STS & reports
+│   └── final-delivery/                # Final Delivery Report (WP-14)
+├── client/                            # React + Vite + TypeScript frontend
+└── server/                            # Express + TypeScript + Prisma backend & test suites
 ```
-
-> **Baseline Architecture Note:** This PR (#1) establishes the authoritative deliverable documentation, configuration templates, and target workspace architecture. Implementation code for `server/` and `client/` will be constructed and verified sequentially across the 6 planned Work Packages (`WP-01` through `WP-06`) branching from `sprint-1`.
 
 ---
 
-## 6. Local Setup & Development Guide
+## 5. Reproducible Setup & Execution Guide
 
-### 6.1 Prerequisites
-* **Node.js**: v20 LTS or higher (`node -v`)
-* **npm**: v10 or higher (`npm -v`)
-* **Docker & Docker Compose**: Docker Desktop installed and running (`docker compose version`)
+### 5.1 Prerequisites
+* **Node.js:** `>= 24.0.0` (`node -v`) with bundled **npm** (`npm -v`) — see `.nvmrc` (`24`), `Dockerfile` (`node:24-alpine`), and `engines.node` in `server/package.json` / `client/package.json`
+* **Docker & Docker Compose:** Docker Desktop or Docker Engine with Compose v2 (`docker compose version`)
 
-### 6.2 Configure Environment Variables
+### 5.2 Environment Configuration (`.env`)
+Copy `.env.example` to `.env` and replace all placeholder values before starting the stack:
+
 ```bash
-# Clone the repository
 git clone https://github.com/Pilaiwan3492/Whatsss-PMandELS.git
 cd Whatsss-PMandELS
-
-# Copy local environment template
 cp .env.example .env
 ```
 
-### 6.3 Start Local PostgreSQL Database
-```bash
-# Start PostgreSQL service in background
-docker compose up -d
+> **Security Enforcement (`server/src/config/env.ts`):** The server and seed scripts reject template placeholder strings (`replace_with`, `placeholder`, `changeme`, `your_secret`, `example_secret`) in `JWT_SECRET` (when `NODE_ENV !== 'test'`) and require valid `DATABASE_URL` and `CLIENT_URL` (HTTPS for non-loopback hosts) in production. **Never commit real passwords, JWT secrets, or production tokens to Git.**
 
-# Verify container health
+| Variable | Purpose | Host vs. Docker / Example (from `.env.example` & `docker-compose.yml`) |
+|---|---|---|
+| `PORT` / `HOST` | HTTP listener | `8080` / `0.0.0.0` (Docker/Cloud Run); split dev backend defaults to `5000` |
+| `NODE_ENV` | Runtime mode | `production` (Docker) or `development` (split dev) |
+| `CLIENT_URL` | Strict CSRF/CORS origin (scheme + host + optional port) | `http://localhost:8080` (Docker) or `http://localhost:5173` (split dev) |
+| `POSTGRES_USER` / `POSTGRES_DB` / `POSTGRES_PORT` | Local Postgres container settings | `postgres` / `whatsss_db` / `5432` |
+| `POSTGRES_PASSWORD` | Local Postgres password (required in `.env`) | Local-only password (never reuse in Cloud SQL) |
+| `DATABASE_URL` | **Host-level** Prisma connection string | `postgresql://postgres:<LOCAL_PW>@localhost:5432/whatsss_db?schema=public` (URL-encode special characters) |
+| `DOCKER_DATABASE_URL` | **Optional Docker Compose override** for `migrate` & `app` containers | Only set if `POSTGRES_USER` or `POSTGRES_PASSWORD` contains special characters needing URL-encoding; otherwise `docker-compose.yml` constructs `postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-whatsss_db}?schema=public` automatically using internal host `postgres` |
+| `JWT_SECRET` | HS256 signing key | Random string `>= 32` chars (e.g., `openssl rand -hex 32`) |
+| `JWT_EXPIRES_IN` | Session cookie TTL | `24h` |
+| `APP_COMMIT_SHA` | Exposed in `/api/health` and `/api/ready` | Injected during CI/CD build (default: `development`) |
+| `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` | Initial admin seed credentials | `admin@whatsss.local` / min `12` chars |
+| `SEED_DEMO_DATA` / `SEED_DEMO_EMAIL` / `SEED_DEMO_PASSWORD` | Optional synthetic demo user seed | `false` by default (`true` for local demo) / `user_demo@whatsss.local` / min `12` chars |
+| `VITE_API_BASE_URL` | Frontend API base URL | `/api` (single-container) or `http://localhost:5000/api` (split dev) |
+
+### 5.3 Prisma Migrations: `migrate dev` vs. `migrate deploy`
+* **`npx prisma migrate deploy`** (used by `docker-compose.yml` `migrate` service, CI, and production Cloud Run): Applies existing, committed migration files in `server/prisma/migrations/` deterministically without prompting or creating new migration files.
+* **`npx prisma migrate dev`** (`npm run prisma:migrate` in `server/`): Intended only for local schema development; creates new migration SQL files from `schema.prisma` diffs and requires a shadow database. Do **not** use `migrate dev` in CI, Docker Compose production runs, or Cloud Run.
+
+### 5.4 Option A — Single-Command Production-Parity Run (Docker Compose)
+Builds the multi-stage image, starts PostgreSQL 16, runs `npx prisma migrate deploy && npm run prisma:seed`, and launches the app on `http://localhost:8080`:
+
+```bash
+docker compose up --build -d
 docker compose ps
+curl -f http://localhost:8080/api/health
 ```
 
-### 6.4 Development Workspaces
-* **Backend:** Located in `server/` (runs on port 5000)
-* **Frontend:** Located in `client/` (runs on port 5173)
+To stop without deleting durable database data (stored in named volume `whatsss_pgdata`):
+
+```bash
+docker compose down
+```
+
+### 5.5 Option B — Local Split Development (Host Node.js + Docker PostgreSQL)
+
+```bash
+# 1. Start PostgreSQL 16 only
+docker compose up -d postgres
+
+# 2. Install dependencies, configure server/.env (since env.ts loads .env from cwd), generate Prisma client, migrate & seed
+cd server
+cp ../.env .env
+# Ensure CLIENT_URL=http://localhost:5173 and DATABASE_URL uses localhost:5432 in server/.env
+npm ci
+npm run prisma:generate
+npx prisma migrate deploy
+npm run prisma:seed
+# Optional: provision second synthetic user (user_other) for cross-tenant testing
+npm run prisma:provision-user-b
+
+# 3. Start backend dev server (http://localhost:5000)
+npm run dev
+```
+
+In a second terminal (from the repository root `Whatsss-PMandELS/`):
+
+```bash
+cd client
+npm ci
+# Ensure client/.env (or environment) sets VITE_API_BASE_URL=http://localhost:5000/api
+npm run dev
+# Frontend available at http://localhost:5173
+```
+
+### 5.6 Build & Automated Test Commands (from repository root `Whatsss-PMandELS/`)
+
+```bash
+# Backend type-check/build and full test suite (unit, mocked integration, live-DB tests when enabled)
+cd server
+npm run build
+npm test
+
+# Frontend type-check/build and Vitest component test suite
+cd ../client
+npm run build
+npm test
+```
+
+> **Live PostgreSQL 16 Integration Tests:** Tests in `server/tests/integration/db-*.test.ts` and `server/tests/e2e/` execute against a real PostgreSQL 16 instance (`whatsss_test`) when `CI=true` or `ALLOW_LIVE_DB_TESTS=true` with `DATABASE_URL` pointing to an isolated test database (as configured automatically in `.github/workflows/ci.yml`).
+
+### 5.7 Synthetic Test Accounts & Safe Access
+All seeded data is synthetic. Passwords are supplied exclusively via environment variables (`SEED_ADMIN_PASSWORD`, `SEED_DEMO_PASSWORD`) or the private course handoff — never stored in Git or reports.
+
+| Role | Username | Default Email | Scope |
+|---|---|---|---|
+| `ADMIN` | `admin` | `admin@whatsss.local` | User directory & governance (`/admin/users`); blocked (`403`) from all financial APIs (`BR-10`). |
+| `USER` | `user_demo` | `user_demo@whatsss.local` | Primary synthetic user with seeded accounts (`Checking Bank`, `Visa Credit Card`, `Salary`, `Dining`, `Grocery`). |
+| `USER` | `user_other` | `user_other@whatsss.local` | Secondary synthetic user provisioned via `npm run prisma:provision-user-b` for cross-tenant isolation (`404`) verification. |
 
 ---
 
-## 12. Cloud Deployment & CI/CD Pipeline (Lab 5)
+## 6. Cloud Deployment & CI/CD Pipeline (GCP Cloud Run)
 
-Detailed cloud architecture, deployment procedures, and runbooks are maintained in [`docs/labs/lab-05/deployment.md`](docs/labs/lab-05/deployment.md).
+Detailed cloud architecture, IAM/Secret Manager setup, rollback steps, and persistence runbooks are maintained in [`docs/labs/lab-05/deployment.md`](docs/labs/lab-05/deployment.md).
 
-### 12.4 Post-Deployment Verification (Smoke Test & Revision Check)
-The deployment workflow executes automated verification gates:
-* **Revision, Digest & Traffic Gate:** Confirms 100% traffic allocation and verified commit SHA on Cloud Run.
+> **Deployment Status Note:** Documenting the CI/CD pipeline below describes the repository's automated release mechanism and historical verification on `v0.2.0-sprint2-rc` (`467eb4c`, revision `whatsss-00030-k42`). **It does not constitute evidence that `v1.0.0-final` has been deployed yet**; final `v1.0.0-final` deployment and post-redeployment durability verification remain tracked under `WP-14` ([Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70)).
+
+### 6.1 Continuous Integration (`.github/workflows/ci.yml`)
+Runs on every Pull Request and push to `main` / `staging-lab5`:
+1. **Backend Test & Build:** Installs `server/`, runs Prisma migrations against an ephemeral PostgreSQL 16 service, executes `npm test` (unit + mocked integration + Live PG16 + E2E), and runs `npm run build`.
+2. **Frontend Test & Build:** Installs `client/`, executes `npm test`, and runs `npm run build`.
+3. **Docker Container Build & Probe:** Builds `Dockerfile` and probes `/api/health`.
+4. **Secret & Credential Leak Scan:** Runs Gitleaks against commit history and workspace.
+5. **Check C-03 Clean Clone Build & Run Verification:** Validates fresh-clone Docker Compose build, migration, seed, and HTTP readiness.
+
+### 6.2 Continuous Deployment & Post-Deploy Gates (`.github/workflows/deploy.yml`)
+Triggered on pushes to `main` (and manual `workflow_dispatch`):
+* **Build & Push:** Builds immutable container image tagged with `APP_COMMIT_SHA` and pushes to GCP Artifact Registry.
+* **Migration & Cloud Run Deploy:** Executes `prisma migrate deploy` against Cloud SQL PostgreSQL 16, then deploys the new revision to Cloud Run (`whatsss`) with `100%` traffic allocation.
+* **Revision, Digest & Traffic Gate (`deploy/release.sh`):** Confirms `100%` traffic on the newly deployed revision, verifies image digest, and validates normalized `CLIENT_URL` on the service.
 * **Automated Smoke Test (`deploy/smoke_test.py`):**
-  - **HTTPS Enforcement:** The automated smoke test strictly requires `https://` across all test runs (both unauthenticated public probes and authenticated flows). Requests over plain HTTP or invalid URLs (with invalid ports or embedded credentials) are rejected fast before any network transmission.
-  - **Probes & Security Gate:** Verifies `/api/health`, `/api/ready`, frontend UI landing, and protected `/api/accounts` (401).
-  - **Authenticated Flow:** When credentials are provided (`SMOKE_EMAIL` and `SMOKE_PASSWORD`), verifies login with `{ username, password }`, verifies user identity on `/api/auth/me`, and confirms logout session invalidation.
+  * **HTTPS Enforcement:** Strictly requires `https://` across all probes and authenticated flows; rejects plain HTTP or malformed URLs before any network request.
+  * **Probes & Security Gate:** Verifies `/api/health` (matching deployed `APP_COMMIT_SHA`), `/api/ready`, frontend landing page, and unauthenticated `/api/accounts` (`401`).
+  * **Authenticated Flow:** When `SMOKE_EMAIL` and `SMOKE_PASSWORD` are supplied via GitHub Secrets, verifies login (`POST /api/auth/login`), `/api/auth/me`, and logout session invalidation.
