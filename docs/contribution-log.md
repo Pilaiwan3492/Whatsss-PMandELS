@@ -1,49 +1,49 @@
-# Dual-Student Contribution Log (Section 2 & 11)
+# Dual-Student Contribution & Peer Review Log
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents  
 > **Project:** Whatsss — Personal Finance Management Web Application (Theme 7)  
-> **Team Members:** Pilaiwan Churdchu (67070503492), Aphichaya Klinhual (67070503447)  
+> **Team Members:** Pilaiwan Churdchu (`67070503492`, `@Pilaiwan3492`), Aphichaya Klinhual (`67070503447`, `@Apichaya251400`)  
+> **Document Version:** `v2.1-final-prep` (`Refs #70` — verified against GitHub history up to `2026-12-05`)
 
 ---
 
-## 1. Actual Contributions to Date (Repository Baseline Setup)
+## 1. Team Contribution Summary Across All Three Sprints & Labs 5–7
 
-| Contributor | Actual Contributions Performed to Date (Baseline Stage) | Concrete Evidence |
-|---|---|---|
-| **Pilaiwan Churdchu**<br>(Student ID: 67070503492)<br>GitHub: `@Pilaiwan3492` | Initialized repository structure and configuration templates, authored core requirements (`docs/srs.md`), structured domain account model, established Feature Inventory (`docs/features.md`), managed baseline documentation files, created GitHub Issues #2 through #7, and created PR #1 for teammate peer review. | Commits on branch `docs/sprint-1-baseline` (Git author metadata `Chompuwell <chompuwell@gmail.com>`, which is Pilaiwan's local Git client configuration); repository ownership under account `@Pilaiwan3492`; creation of GitHub Issues #2 through #7; author of [PR #1](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/1). |
-| **Aphichaya Klinhual**<br>(Student ID: 67070503447)<br>GitHub: `@Apichaya251400` | Collaborated on system architecture, security policy design (Admin barrier, tenancy protection, CSRF Origin/Referer policy, CORS preflight), requirements traceability (`docs/traceability.md`), Sprint 1 engineering contracts (`docs/sprints/sprint-1/feature-contracts.md`), and software test specifications (`docs/sprints/sprint-1/test-specification.md`). | Repository collaborator with write permissions (`@Apichaya251400`); formally designated and requested Reviewer on [PR #1](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/1) (Requested Reviewer — Review Pending; substantive review comments and approval to be recorded upon teammate review prior to merge); designated Assignee for Batch 2 implementation packages ([Issue #5](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/5), [Issue #6](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/6), [Issue #7](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/7)) where her direct implementation code commits will be authored. |
+| Contributor | Role & Primary Ownership Across Sprints 1–3 | Authored Issues / PRs (Verified GitHub Records) | Peer Review & Verification Responsibilities |
+|---|---|---|---|
+| **Pilaiwan Churdchu**<br>Student ID: `67070503492`<br>GitHub: `@Pilaiwan3492` | **Product Baseline, Auth/Ledger Core, CD Pipeline, Maintenance (`BR-07 v1.1`), Sprint 2 Search/Corrections/Admin (`F-14`, `F-15`, `F-16`, `F-19`), Sprint 3 Reports/Audit/Archival (`F-17`, `F-18`), Final Release & Delivery (`WP-14`)** | • **Sprint 1:** PR `#1` (`bd81ca6` baseline docs), PR `#8` (`b29ba59`, `WP-01`), PR `#9` (`a53f10d`, `WP-02`), PR `#10` (`119fed2`, `WP-03`), PR `#14` (`f84e7b1`, `v0.1.0-sprint1`).<br>• **Lab 5:** PR `#30`–`#36` (`deploy.yml`, `release.sh`, `smoke_test.py`, Cloud Run CD & C-05/C-06 persistence evidence).<br>• **Lab 6:** PR `#42`, `#45`, `#46` (Partner UAT on SingSlot, defect triage, retest sign-off, Lab 6 report).<br>• **Lab 7:** PR `#51` (`c358630` `BR-07 v1.1` contract/impact/STS), PR `#52` (`7700cba` backend Red/Green TDD & Live PG16 tests), PR `#54` (`9054b45` main release).<br>• **Sprint 2:** PR `#63` (`b7b9f16`, `WP-10` `F-14`/`F-15`), PR `#64` (`f3cd70b`, `WP-11` `F-16`/`F-19`).<br>• **Sprint 3 & Release:** PR `#66` (`5c687a6`, `WP-12` `F-17`/`F-18`), PR `#67` (`467eb4c`, `v0.2.0-sprint2-rc`), PR `#68` (`69c0086`, Deliverable 2 live evidence & PDF).<br>• **Final Delivery (`WP-14`):** [Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70) / [PR #72](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/72) *(open preparation PR; final release `v1.0.0-final`, Cloud Run deploy, persistence check, video & PDF pending)*. | Substantive peer reviewer on `@Apichaya251400`'s PRs including Sprint 1 (`WP-04`..`WP-06` PR `#11`–`#13`), Lab 5 (`#24`–`#28`), Lab 6 (`#39`, `#41`, `#43` `DEF-OUT-01`), Lab 7 (`#53`), Sprint 2 (`#61`, `#62`, `#65` `WP-09` with `CHANGES_REQUESTED` → `APPROVED`), and `WP-13` (`PR #71` review: `CHANGES_REQUESTED` `2026-12-04T18:32:03Z` → `APPROVED` `2026-12-04T19:22:09Z`). Also executed non-author Cloud Run walkthroughs on `@Apichaya251400`'s Sprint 2 features (`F-10`..`F-13`). |
+| **Aphichaya Klinhual**<br>Student ID: `67070503447`<br>GitHub: `@Apichaya251400` | **System Architecture & Security Policy, Split Allocation & Repayment Engine, Dashboard/Golden Journey UI, Docker/Cloud Readiness, Lab 6 `DEF-OUT-01` Fix, Lab 7 UI, Sprint 2 Contracts/Schema/Accounts/Transfers/Loans (`F-10`..`F-13`), Final Cross-Sprint & Access Verification (`WP-13`)** | • **Sprint 1:** PR `#11` (`2c6805c`, `WP-04`), PR `#12` (`f9d4ad8`, `WP-05`), PR `#13` (`2002ad0`, `WP-06`).<br>• **Lab 5:** PR `#24`–`#28` (Cloud-ready config, `docker-compose.yml` C-03, `ci.yml` C-01, first GCP Cloud Run deploy C-04).<br>• **Lab 6:** PR `#39`, `#41`, `#43` (`4d7fc34` `DEF-OUT-01` `roleGuard` Red/Green fix), PR `#44` (`098c28f` main release).<br>• **Lab 7:** PR `#53` (`31597de` `RepaymentForm` UI & client tests for `BR-07 v1.1`).<br>• **Sprint 2:** PR `#61` (`d42b720`, `WP-07` Sprint 2/3 contracts, schema SDS, STS), PR `#62` (`10f33c0`, `WP-08` `F-10`/`F-11` & schema migration), PR `#65` (`8b01547`, `WP-09` `F-12`/`F-13` loans).<br>• **Final Verification (`WP-13`):** [Issue #69](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/69) / [PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71) (`TEST-FINAL-E2E-01`, `TEST-FINAL-SEC-01`, `TEST-AUTH-04-LOG`, non-author live Cloud Run UAT `F-14`..`F-19`, `final-uat-and-retest.md`, traceability sync — *merged into `staging-lab5` at `58564ee` on `2026-12-04T19:22:24Z`; CI `47407624787` passed*). | Substantive peer reviewer on `@Pilaiwan3492`'s PRs including Sprint 1 (`#1`, `#8`–`#10`, `#14`), Lab 5 (`#30`–`#36`), Lab 6 (`#42`, `#45`, `#46`), Lab 7 (`#51`, `#52`, `#54`), Sprint 2 (`#63`, `#64`), Sprint 3 (`#66` `WP-12`, `#67`, `#68`), and `WP-14` ([PR #72](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/72) — pending). |
 
-> **Audit & Attribution Clarification:**
-> 1. **Git Author Metadata Transparency:** All baseline commits pushed to branch `docs/sprint-1-baseline` bear the Git author name `Chompuwell <chompuwell@gmail.com>`. This reflects the local Git environment configuration of Pilaiwan Churdchu (`@Pilaiwan3492`), who authored the baseline commits and created PR #1 on GitHub. In strict adherence to academic integrity and auditability, Git commit history has not been rewritten or falsified.
-> 2. **Dual-Student Evidence Distribution:** During this baseline engineering phase, Pilaiwan served as the primary author for documentation commits, while Aphichaya contributed through collaborative architectural design, security policy definition, and her role as the formal peer reviewer on PR #1 (Requested Reviewer — Review Pending; review submission to be recorded upon inspection prior to merge). Direct implementation commits from Aphichaya will be generated during Sprint 1 execution across her assigned implementation packages in Batch 2 (`WP-04` through `WP-06`).
-> 3. **Prospective Implementation Tasks:** The implementation tasks in Section 2 represent the planned work allocation for upcoming code construction across `WP-01` through `WP-06`. Concrete execution logs and passing test evidence will be attached to `docs/sprints/sprint-1/evidence-index.md` upon executing the implementation code.
+> **Authorship & Review Transparency Note:** Git commit history has never been rewritten or falsified. Local client Git author labels (which may differ from GitHub account usernames) reflect each student's local Git environment configuration, while all Pull Request authorship, substantive peer reviews, approvals, and merges are authentically recorded under `@Pilaiwan3492` and `@Apichaya251400` on GitHub.
 
 ---
 
-## 2. Planned Sequential Sprint 1 Work Allocation (6 Work Packages)
+## 2. Work Package & Milestone Execution Log (`WP-01`..`WP-14`)
 
-In accordance with course pair-engineering guidelines, development responsibilities are distributed across two consecutive execution batches ensuring both students gain full-stack implementation, testing, and review experience. Tasks are tracked via GitHub Issues [#2](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/2) through [#7](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/7):
-
-### Batch 1: Work Packages 1 to 3
-* **Primary Developer:** Pilaiwan Churdchu
-* **Peer Reviewer:** Aphichaya Klinhual
-* **Assigned Work Packages:**
-  1. `Work Package 1 (WP-01)`: `feat(auth): User Authentication, Authorization & Security Boundaries` (`F-01`, `F-02`) — [Issue #2](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/2) | *Evidence pending*
-  2. `Work Package 2 (WP-02)`: `feat(account): Financial Account Model, Seed Environment & Opening Balance` (`F-03`) — [Issue #3](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/3) | *Evidence pending*
-  3. `Work Package 3 (WP-03)`: `feat(transaction): Income Transaction Processing (Salary Inflow)` (`F-04`) — [Issue #4](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/4) | *Evidence pending*
-
-### Batch 2: Work Packages 4 to 6
-* **Primary Developer:** Aphichaya Klinhual
-* **Peer Reviewer:** Pilaiwan Churdchu
-* **Assigned Work Packages:**
-  4. `Work Package 4 (WP-04)`: `feat(transaction): Credit Card Purchase & Split Allocation Engine` (`F-05`, `F-06`) — [Issue #5](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/5) | *Evidence pending*
-  5. `Work Package 5 (WP-05)`: `feat(transaction): Credit Card Debt Settlement (Repayment)` (`F-07`) — [Issue #6](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/6) | *Evidence pending*
-  6. `Work Package 6 (WP-06)`: `feat(report): Financial Summaries, Transaction History & Golden Journey UI` (`F-08`, `F-09`) — [Issue #7](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/7) | *Evidence pending*
+| WP / Lab | Sprint | Scope | Author | Reviewer | Issue / PR | Status |
+|---|---|---|---|---|---|---|
+| `WP-01` | Sprint 1 | Auth & RBAC (`F-01`, `F-02`) | `@Pilaiwan3492` | `@Apichaya251400` | `#2` / [PR #8](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/8) | Merged (`b29ba59`) |
+| `WP-02` | Sprint 1 | Accounts & Opening Balance (`F-03`) | `@Pilaiwan3492` | `@Apichaya251400` | `#3` / [PR #9](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/9) | Merged (`a53f10d`) |
+| `WP-03` | Sprint 1 | Income Transactions (`F-04`) | `@Pilaiwan3492` | `@Apichaya251400` | `#4` / [PR #10](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/10) | Merged (`119fed2`) |
+| `WP-04` | Sprint 1 | Credit Card & Split Allocation (`F-05`, `F-06`) | `@Apichaya251400` | `@Pilaiwan3492` | `#5` / [PR #11](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/11) | Merged (`2c6805c`) |
+| `WP-05` | Sprint 1 | Credit Card Repayment (`F-07`) | `@Apichaya251400` | `@Pilaiwan3492` | `#6` / [PR #12](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/12) | Merged (`f9d4ad8`) |
+| `WP-06` | Sprint 1 | Summaries, History & Golden UI (`F-08`, `F-09`) | `@Apichaya251400` | `@Pilaiwan3492` | `#7` / [PR #13](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/13) | Merged (`2002ad0`) |
+| **Lab 5** | Post-S1 | Docker, CI/CD & GCP Cloud Run | Both (`#24–28` `@Apichaya251400`, `#30–36` `@Pilaiwan3492`) | Reciprocal | `#17`–`#23` / PR `#24`–`#36` | Merged (`ba2f9dd`) |
+| **Lab 6** | Post-S1 | Independent UAT & `DEF-OUT-01` Fix | Both (`#39,#41,#43–44` `@Apichaya251400`, `#42,#45–46` `@Pilaiwan3492`) | Reciprocal | `#37`, `#38`, `#40` / PR `#39`–`#46` | Merged (`69e6ac5`) |
+| **Lab 7** | Maintenance | `BR-07 v1.1` Repayment Change (Backend + UI) | Both (`#51–52,#54` `@Pilaiwan3492`, `#53` `@Apichaya251400`) | Reciprocal | `#49`, `#50` / PR `#51`–`#54` | Merged (`9054b45`) |
+| `WP-07` | Sprint 2 | Sprint 2 & 3 Contracts, Schema SDS & STS | `@Apichaya251400` | `@Pilaiwan3492` | `#55` / [PR #61](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/61) | Merged (`d42b720`) |
+| `WP-08` | Sprint 2 | Custom Accounts (`F-10`) & Cash Transfer (`F-11`) | `@Apichaya251400` | `@Pilaiwan3492` | `#56` / [PR #62](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/62) | Merged (`10f33c0`) |
+| `WP-09` | Sprint 2 | Peer Lending (`F-12`) & General Loans (`F-13`) | `@Apichaya251400` | `@Pilaiwan3492` | `#57` / [PR #65](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/65) | Merged (`8b01547`) |
+| `WP-10` | Sprint 2 | Favorite/Duplicate (`F-14`) & Search/Filter (`F-15`) | `@Pilaiwan3492` | `@Apichaya251400` | `#58` / [PR #63](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/63) | Merged (`b7b9f16`) |
+| `WP-11` | Sprint 2 | Corrections (`F-16`) & Admin Directory (`F-19`) | `@Pilaiwan3492` | `@Apichaya251400` | `#59` / [PR #64](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/64) | Merged (`f3cd70b`) |
+| `WP-12` | Sprint 3 | Category Reports (`F-17`) & Audit/Archival (`F-18`) | `@Pilaiwan3492` | `@Apichaya251400` | `#60` / [PR #66](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/66) | Merged (`5c687a6`) |
+| `WP-13` | Sprint 3 / Final | Final E2E/Access Suite, Password-Log Test, Live Cloud Run UAT (`F-14`..`F-19`), & Traceability | `@Apichaya251400` | `@Pilaiwan3492` | `#69` / [PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71) | **Merged to `staging-lab5`** (`58564ee`, CI `47407624787`; promotion to `main` & `v1.0.0-final` pending) |
+| `WP-14` | Sprint 3 / Final | Final Release (`v1.0.0-final`), Cloud Run Deploy, Persistence Verification, DoD Review, Defect/Debt Register, Reproducible Setup, Demo Video & Self-Contained Final PDF | `@Pilaiwan3492` | `@Apichaya251400` | `#70` / [PR #72](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/72) | **In Progress** (`PR #72` prep open; release, deploy, persistence, video & PDF pending) |
 
 ---
 
 ## 3. Review & Governance Principles
 
-1. **Substantive Peer Review:** No branch is merged into `sprint-1` without a documented pull request review containing substantive verification feedback from the designated reviewer.
-2. **Author Isolation:** Authors never approve their own pull requests.
-3. **Collective Ownership:** Both students must be prepared to explain any sampled requirement, architectural decision, test case, or implementation detail during course assessments.
+1. **Contracts Before Code:** Feature contracts (`feature-contracts.md`), schema designs, and test specifications (`test-specification.md`) are reviewed and merged before feature implementation begins (`PR #1`, `PR #51`, `PR #61`).
+2. **Substantive Peer Review & Author Isolation:** Authors never approve their own pull requests; every feature, defect fix, and release PR undergoes teammate review with documented change requests or verification sign-off.
+3. **Collective Ownership:** Both students share full responsibility for explaining any requirement, architectural decision, test case, or deployed behavior during final evaluation and demonstration.
