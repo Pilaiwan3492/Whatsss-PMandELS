@@ -4,9 +4,9 @@
 > **Semester:** 1/2026 | Group Project  
 > **Assigned Theme:** Theme 7 — Personal Money and Expense Logging System  
 > **Repository:** https://github.com/Pilaiwan3492/Whatsss-PMandELS  
-> **Latest Deployed Cloud Run Release:** https://whatsss-sipqw4logq-as.a.run.app (`v0.2.0-sprint2-rc`, `467eb4c`, revision `whatsss-00030-k42`)  
-> **Staging Integration Status:** `WP-13` ([PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71)) has been merged into `staging-lab5` (`58564ee`).  
-> **Target Final Release:** `v1.0.0-final` *(Promotion to `main`, final CI, `v1.0.0-final` Cloud Run deployment, and post-deployment verification remain pending under `WP-14` / Issue `#70`.)*
+> **Latest Deployed Cloud Run Release:** https://whatsss-sipqw4logq-as.a.run.app (`v1.0.0-final`, `d728e61c37a310ee50a9e474f8ba9418d1a17341`, [Deploy `48374888284`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888284); prior historical RC: `v0.2.0-sprint2-rc`, `467eb4c`, `whatsss-00030-k42`)  
+> **Branch Sync Status:** `main` (`d728e61`, [PR #74](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/74)) and `staging-lab5` (`fa6ae1f`, [PR #75](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/75)) are synchronized.  
+> **Remaining Final Delivery Items (`WP-14` / Issue `#70`):** Part E demonstration video and compiled self-contained Final PDF remain pending.
 
 ---
 
@@ -191,7 +191,7 @@ All seeded data is synthetic. Passwords are supplied exclusively via environment
 
 Detailed cloud architecture, IAM/Secret Manager setup, rollback steps, and persistence runbooks are maintained in [`docs/labs/lab-05/deployment.md`](docs/labs/lab-05/deployment.md).
 
-> **Deployment Status Note:** Documenting the CI/CD pipeline below describes the repository's automated release mechanism and historical verification on `v0.2.0-sprint2-rc` (`467eb4c`, revision `whatsss-00030-k42`). **It does not constitute evidence that `v1.0.0-final` has been deployed yet**; final `v1.0.0-final` deployment and post-redeployment durability verification remain tracked under `WP-14` ([Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70)).
+> **Deployment Status Note:** Documenting the CI/CD pipeline below describes the repository's automated release mechanism, historical verification on `v0.2.0-sprint2-rc` (`467eb4c`, revision `whatsss-00030-k42`), and the live `v1.0.0-final` deployment (`d728e61c37a310ee50a9e474f8ba9418d1a17341`, [Deploy demo `48374888284`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888284), [CI `48374888367`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888367)). Live `/api/health`, `/api/ready`, unauthenticated `401` probes, and post-redeployment persistence have been verified on `v1.0.0-final`; Part E demonstration video and compiled Final PDF remain pending under `WP-14` ([Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70)).
 
 ### 6.1 Continuous Integration (`.github/workflows/ci.yml`)
 Runs on every Pull Request and push to `main` / `staging-lab5`:
