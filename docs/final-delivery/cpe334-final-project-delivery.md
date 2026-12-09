@@ -2,7 +2,7 @@
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **Assessment:** Final Project Delivery (100 points / 10% of course grade) | **Due:** 13 December 2026, 23:59  
-> **Document Status:** `v1.0-rc` — **Final Delivery Evidence Draft (`WP-14`, `Refs #70` — Demo Video & Compiled PDF Pending)**  
+> **Document Status:** **Final Delivery Evidence Draft (`WP-14`, `Refs #70` — Demo Video & Compiled PDF Pending)**  
 > *(WP-13 [PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71) (`58564ee`), WP-14 prep [PR #72](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/72) (`5b2406b`), `main` promotion [PR #73](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/73) (`084050b`), and UI Modernization [PR #74](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/74) (`d728e61`) are merged. Tag `v1.0.0-final` (`d728e61`) is deployed to Cloud Run and verified via CI, live API probes, and screenshots `final-01..07`. Part E YouTube video recording and final compiled PDF remain **PENDING**.)*
 
 ---
@@ -16,7 +16,7 @@
 | **Assigned Theme & Context** | Theme 7 — Personal Money and Expense Logging System (**Whatsss**) |
 | **Repository URL** | https://github.com/Pilaiwan3492/Whatsss-PMandELS |
 | **Final Tag & Commit (`main`)** | `v1.0.0-final` — `d728e61c37a310ee50a9e474f8ba9418d1a17341` ([PR #74](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/74)) |
-| **Latest Historical Deployed Release** | `v0.2.0-sprint2-rc` (`467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade`, Cloud Run `whatsss-00030-k42`) |
+| **Previous Historical Release** | `v0.2.0-sprint2-rc` (`467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade`, Cloud Run `whatsss-00030-k42`) |
 | **Deployed Application URL** | https://whatsss-sipqw4logq-as.a.run.app |
 | **Deployed Final Cloud Run Verification** | Live `/api/health` & `/api/ready` verified `commitSha: d728e61c37a310ee50a9e474f8ba9418d1a17341` via [Deploy demo `48374888284`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888284) |
 
@@ -323,7 +323,7 @@ Live screenshots and API probes captured on the deployed Cloud Run release (`htt
 | **3. Peer Review & Integration** | Every branch peer-reviewed, integrated via `staging-lab5`, and released to `main`. | **MET:** `WP-01`..`WP-14` (`PR #71` `58564ee`, `PR #72` `5b2406b`, `PR #73` `084050b`, `PR #74` `d728e61`, `PR #75` `fa6ae1f`) reviewed & merged; `main` & `staging-lab5` synchronized. |
 | **4. Independent Acceptance (UAT)** | External partner UAT reused and Sprint 2–3 journeys verified by non-author tester; final release accepted. | **MET (Historical + Final Live Check):** `SingSlot` (`ba2f9dd`/`098c28f`), `PEER-LIVE-01..09` (`whatsss-00030-k42`), and live `v1.0.0-final` verification (`final-01..07`). |
 | **5. Cloud Deployment & Durability** | Final tag `v1.0.0-final` deployed via `deploy.yml` to Cloud Run; durable data survives restart/redeploy. | **MET (`v1.0.0-final`, `d728e61`):** [Deploy demo `48374888284`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888284) succeeded; `/api/health` & `/api/ready` return `d728e61`; persistence verified post-redeploy (`final-01`). |
-| **6. Clean-Clone & Reproducible Setup** | Clean-clone Docker build/run/test (`C-03`) and `README.md`/setup docs verified on final release. | **In Progress:** `C-03` passed on `d728e61` ([CI `48374888367`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888367)); **Part E demo video & compiled self-contained PDF pending**. |
+| **6. Clean-Clone & Reproducible Setup** | Clean-clone Docker build/run/test (`C-03`) and `README.md`/setup docs verified on final release. | **MET (`v1.0.0-final`, `d728e61`):** C-03 passed on the final release commit ([CI `48374888367`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888367)). `README.md` and setup documentation provide the required dependencies, environment variables, migration/seed procedure, Docker commands, and host build/test commands. |
 | **7. Configuration & Safe Access** | No real secrets in Git/PDF; `.env.example`, Docker Compose, Prisma migration/seed & synthetic accounts documented. | **MET (Docs & CI Scan):** `Secret & Credential Leak Scan` passed (`48374888367`); final PDF scan to be confirmed upon PDF export. |
 
 ### 4.6 Deployment & Persistence Evidence (`v1.0.0-final`, `d728e61`)
