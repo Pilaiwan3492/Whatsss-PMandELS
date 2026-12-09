@@ -22,26 +22,26 @@
 
 /* 2. Modal Window Container (Scoped Design Tokens) */
 .expense-modal-container {
-  /* Scoped CSS Custom Properties */
-  --fintech-primary: #285747;
-  --fintech-primary-hover: #1e4537;
-  --fintech-primary-light: #eaf1ec;
-  --fintech-primary-border: #b8cfc3;
-  --fintech-text-main: #202923;
-  --fintech-text-muted: #65716a;
-  --fintech-text-subtle: #8a968f;
-  --fintech-border: #e4e9e5;
-  --fintech-card-bg: #fafbfa;
-  --fintech-card-hover: #f5f7f5;
-  --fintech-warning-bg: #fffbeb;
-  --fintech-warning-border: #fde68a;
-  --fintech-warning-text: #92400e;
-  --fintech-danger-bg: #fef2f2;
-  --fintech-danger-border: #fecaca;
-  --fintech-danger-text: #b91c1c;
-  --fintech-success-bg: #ecfdf5;
-  --fintech-success-border: #a7f3d0;
-  --fintech-success-text: #065f46;
+  /* Scoped CSS Custom Properties — Blue Modern Fintech Palette */
+  --fintech-primary: #163B72;
+  --fintech-primary-hover: #0F2B55;
+  --fintech-primary-light: #EFF5FC;
+  --fintech-primary-border: #CFE0F5;
+  --fintech-text-main: #0F172A;
+  --fintech-text-muted: #475569;
+  --fintech-text-subtle: #64748B;
+  --fintech-border: #E2E8F0;
+  --fintech-card-bg: #F6F8FB;
+  --fintech-card-hover: #EFF5FC;
+  --fintech-warning-bg: #FFFBEB;
+  --fintech-warning-border: #FDE68A;
+  --fintech-warning-text: #92400E;
+  --fintech-danger-bg: #FEF2F2;
+  --fintech-danger-border: #FECACA;
+  --fintech-danger-text: #DC5656;
+  --fintech-success-bg: #ECFDF5;
+  --fintech-success-border: #A7F3D0;
+  --fintech-success-text: #16A36A;
 
   background-color: #ffffff;
   width: 100%;

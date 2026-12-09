@@ -36,22 +36,37 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="container d-flex justify-content-center align-items-center" style={{ minHeight: '80vh' }}>
-      <div className="card shadow-sm p-4" style={{ maxWidth: '420px', width: '100%' }}>
-        <h3 className="card-title text-center mb-4 fw-bold">Sign In to Whatsss</h3>
+    <div className="wf-auth-card">
+      <div className="wf-auth-header">
+        <div className="d-inline-flex align-items-center justify-content-center mb-3">
+          <span className="wf-brand-mark" style={{ width: 44, height: 44, fontSize: 20 }}>
+            W
+          </span>
+        </div>
+        <h3 className="fw-bold mb-1 text-white" style={{ fontSize: '1.35rem' }}>
+          Sign In to Whatsss
+        </h3>
+        <p className="mb-0 small" style={{ color: 'rgba(255, 255, 255, 0.72)' }}>
+          Personal Money &amp; Expense Logging System
+        </p>
+      </div>
 
+      <div className="wf-auth-body">
         {errorMessage && (
-          <div className="alert alert-danger py-2 small" role="alert">
+          <div className="alert alert-danger py-2 small mb-3" role="alert">
             {errorMessage}
           </div>
         )}
 
         <form onSubmit={handleSubmit}>
           <div className="mb-3">
-            <label className="form-label small fw-semibold">Username or Email</label>
+            <label htmlFor="login-username" className="form-label small fw-semibold text-secondary">
+              Username or Email
+            </label>
             <input
+              id="login-username"
               type="text"
-              className="form-control"
+              className="form-control py-2"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="e.g. user_demo"
@@ -61,10 +76,13 @@ export const LoginPage: React.FC = () => {
           </div>
 
           <div className="mb-4">
-            <label className="form-label small fw-semibold">Password</label>
+            <label htmlFor="login-password" className="form-label small fw-semibold text-secondary">
+              Password
+            </label>
             <input
+              id="login-password"
               type="password"
-              className="form-control"
+              className="form-control py-2"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
@@ -82,9 +100,14 @@ export const LoginPage: React.FC = () => {
         </form>
 
         {import.meta.env.DEV && (
-          <div className="mt-4 pt-3 border-top text-muted small text-center" data-testid="demo-credentials-box">
-            <p className="mb-1">Demo Credentials (Development Only):</p>
-            <code>user_demo / Password123!</code> (USER)<br />
+          <div
+            className="mt-4 pt-3 border-top text-muted small text-center rounded-2 p-2"
+            style={{ backgroundColor: 'var(--wf-light-blue)' }}
+            data-testid="demo-credentials-box"
+          >
+            <p className="mb-1 fw-semibold text-secondary">Demo Credentials (Development Only):</p>
+            <code>user_demo / Password123!</code> (USER)
+            <br />
             <code>admin_demo / Password123!</code> (ADMIN)
           </div>
         )}

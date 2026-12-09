@@ -339,30 +339,32 @@ export const TransactionHistoryPage: React.FC = () => {
   const categoryAccounts = accounts.filter((a) => a.type === 'EXPENSE' || a.type === 'INCOME');
 
   return (
-    <div className="container py-4">
+    <div>
       {/* Header Breadcrumb & Actions */}
-      <div className="d-flex flex-wrap justify-content-between align-items-center p-4 bg-white rounded-3 shadow-sm mb-4 border">
-        <div>
-          <nav aria-label="breadcrumb">
-            <ol className="breadcrumb mb-1 small">
-              <li className="breadcrumb-item">
-                <Link to="/dashboard" className="text-decoration-none">Dashboard</Link>
-              </li>
-              <li className="breadcrumb-item active" aria-current="page">Transaction History</li>
-            </ol>
-          </nav>
-          <h2 className="fw-bold mb-1">Transaction History</h2>
-          <p className="text-muted mb-0 small">
-            Chronological audit ledger of all recorded inflows, split expenditures, transfers, loans, and debt repayments.
-          </p>
-        </div>
-        <div className="d-flex gap-2 mt-3 mt-md-0">
-          <button className="btn btn-outline-secondary btn-sm" onClick={() => fetchHistory()} id="btn-refresh-history">
-            ↻ Refresh
-          </button>
-          <Link to="/accounts" className="btn btn-outline-primary btn-sm">
-            View Accounts
-          </Link>
+      <div className="wf-page-header">
+        <div className="d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div>
+            <nav aria-label="breadcrumb">
+              <ol className="breadcrumb mb-1 small">
+                <li className="breadcrumb-item">
+                  <Link to="/dashboard" className="text-decoration-none">Dashboard</Link>
+                </li>
+                <li className="breadcrumb-item active" aria-current="page">Transaction History</li>
+              </ol>
+            </nav>
+            <h2 className="wf-page-title">Transaction History</h2>
+            <p className="wf-page-subtitle">
+              Chronological audit ledger of all recorded inflows, split expenditures, transfers, loans, and debt repayments.
+            </p>
+          </div>
+          <div className="d-flex gap-2">
+            <button className="btn btn-outline-secondary btn-sm" onClick={() => fetchHistory()} id="btn-refresh-history">
+              ↻ Refresh
+            </button>
+            <Link to="/accounts" className="btn btn-outline-primary btn-sm">
+              View Accounts
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -500,7 +502,7 @@ export const TransactionHistoryPage: React.FC = () => {
       <div className="d-flex flex-wrap gap-2 mb-3 align-items-center">
         <span className="small text-muted me-1 fw-semibold">Filter:</span>
         <button
-          className={`btn btn-sm ${selectedFilter === 'ALL' ? 'btn-dark' : 'btn-outline-secondary'}`}
+          className={`btn btn-sm ${selectedFilter === 'ALL' ? 'btn-navy' : 'btn-outline-secondary'}`}
           onClick={() => setSelectedFilter('ALL')}
           data-testid="filter-all"
         >

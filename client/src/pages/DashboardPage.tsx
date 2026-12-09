@@ -116,27 +116,29 @@ export const DashboardPage: React.FC = () => {
   };
 
   return (
-    <div className="container py-4">
-      {/* Welcome & Overview Header */}
-      <div className="p-4 bg-light rounded-3 shadow-sm mb-4 border">
-        <div className="d-flex flex-wrap justify-content-between align-items-center">
+    <div>
+      {/* Page Header & Quick Actions */}
+      <div className="wf-page-header">
+        <div className="d-flex flex-wrap justify-content-between align-items-center gap-3">
           <div>
-            <h2 className="fw-bold mb-2">Welcome, {user?.username}!</h2>
-            <p className="text-muted mb-0">
-              Role: <span className="badge bg-primary">{user?.role}</span> | Email: {user?.email}
+            <h2 className="wf-page-title">Welcome, {user?.username}!</h2>
+            <p className="wf-page-subtitle">
+              Role: <span className="badge bg-primary">{user?.role}</span>
+              <span className="mx-2 text-muted">&bull;</span>
+              Email: {user?.email}
             </p>
           </div>
-          <div className="d-flex gap-2 mt-3 mt-md-0 flex-wrap">
-            <Link to="/accounts" className="btn btn-success btn-sm d-flex align-items-center gap-1" id="btn-quick-income">
+          <div className="d-flex gap-2 flex-wrap">
+            <Link to="/accounts" className="btn btn-success btn-sm d-inline-flex align-items-center gap-1" id="btn-quick-income">
               <span>+</span> Record Income
             </Link>
-            <Link to="/accounts" className="btn btn-warning btn-sm d-flex align-items-center gap-1 text-dark" id="btn-quick-expense">
+            <Link to="/accounts" className="btn btn-navy btn-sm d-inline-flex align-items-center gap-1" id="btn-quick-expense">
               <span>-</span> Record Expense
             </Link>
-            <Link to="/accounts" className="btn btn-primary btn-sm d-flex align-items-center gap-1" id="btn-quick-repayment">
-              <span>💳</span> Pay Debt
+            <Link to="/accounts" className="btn btn-primary btn-sm d-inline-flex align-items-center gap-1" id="btn-quick-repayment">
+              <span>Pay Debt</span>
             </Link>
-            <Link to="/accounts" className="btn btn-outline-primary btn-sm d-flex align-items-center gap-1" id="btn-quick-transfer">
+            <Link to="/accounts" className="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-1" id="btn-quick-transfer">
               <span>⇄</span> Transfer Cash
             </Link>
             <Link to="/transactions" className="btn btn-outline-secondary btn-sm" id="btn-view-history">
@@ -170,59 +172,51 @@ export const DashboardPage: React.FC = () => {
           {/* 4 Summary Metric Cards (AC-08-1) */}
           <div className="row g-3 mb-4" data-testid="summary-cards">
             {/* 1. Checking Bank Balance */}
-            <div className="col-12 col-sm-6 col-lg-3">
-              <div className="card h-100 shadow-sm border-0 border-start border-4 border-success">
-                <div className="card-body">
-                  <span className="text-muted small text-uppercase fw-semibold">Checking Bank Balance</span>
-                  <h3 className="fw-bold mt-2 mb-1 text-success" data-testid="metric-bank-balance">
-                    {formatCurrency(summary.bank_balance)}
-                  </h3>
-                  <small className="text-muted">Liquid cash funds</small>
-                </div>
+            <div className="col-12 col-sm-6 col-xl-3">
+              <div className="wf-metric-card accent-success">
+                <span className="wf-metric-label">Checking Bank Balance</span>
+                <h3 className="wf-metric-value text-success" data-testid="metric-bank-balance">
+                  {formatCurrency(summary.bank_balance)}
+                </h3>
+                <small className="text-muted">Liquid cash funds</small>
               </div>
             </div>
 
             {/* 2. Credit Card Debt */}
-            <div className="col-12 col-sm-6 col-lg-3">
-              <div className="card h-100 shadow-sm border-0 border-start border-4 border-danger">
-                <div className="card-body">
-                  <span className="text-muted small text-uppercase fw-semibold">Credit Card Debt</span>
-                  <h3
-                    className={`fw-bold mt-2 mb-1 ${summary.credit_debt === 0 ? 'text-secondary' : 'text-danger'}`}
-                    data-testid="metric-credit-debt"
-                  >
-                    {formatCurrency(summary.credit_debt)}
-                  </h3>
-                  <small className="text-muted">
-                    {summary.credit_debt === 0 ? 'Fully settled (0 debt)' : 'Outstanding liability'}
-                  </small>
-                </div>
+            <div className="col-12 col-sm-6 col-xl-3">
+              <div className="wf-metric-card accent-danger">
+                <span className="wf-metric-label">Credit Card Debt</span>
+                <h3
+                  className={`wf-metric-value ${summary.credit_debt === 0 ? 'text-secondary' : 'text-danger'}`}
+                  data-testid="metric-credit-debt"
+                >
+                  {formatCurrency(summary.credit_debt)}
+                </h3>
+                <small className="text-muted">
+                  {summary.credit_debt === 0 ? 'Fully settled (0 debt)' : 'Outstanding liability'}
+                </small>
               </div>
             </div>
 
             {/* 3. Total Income */}
-            <div className="col-12 col-sm-6 col-lg-3">
-              <div className="card h-100 shadow-sm border-0 border-start border-4 border-info">
-                <div className="card-body">
-                  <span className="text-muted small text-uppercase fw-semibold">Total Income</span>
-                  <h3 className="fw-bold mt-2 mb-1 text-info" data-testid="metric-total-income">
-                    {formatCurrency(summary.total_income)}
-                  </h3>
-                  <small className="text-muted">Excludes opening balance</small>
-                </div>
+            <div className="col-12 col-sm-6 col-xl-3">
+              <div className="wf-metric-card accent-blue">
+                <span className="wf-metric-label">Total Income</span>
+                <h3 className="wf-metric-value" style={{ color: 'var(--wf-accent)' }} data-testid="metric-total-income">
+                  {formatCurrency(summary.total_income)}
+                </h3>
+                <small className="text-muted">Excludes opening balance</small>
               </div>
             </div>
 
             {/* 4. Total Expense */}
-            <div className="col-12 col-sm-6 col-lg-3">
-              <div className="card h-100 shadow-sm border-0 border-start border-4 border-warning">
-                <div className="card-body">
-                  <span className="text-muted small text-uppercase fw-semibold">Total Expenses</span>
-                  <h3 className="fw-bold mt-2 mb-1 text-warning text-dark" data-testid="metric-total-expense">
-                    {formatCurrency(summary.total_expense)}
-                  </h3>
-                  <small className="text-muted">Excludes debt repayments</small>
-                </div>
+            <div className="col-12 col-sm-6 col-xl-3">
+              <div className="wf-metric-card accent-warning">
+                <span className="wf-metric-label">Total Expenses</span>
+                <h3 className="wf-metric-value text-dark" data-testid="metric-total-expense">
+                  {formatCurrency(summary.total_expense)}
+                </h3>
+                <small className="text-muted">Excludes debt repayments</small>
               </div>
             </div>
           </div>
@@ -231,12 +225,22 @@ export const DashboardPage: React.FC = () => {
           <div className="row g-4 mb-4">
             {/* Expense Category Breakdown */}
             <div className="col-12 col-lg-5">
-              <div className="card shadow-sm h-100 border">
-                <div className="card-header bg-white py-3 border-bottom">
-                  <div className="d-flex justify-content-between align-items-center mb-2">
-                    <h5 className="fw-bold mb-0">Expense Category Breakdown</h5>
+              <div className="card h-100">
+                <div className="card-header py-3">
+                  <div className="d-flex justify-content-between align-items-center mb-3">
+                    <h5 className="fw-bold mb-0" style={{ color: 'var(--wf-navy)' }}>
+                      Expense Category Breakdown
+                    </h5>
                     {categoryReport && (
-                      <span className="small text-muted fw-semibold" data-testid="category-report-total">
+                      <span
+                        className="badge wf-tabular"
+                        style={{
+                          backgroundColor: 'var(--wf-light-blue)',
+                          color: 'var(--wf-navy)',
+                          border: '1px solid var(--wf-light-blue-border)'
+                        }}
+                        data-testid="category-report-total"
+                      >
                         Total: {Number(categoryReport.total_expense).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} THB
                       </span>
                     )}
@@ -268,7 +272,7 @@ export const DashboardPage: React.FC = () => {
                     </div>
                     <button
                       type="button"
-                      className="btn btn-sm btn-outline-primary"
+                      className="btn btn-sm btn-primary"
                       onClick={() => loadCategoryReport(startDate, endDate)}
                     >
                       Apply
@@ -309,7 +313,7 @@ export const DashboardPage: React.FC = () => {
                                   {cat.category_name}{' '}
                                   <small className="text-muted">({cat.transaction_count} txns)</small>
                                 </span>
-                                <span className="fw-bold text-dark">
+                                <span className="fw-bold text-dark wf-tabular small">
                                   {formatCurrency(amtNum)} ({cat.percentage}%)
                                 </span>
                               </div>
@@ -343,7 +347,9 @@ export const DashboardPage: React.FC = () => {
                           <div key={cat.name} data-testid={`category-row-${cat.name}`}>
                             <div className="d-flex justify-content-between align-items-center mb-1">
                               <span className="fw-semibold">{cat.name}</span>
-                              <span className="fw-bold text-dark">{formatCurrency(cat.amount)} ({percentage}%)</span>
+                              <span className="fw-bold text-dark wf-tabular small">
+                                {formatCurrency(cat.amount)} ({percentage}%)
+                              </span>
                             </div>
                             <div className="progress" style={{ height: '8px' }}>
                               <div
@@ -370,10 +376,12 @@ export const DashboardPage: React.FC = () => {
 
             {/* Recent Transaction Activity */}
             <div className="col-12 col-lg-7">
-              <div className="card shadow-sm h-100 border">
-                <div className="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
-                  <h5 className="fw-bold mb-0">Recent Transactions</h5>
-                  <Link to="/transactions" className="btn btn-sm btn-link text-decoration-none">
+              <div className="card h-100">
+                <div className="card-header py-3 d-flex justify-content-between align-items-center">
+                  <h5 className="fw-bold mb-0" style={{ color: 'var(--wf-navy)' }}>
+                    Recent Transactions
+                  </h5>
+                  <Link to="/transactions" className="btn btn-sm btn-outline-primary">
                     View Full History &rarr;
                   </Link>
                 </div>
@@ -397,18 +405,18 @@ export const DashboardPage: React.FC = () => {
                   ) : recentTransactions.length > 0 ? (
                     <div className="table-responsive">
                       <table className="table table-hover align-middle mb-0">
-                        <thead className="table-light">
+                        <thead>
                           <tr>
-                            <th>Date</th>
+                            <th className="ps-3">Date</th>
                             <th>Type</th>
                             <th>Description</th>
-                            <th className="text-end">Amount</th>
+                            <th className="text-end pe-3">Amount</th>
                           </tr>
                         </thead>
                         <tbody>
                           {recentTransactions.map((tx) => (
                             <tr key={tx.id}>
-                              <td className="small text-muted">{tx.transaction_date}</td>
+                              <td className="small text-muted ps-3 wf-tabular">{tx.transaction_date}</td>
                               <td>
                                 <span
                                   className={`badge ${
@@ -428,7 +436,7 @@ export const DashboardPage: React.FC = () => {
                               </td>
                               <td className="small">{tx.description || 'Transaction'}</td>
                               <td
-                                className={`text-end fw-bold small ${
+                                className={`text-end fw-bold small pe-3 wf-tabular ${
                                   tx.form === 'RECEIVE_MONEY' ? 'text-success' : 'text-danger'
                                 }`}
                               >
