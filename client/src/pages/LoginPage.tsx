@@ -98,19 +98,6 @@ export const LoginPage: React.FC = () => {
             {isSubmitting ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
-
-        {import.meta.env.DEV && (
-          <div
-            className="mt-4 pt-3 border-top text-muted small text-center rounded-2 p-2"
-            style={{ backgroundColor: 'var(--wf-light-blue)' }}
-            data-testid="demo-credentials-box"
-          >
-            <p className="mb-1 fw-semibold text-secondary">Demo Credentials (Development Only):</p>
-            <code>user_demo / Password123!</code> (USER)
-            <br />
-            <code>admin_demo / Password123!</code> (ADMIN)
-          </div>
-        )}
       </div>
     </div>
   );
