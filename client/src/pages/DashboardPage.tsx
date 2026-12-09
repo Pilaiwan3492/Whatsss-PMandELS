@@ -130,19 +130,41 @@ export const DashboardPage: React.FC = () => {
           </div>
           <div className="d-flex gap-2 flex-wrap">
             <Link to="/accounts" className="btn btn-success btn-sm d-inline-flex align-items-center gap-1" id="btn-quick-income">
-              <span>+</span> Record Income
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span className="visually-hidden">+</span>{' '}Record Income
             </Link>
             <Link to="/accounts" className="btn btn-navy btn-sm d-inline-flex align-items-center gap-1" id="btn-quick-expense">
-              <span>-</span> Record Expense
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+              </svg>
+              <span className="visually-hidden">-</span>{' '}Record Expense
             </Link>
             <Link to="/accounts" className="btn btn-primary btn-sm d-inline-flex align-items-center gap-1" id="btn-quick-repayment">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
               <span>Pay Debt</span>
             </Link>
             <Link to="/accounts" className="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-1" id="btn-quick-transfer">
-              <span>⇄</span> Transfer Cash
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <polyline points="17 1 21 5 17 9" />
+                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                <polyline points="7 23 3 19 7 15" />
+                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+              </svg>
+              <span>Transfer Cash</span>
             </Link>
-            <Link to="/transactions" className="btn btn-outline-secondary btn-sm" id="btn-view-history">
-              History
+            <Link to="/transactions" className="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" id="btn-view-history">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span>History</span>
             </Link>
           </div>
         </div>
@@ -174,7 +196,15 @@ export const DashboardPage: React.FC = () => {
             {/* 1. Checking Bank Balance */}
             <div className="col-12 col-sm-6 col-xl-3">
               <div className="wf-metric-card accent-success">
-                <span className="wf-metric-label">Checking Bank Balance</span>
+                <div className="d-flex justify-content-between align-items-start gap-2">
+                  <span className="wf-metric-label">Checking Bank Balance</span>
+                  <span className="wf-metric-icon icon-success" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                      <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                    </svg>
+                  </span>
+                </div>
                 <h3 className="wf-metric-value text-success" data-testid="metric-bank-balance">
                   {formatCurrency(summary.bank_balance)}
                 </h3>
@@ -185,7 +215,15 @@ export const DashboardPage: React.FC = () => {
             {/* 2. Credit Card Debt */}
             <div className="col-12 col-sm-6 col-xl-3">
               <div className="wf-metric-card accent-danger">
-                <span className="wf-metric-label">Credit Card Debt</span>
+                <div className="d-flex justify-content-between align-items-start gap-2">
+                  <span className="wf-metric-label">Credit Card Debt</span>
+                  <span className="wf-metric-icon icon-danger" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <rect x="2" y="5" width="20" height="14" rx="2" />
+                      <line x1="2" y1="10" x2="22" y2="10" />
+                    </svg>
+                  </span>
+                </div>
                 <h3
                   className={`wf-metric-value ${summary.credit_debt === 0 ? 'text-secondary' : 'text-danger'}`}
                   data-testid="metric-credit-debt"
@@ -201,7 +239,15 @@ export const DashboardPage: React.FC = () => {
             {/* 3. Total Income */}
             <div className="col-12 col-sm-6 col-xl-3">
               <div className="wf-metric-card accent-blue">
-                <span className="wf-metric-label">Total Income</span>
+                <div className="d-flex justify-content-between align-items-start gap-2">
+                  <span className="wf-metric-label">Total Income</span>
+                  <span className="wf-metric-icon icon-blue" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                      <polyline points="17 6 23 6 23 12" />
+                    </svg>
+                  </span>
+                </div>
                 <h3 className="wf-metric-value" style={{ color: 'var(--wf-accent)' }} data-testid="metric-total-income">
                   {formatCurrency(summary.total_income)}
                 </h3>
@@ -212,7 +258,15 @@ export const DashboardPage: React.FC = () => {
             {/* 4. Total Expense */}
             <div className="col-12 col-sm-6 col-xl-3">
               <div className="wf-metric-card accent-warning">
-                <span className="wf-metric-label">Total Expenses</span>
+                <div className="d-flex justify-content-between align-items-start gap-2">
+                  <span className="wf-metric-label">Total Expenses</span>
+                  <span className="wf-metric-icon icon-warning" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+                      <polyline points="17 18 23 18 23 12" />
+                    </svg>
+                  </span>
+                </div>
                 <h3 className="wf-metric-value text-dark" data-testid="metric-total-expense">
                   {formatCurrency(summary.total_expense)}
                 </h3>
