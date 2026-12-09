@@ -52,21 +52,23 @@ export const AdminUserDirectoryPage: React.FC = () => {
   };
 
   return (
-    <div className="container py-4">
-      <div className="d-flex flex-wrap justify-content-between align-items-center p-4 bg-white rounded-3 shadow-sm mb-4 border">
-        <div>
-          <h2 className="fw-bold mb-1">Platform User Directory & Governance</h2>
-          <p className="text-muted mb-0 small">
-            Manage platform account access status (FR-03, FR-04). User financial ledgers remain strictly private per Security Policy (BR-10).
-          </p>
+    <div>
+      <div className="wf-page-header">
+        <div className="d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div>
+            <h2 className="wf-page-title">Platform User Directory &amp; Governance</h2>
+            <p className="wf-page-subtitle">
+              Manage platform account access status (FR-03, FR-04). User financial ledgers remain strictly private per Security Policy (BR-10).
+            </p>
+          </div>
+          <button
+            className="btn btn-outline-primary btn-sm"
+            onClick={loadUsers}
+            data-testid="btn-refresh-users"
+          >
+            ↻ Refresh
+          </button>
         </div>
-        <button
-          className="btn btn-outline-secondary btn-sm mt-2 mt-md-0"
-          onClick={loadUsers}
-          data-testid="btn-refresh-users"
-        >
-          ↻ Refresh
-        </button>
       </div>
 
       {actionFeedback && (
@@ -88,17 +90,17 @@ export const AdminUserDirectoryPage: React.FC = () => {
           </div>
         </div>
       ) : (
-        <div className="card shadow-sm border">
+        <div className="card">
           <div className="table-responsive">
             <table className="table table-hover align-middle mb-0" data-testid="admin-users-table">
-              <thead className="table-light">
+              <thead>
                 <tr>
-                  <th scope="col">Username</th>
+                  <th scope="col" className="ps-3">Username</th>
                   <th scope="col">Email</th>
                   <th scope="col">Role</th>
                   <th scope="col">Status</th>
                   <th scope="col">Created At</th>
-                  <th scope="col" className="text-end">Access Governance</th>
+                  <th scope="col" className="text-end pe-3">Access Governance</th>
                 </tr>
               </thead>
               <tbody>
@@ -106,7 +108,7 @@ export const AdminUserDirectoryPage: React.FC = () => {
                   const isSelf = currentAdmin?.id === u.id;
                   return (
                     <tr key={u.id} data-testid={`admin-user-row-${u.id}`}>
-                      <td className="fw-semibold small">{u.username}</td>
+                      <td className="fw-semibold small ps-3">{u.username}</td>
                       <td className="small text-muted">{u.email}</td>
                       <td>
                         <span className={`badge ${u.role === 'ADMIN' ? 'bg-danger' : 'bg-primary'}`}>
@@ -121,8 +123,8 @@ export const AdminUserDirectoryPage: React.FC = () => {
                           {u.is_active ? 'Active' : 'Disabled'}
                         </span>
                       </td>
-                      <td className="small text-muted">{u.created_at.split('T')[0]}</td>
-                      <td className="text-end">
+                      <td className="small text-muted wf-tabular">{u.created_at.split('T')[0]}</td>
+                      <td className="text-end pe-3">
                         <button
                           type="button"
                           className={`btn btn-sm ${
