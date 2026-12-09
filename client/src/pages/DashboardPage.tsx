@@ -118,13 +118,13 @@ export const DashboardPage: React.FC = () => {
   return (
     <div>
       {/* Page Header & Quick Actions */}
-      <div className="wf-page-header">
+      <div className="wf-hero-header">
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-3">
           <div>
-            <h2 className="wf-page-title">Welcome, {user?.username}!</h2>
-            <p className="wf-page-subtitle">
-              Role: <span className="badge bg-primary">{user?.role}</span>
-              <span className="mx-2 text-muted">&bull;</span>
+            <h2 className="wf-hero-title">Welcome, {user?.username}!</h2>
+            <p className="wf-hero-subtitle">
+              Role: <span className="wf-hero-pill">{user?.role}</span>
+              <span className="mx-2 opacity-50">&bull;</span>
               Email: {user?.email}
             </p>
           </div>
@@ -136,7 +136,7 @@ export const DashboardPage: React.FC = () => {
               </svg>
               <span className="visually-hidden">+</span>{' '}Record Income
             </Link>
-            <Link to="/accounts" className="btn btn-navy btn-sm d-inline-flex align-items-center gap-1" id="btn-quick-expense">
+            <Link to="/accounts" className="btn wf-hero-btn-ghost btn-sm d-inline-flex align-items-center gap-1" id="btn-quick-expense">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
                 <line x1="3" y1="6" x2="21" y2="6" />
@@ -150,7 +150,7 @@ export const DashboardPage: React.FC = () => {
               </svg>
               <span>Pay Debt</span>
             </Link>
-            <Link to="/accounts" className="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-1" id="btn-quick-transfer">
+            <Link to="/accounts" className="btn wf-hero-btn-ghost btn-sm d-inline-flex align-items-center gap-1" id="btn-quick-transfer">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <polyline points="17 1 21 5 17 9" />
                 <path d="M3 11V9a4 4 0 0 1 4-4h14" />
@@ -159,7 +159,7 @@ export const DashboardPage: React.FC = () => {
               </svg>
               <span>Transfer Cash</span>
             </Link>
-            <Link to="/transactions" className="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" id="btn-view-history">
+            <Link to="/transactions" className="btn wf-hero-btn-ghost btn-sm d-inline-flex align-items-center gap-1" id="btn-view-history">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
