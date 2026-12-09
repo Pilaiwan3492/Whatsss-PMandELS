@@ -13,7 +13,7 @@
   --wf-violet: #8B5CF6;
   --wf-light-blue: #EEF2FF;
   --wf-light-blue-border: #D5DFFD;
-  --wf-bg: #F5F7FF;
+  --wf-bg: #E8EDF8;
   --wf-surface: #FFFFFF;
   --wf-border: #E3E8F5;
   --wf-border-subtle: #EEF2FA;
@@ -51,7 +51,7 @@
   --bs-danger-rgb: 228, 91, 114;
   --bs-warning: #F4A340;
   --bs-warning-rgb: 244, 163, 64;
-  --bs-body-bg: #F5F7FF;
+  --bs-body-bg: #E8EDF8;
   --bs-body-color: #20243A;
   --bs-border-color: #E3E8F5;
 }
@@ -618,7 +618,7 @@ body {
 }
 
 .table-hover tbody tr:hover {
-  background-color: var(--wf-bg);
+  background-color: #F5F7FF;
 }
 
 /* Progress Bars */
