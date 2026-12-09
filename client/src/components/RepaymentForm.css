@@ -22,25 +22,25 @@
 
 /* 2. Modal Window Container (Scoped Design Tokens) */
 .repayment-modal-container {
-  --repay-primary: #1e40af;
-  --repay-primary-hover: #1e3a8a;
-  --repay-primary-light: #eff6ff;
-  --repay-primary-border: #bfdbfe;
-  --repay-text-main: #0f172a;
-  --repay-text-muted: #475569;
-  --repay-text-subtle: #64748b;
-  --repay-border: #e2e8f0;
-  --repay-card-bg: #f8fafc;
-  --repay-card-hover: #f1f5f9;
-  --repay-warning-bg: #fffbeb;
-  --repay-warning-border: #fde68a;
-  --repay-warning-text: #92400e;
-  --repay-danger-bg: #fef2f2;
-  --repay-danger-border: #fecaca;
-  --repay-danger-text: #b91c1c;
-  --repay-success-bg: #ecfdf5;
-  --repay-success-border: #a7f3d0;
-  --repay-success-text: #065f46;
+  --repay-primary: #4263EB;
+  --repay-primary-hover: #171B3A;
+  --repay-primary-light: #EEF2FF;
+  --repay-primary-border: #D5DFFD;
+  --repay-text-main: #20243A;
+  --repay-text-muted: #434966;
+  --repay-text-subtle: #78809A;
+  --repay-border: #E3E8F5;
+  --repay-card-bg: #F5F7FF;
+  --repay-card-hover: #EEF2FF;
+  --repay-warning-bg: #FFF8EC;
+  --repay-warning-border: #FDE68A;
+  --repay-warning-text: #92400E;
+  --repay-danger-bg: #FFF1F3;
+  --repay-danger-border: #FECDD3;
+  --repay-danger-text: #E45B72;
+  --repay-success-bg: #ECFDF7;
+  --repay-success-border: #A7F3D0;
+  --repay-success-text: #16A085;
 
   background-color: #ffffff;
   width: 100%;

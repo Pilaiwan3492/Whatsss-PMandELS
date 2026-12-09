@@ -3,16 +3,19 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.js';
 
 export const AccessDeniedPage: React.FC = () => {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
 
   return (
-    <div className="container d-flex justify-content-center align-items-center" style={{ minHeight: '75vh' }}>
-      <div className="card shadow-sm p-4 text-center" style={{ maxWidth: '480px', width: '100%' }}>
-        <div className="mb-3 text-danger">
+    <div className="wf-auth-card" style={{ maxWidth: '500px' }}>
+      <div className="wf-auth-header" style={{ backgroundColor: '#163B72' }}>
+        <div
+          className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+          style={{ width: 64, height: 64, backgroundColor: 'rgba(220, 86, 86, 0.2)', color: '#FCA5A5' }}
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="64"
-            height="64"
+            width="34"
+            height="34"
             fill="currentColor"
             className="bi bi-shield-slash"
             viewBox="0 0 16 16"
@@ -23,18 +26,31 @@ export const AccessDeniedPage: React.FC = () => {
             />
           </svg>
         </div>
-        <h3 className="card-title fw-bold text-danger mb-2">Access Forbidden (403)</h3>
-        <p className="text-muted mb-3">
-          Your account (<strong>{user?.username}</strong>) has the <strong>{user?.role}</strong> role.
+        <h3 className="fw-bold mb-1 text-white">Access Forbidden (403)</h3>
+        <p className="mb-0 small" style={{ color: 'rgba(255, 255, 255, 0.78)' }}>
+          Your account (<strong>{user?.username}</strong>) has the{' '}
+          <span className="badge bg-danger ms-1">{user?.role}</span> role.
         </p>
+      </div>
+
+      <div className="wf-auth-body text-center">
         <div className="alert alert-warning text-start small mb-4" role="alert">
           <strong>Security Policy (BR-10):</strong> Administrative accounts are strictly segregated from financial
           ledger access to protect tenant financial privacy and maintain zero-trust boundaries.
         </div>
-        <div className="d-flex justify-content-center gap-2">
+
+        <div className="d-flex justify-content-center gap-2 flex-wrap">
+          {user?.role === 'ADMIN' && (
+            <Link to="/admin/users" className="btn btn-primary">
+              Go to User Directory
+            </Link>
+          )}
           <Link to="/dashboard" className="btn btn-outline-secondary">
             Return to Dashboard
           </Link>
+          <button type="button" className="btn btn-outline-danger" onClick={() => logout()}>
+            Logout
+          </button>
         </div>
       </div>
     </div>

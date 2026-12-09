@@ -373,57 +373,59 @@ export const AccountListPage: React.FC = () => {
   };
 
   return (
-    <div className="container py-4">
-      <div className="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-        <div>
-          <h2 className="fw-bold mb-1">Financial Accounts</h2>
-          <p className="text-muted mb-0">
-            Manage your financial accounts grouped by type and configure initial opening balances.
-          </p>
-        </div>
-        <div className="d-flex gap-2 flex-wrap">
-          <button
-            type="button"
-            className="btn btn-dark fw-semibold shadow-sm"
-            onClick={handleOpenCreateModal}
-          >
-            + Create Account
-          </button>
-          <button
-            type="button"
-            className="btn btn-outline-primary fw-semibold shadow-sm"
-            onClick={handleOpenTransferModal}
-          >
-            Transfer Cash
-          </button>
-          <button
-            type="button"
-            className="btn btn-success fw-semibold shadow-sm"
-            onClick={() => setIsIncomeModalOpen(true)}
-          >
-            Record Income
-          </button>
-          <button
-            type="button"
-            className="btn btn-primary fw-semibold shadow-sm"
-            onClick={() => setIsExpenseModalOpen(true)}
-          >
-            Record Purchase
-          </button>
-          <button
-            type="button"
-            className="btn btn-outline-danger fw-semibold shadow-sm"
-            onClick={() => handleOpenRepayment()}
-          >
-            Pay Credit Card
-          </button>
-          <button
-            type="button"
-            className="btn btn-outline-warning text-dark fw-semibold shadow-sm"
-            onClick={() => handleOpenLoanModal('LOAN_GIVEN')}
-          >
-            Manage Loans
-          </button>
+    <div>
+      <div className="wf-page-header">
+        <div className="d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div>
+            <h2 className="wf-page-title">Financial Accounts</h2>
+            <p className="wf-page-subtitle">
+              Manage your financial accounts grouped by type and configure initial opening balances.
+            </p>
+          </div>
+          <div className="d-flex gap-2 flex-wrap">
+            <button
+              type="button"
+              className="btn btn-navy btn-sm fw-semibold"
+              onClick={handleOpenCreateModal}
+            >
+              + Create Account
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline-primary btn-sm fw-semibold"
+              onClick={handleOpenTransferModal}
+            >
+              Transfer Cash
+            </button>
+            <button
+              type="button"
+              className="btn btn-success btn-sm fw-semibold"
+              onClick={() => setIsIncomeModalOpen(true)}
+            >
+              Record Income
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm fw-semibold"
+              onClick={() => setIsExpenseModalOpen(true)}
+            >
+              Record Purchase
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline-danger btn-sm fw-semibold"
+              onClick={() => handleOpenRepayment()}
+            >
+              Pay Credit Card
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline-secondary btn-sm fw-semibold"
+              onClick={() => handleOpenLoanModal('LOAN_GIVEN')}
+            >
+              Manage Loans
+            </button>
+          </div>
         </div>
       </div>
 
@@ -460,16 +462,16 @@ export const AccountListPage: React.FC = () => {
             return (
               <section key={group.type} className="mb-5" aria-labelledby={`group-${group.type}`}>
                 <div className="border-bottom pb-2 mb-3">
-                  <h4 id={`group-${group.type}`} className="fw-bold mb-0">
+                  <h4 id={`group-${group.type}`} className="fw-bold mb-0" style={{ color: 'var(--wf-navy)' }}>
                     {group.title}
                   </h4>
                   <small className="text-muted">{group.description}</small>
                 </div>
 
-                <div className="row g-4">
+                <div className="row g-3">
                   {groupAccounts.map((acc) => (
-                    <div key={acc.id} className="col-12 col-md-6 col-lg-4">
-                      <div className="card h-100 shadow-sm border-0">
+                    <div key={acc.id} className="col-12 col-md-6 col-xl-4">
+                      <div className="card h-100">
                         <div className="card-body d-flex flex-column">
                           <div className="d-flex justify-content-between align-items-start mb-2">
                             <div className="d-flex align-items-center gap-2 flex-wrap">
