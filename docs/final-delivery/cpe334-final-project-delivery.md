@@ -2,8 +2,8 @@
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **Assessment:** Final Project Delivery (100 points / 10% of course grade) | **Due:** 13 December 2026, 23:59  
-> **Document Status:** **Final Delivery Evidence Draft (`WP-14`, `Refs #70` — Demo Video & Compiled PDF Pending)**  
-> *(WP-13 [PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71) (`58564ee`), WP-14 prep [PR #72](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/72) (`5b2406b`), `main` promotion [PR #73](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/73) (`084050b`), and UI Modernization [PR #74](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/74) (`d728e61`) are merged. Tag `v1.0.0-final` (`d728e61`) is deployed to Cloud Run and verified via CI, live API probes, and screenshots `final-01..07`. Part E YouTube video recording and final compiled PDF remain **PENDING**.)*
+> **Document Status:** **Compiled Self-Contained Final Delivery Report (`WP-14`, `Refs #70` — `v1.0.0-final` Verified, Part E Demo Video Included, Self-Contained PDF Compiled)**  
+> *(WP-13 [PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71) (`58564ee`), WP-14 prep [PR #72](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/72) (`5b2406b`), `main` promotion [PR #73](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/73) (`084050b`), UI Modernization [PR #74](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/74) (`d728e61`), branch sync [PR #75](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/75) (`fa6ae1f`), and Final Evidence [PR #76](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/76) (`a92d0d2`) are merged. Tag `v1.0.0-final` (`d728e61`) is deployed to Cloud Run and verified via CI, live API probes, screenshots `final-01..07`, Part E demonstration video ([`https://youtu.be/_MqhsUXUfHI`](https://youtu.be/_MqhsUXUfHI), `03:15`), and self-contained Final PDF (`cpe334-final-project-delivery.pdf`).)*
 
 ---
 
@@ -19,6 +19,8 @@
 | **Previous Historical Release** | `v0.2.0-sprint2-rc` (`467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade`, Cloud Run `whatsss-00030-k42`) |
 | **Deployed Application URL** | https://whatsss-sipqw4logq-as.a.run.app |
 | **Deployed Final Cloud Run Verification** | Live `/api/health` & `/api/ready` verified `commitSha: d728e61c37a310ee50a9e474f8ba9418d1a17341` via [Deploy demo `48374888284`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888284) |
+| **Demonstration Video URL (Part E)** | [`https://youtu.be/_MqhsUXUfHI`](https://youtu.be/_MqhsUXUfHI) (Unlisted — Anyone with the link, Duration: `03:15`, both presenters) |
+| **Self-Contained Final PDF** | `docs/final-delivery/cpe334-final-project-delivery.pdf` (`164 pages`, Status: Compiled / Ready for Submission — Appendices A–E & Part E included) |
 
 ---
 
@@ -26,12 +28,12 @@
 
 | Rubric Part | Points | Section / Included Artifacts | PDF Page Ref |
 |---|:---:|---|:---:|
-| **Part A — Final Working Product** | 35 | §1 Product Feature Table (`F-01`..`F-19`) & Final Live Program Demonstrations (Persistence, Rule Rejection, Backend Access Restrictions) | `[TBD]` |
-| **Part B — Engineering Process & Team Evidence** | 15 | §2 Three-Sprint Release & History Table, 2 Selected Issue/PR Chains (Sprint 2 & Sprint 3), TDD Red/Green Evidence, Contribution Table & AI-Use Declaration | `[TBD]` |
-| **Part C — Final Requirements & Verification Traceability** | 20 | §3 Verification Summary + Embedded Appendices A–E (Final SRS, Feature Inventory, System-Level SDS, Sprint 1–3 Feature Contracts/STS, Final Traceability Matrix) | `[TBD]` |
-| **Part D — Final QA & Product Definition of Done** | 20 | §4 Final Build/Test/CI Output, 2 Automated Test Excerpts, UAT/Re-Test Summary, Defect & Technical Debt Register, Product DoD Review, GCP Deployment & Reproducible Setup Summary | `[TBD]` |
-| **Part E — Demonstration Video** | 10 | §5 Video Title, YouTube Link (Anyone with Link, `<= 4 min`), Assessed Release & Timestamp Index | `[TBD]` |
-| **Total** | **100** | Self-contained Final Delivery PDF (`cpe334-final-project-delivery.pdf`) | — |
+| **Part A — Final Working Product** | 35 | §1 Product Feature Table (`F-01`..`F-19`) & Final Live Program Demonstrations (Figures 1–7: Persistence, Rule Rejection, Backend Access Restrictions) | pp. 2–10 (Figs. pp. 4–10); Appendix A–B (pp. 30–45) |
+| **Part B — Engineering Process & Team Evidence** | 15 | §2 Three-Sprint Release & History Table, 2 Selected Issue/PR Chains (Sprint 2 & Sprint 3), TDD Red/Green Evidence, Contribution Table & AI-Use Declaration | pp. 11–19 (Contrib. pp. 14–17; AI-Use pp. 18–19); Appendix D (pp. 63–142) |
+| **Part C — Final Requirements & Verification Traceability** | 20 | §3 Verification Summary + Embedded Appendices A–E (Final SRS, Feature Inventory, System-Level SDS, Sprint 1–3 Feature Contracts/STS, Final Traceability Matrix) | pp. 20–22; Appendices A–E (pp. 30–164) |
+| **Part D — Final QA & Product Definition of Done** | 20 | §4 Final Build/Test/CI Output, 2 Automated Test Excerpts, UAT/Re-Test Summary, Defect & Technical Debt Register, Product DoD Review, GCP Deployment & Reproducible Setup Summary | pp. 23–28; Appendix D.2/D.4/D.6 (pp. 73–85, 101–125, 135–142) |
+| **Part E — Demonstration Video** | 10 | §5 Video Title, YouTube Link (`https://youtu.be/_MqhsUXUfHI`, `03:15`), Assessed Release & 7-Segment Timestamp Index | p. 29 |
+| **Total** | **100** | Self-contained Final Delivery PDF (`cpe334-final-project-delivery.pdf`, `164 pages`, Appendices A–E embedded) | pp. 1–164 |
 
 ---
 
@@ -70,10 +72,10 @@ Live screenshots and API probes captured on the deployed Cloud Run release (`htt
 
 1. **Persistence After Cloud Run Redeployment (`NFR-DATA-01`):** After promoting `084050b` → `d728e61` via [Deploy demo `48374888284`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888284), `user_demo`'s Cloud SQL state persisted identically (`Checking Bank` `68,400.00 THB`, `Credit Card Debt` `6,400.00 THB`, `Total Income` `65,000.00 THB`, `Total Expenses` `12,600.00 THB`, and `UAT Apichaya Corrected` ledger entries) — see [`docs/final-delivery/evidence/final-01-persistence-dashboard.jpg`](./evidence/final-01-persistence-dashboard.jpg).
 2. **Cross-Sprint Workflow (`F-14`..`F-18`):** Transaction search/favorites filtering (`final-02-transactions-search.jpg`) and immutable `CORRECTED` audit snapshot comparison (`final-03-audit-history-modal.jpg`).
-3. **Meaningful Domain Rule Rejections (`BR-07 v1.1` & `F-18`):** Entering `200` THB in Credit Card Repayment triggers `Below minimum repayment (฿540.00)` (`final-04-rule-rejection-repayment.jpg`); attempting to archive `Checking Bank` (`68,400.00 THB`) returns `Cannot archive an account with a non-zero balance (68400.00).` (`final-05-archive-nonzero-error.jpg`).
+3. **Meaningful Domain Rule Rejections (`BR-07 v1.1` & `F-18`):** Entering `200` THB against `Credit Card Debt` (`฿6,000.00`, minimum required repayment `฿600.00` = `max(500.00, 10%)`) triggers UI warning `Below minimum repayment (฿600.00)` AND live Backend API `POST /api/transactions/repayment` returns `HTTP 422 Unprocessable Content` with `"code": "MIN_REPAYMENT_NOT_MET"` in DevTools Network/Response & Console (`final-04-rule-rejection-repayment.jpg`); attempting to archive `Checking Bank` (`68,400.00 THB`) returns `Cannot archive an account with a non-zero balance (68400.00).` (`final-05-archive-nonzero-error.jpg`).
 4. **Backend API Access & Role Isolation (`NFR-SEC-02`, `BR-01`, `BR-10`, `F-19`):**
    - Unauthenticated `GET /api/accounts` returns `HTTP 401 Unauthorized` (`2026-12-09T18:52:12Z`).
-   - `ADMIN` navigating to `/dashboard` is blocked at `/access-denied` (`Access Forbidden (403)` — `BR-10`, `final-06-admin-403-br10.jpg`).
+   - `ADMIN` navigating to `/dashboard` is redirected to `/access-denied` (`Access Forbidden (403)` — `Security Policy (BR-10)`) AND live Backend API `GET /api/accounts` returns `HTTP 403 Forbidden` with `"code": "ADMIN_FINANCIAL_ACCESS_FORBIDDEN"` (`"Admins cannot access financial endpoints"`) in DevTools Network/Response & Console (`final-06-admin-403-br10.jpg`).
    - `ADMIN` on `/admin/users` (`F-19`) executing `fetch('/api/accounts')` receives `HTTP 403 Forbidden` (`{success: false, error: ...}`, `final-07-admin-directory-and-api-403.png`).
 
 ---
@@ -90,7 +92,7 @@ Live screenshots and API probes captured on the deployed Cloud Run release (`htt
 | **Lab 6 Independent UAT & Fix** | 2026-11-21 – 2026-11-22 | [PR #39](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/39)–[#46](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/46) → `main` ([PR #44](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/44)) | `098c28f` / `69e6ac5` | **Historical:** Partner UAT (`SingSlot`), TDD Red/Green fix for `DEF-OUT-01` (case-insensitive `roleGuard` URL path), retest sign-off. |
 | **Lab 7 Maintenance (`BR-07 v1.1`)** | 2026-11-25 – 2026-11-26 | Contract [PR #51](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/51) → Backend [PR #52](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/52) → UI [PR #53](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/53) → `main` ([PR #54](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/54)) | `9054b45` | **Historical:** Contract-first change to `F-07`/`BR-07 v1.1` with RED/GREEN TDD (`1bf411d` → `aab601d`) and Cloud Run redeploy. |
 | **Deliverable 2 (`WP-07`..`WP-12`)** | 2026-11-26 – 2026-11-28 | Contracts [PR #61](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/61) → Features [PR #62](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/62)–[#66](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/66) → `main` ([PR #67](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/67), [#68](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/68)) | `v0.2.0-sprint2-rc` (`467eb4c` / `69c0086`) | **Historical Release:** Sprint 2 & 3 feature implementation (`F-10`..`F-19`), `548/548` backend + `104/104` frontend tests, Cloud Run Deploy #13 (`whatsss-00030-k42`). |
-| **Final Delivery (`WP-13` & `WP-14`)** | 2026-12-05 – 2026-12-10 | `WP-13` ([PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71) `58564ee`) → `WP-14` ([PR #72](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/72) `5b2406b`) → `main` ([PR #73](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/73) `084050b`) → UI Modernization ([PR #74](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/74) `d728e61`, [PR #75](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/75) `fa6ae1f`) | `v1.0.0-final` (`d728e61`) | **Deployed & Probed:** `v1.0.0-final` deployed to Cloud Run (`48374888284`), CI `48374888367` passed, probes & `final-01..07` captured. **Demo video & compiled Final PDF pending.** |
+| **Final Delivery (`WP-13` & `WP-14`)** | 2026-12-05 – 2026-12-10 | `WP-13` ([PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71) `58564ee`) → `WP-14` ([PR #72](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/72) `5b2406b`) → `main` ([PR #73](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/73) `084050b`) → UI Modernization ([PR #74](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/74) `d728e61`, [PR #75](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/75) `fa6ae1f`) → Final Evidence ([PR #76](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/76) `a92d0d2`) | `v1.0.0-final` (`d728e61`) | **Deployed, Probed & Packaged:** `v1.0.0-final` deployed to Cloud Run (`48374888284`), CI `48374888367` passed, probes & `final-01..07` merged (`PR #76` `a92d0d2`), Part E Demo Video published ([`https://youtu.be/_MqhsUXUfHI`](https://youtu.be/_MqhsUXUfHI), `03:15`), and self-contained Final PDF compiled (`cpe334-final-project-delivery.pdf`). |
 
 ---
 
@@ -134,8 +136,8 @@ Live screenshots and API probes captured on the deployed Cloud Run release (`htt
 | **Lab 7 `BR-07 v1.1`:** Min `500.00 THB` or `10%` of debt repayment (unless full settlement), zero-debt guard, `100.00 THB` cash reserve | [PR #52](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/52) | **RED commit:** `1bf411d` (`test(lab7): add failing RED tests TEST-REPAY-07..16 for BR-07 v1.1`). | **GREEN commit:** `aab601d` (`feat(lab7): implement BR-07 v1.1 min repayment, zero-debt, and cash reserve rules`) + `dfbb983` (Live PG16 `LIVE-01..09`); merged in `7700cba`. | `9054b45` ([PR #54](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/54), Lab 7 `main` deploy) |
 
 ### 2.5 Team Contributions & AI-Use Declaration
-* Full dual-student contribution and reciprocal review log: [`docs/contribution-log.md`](../contribution-log.md) *(to be embedded in final PDF)*.
-* Full AI-use declaration and human oversight record: [`docs/ai-use-declaration.md`](../ai-use-declaration.md) *(to be embedded in final PDF; teammate confirmation provided by `@Apichaya251400` on PR #72 at `2026-12-04T19:48:05Z`, PR #72 merged `5b2406b`; final video & PDF sign-off pending)*.
+* Full dual-student contribution and reciprocal review log: [`docs/contribution-log.md`](../contribution-log.md) *(embedded directly in the compiled self-contained Final PDF at **pp. 14–17**)*.
+* Full AI-use declaration and human oversight record: [`docs/ai-use-declaration.md`](../ai-use-declaration.md) *(embedded directly in the compiled self-contained Final PDF at **pp. 18–19**; formal teammate confirmation provided by `@Apichaya251400` on PR #72 at `2026-12-04T19:48:05Z`, PR #72 merged `5b2406b`, PR #76 merged `a92d0d2`)*.
 
 ---
 
@@ -168,17 +170,21 @@ Live screenshots and API probes captured on the deployed Cloud Run release (`htt
 | `NFR-DATA-02` | Automated scheduled DB backup & PITR drill proposal | — | Future | Proposal Pending Approval (`LIM-01`); never merged into `NFR-DATA-01` | **`INCOMPLETE`** |
 | `NFR-PERF-01`, `NFR-USAB-01` | Draft header labels never specified as SRS measurable targets | — | — | Not baseline requirements in `docs/srs.md` | **`SKIPPED`** |
 
-### 3.2 Embedded Engineering Appendices (Ready for Final PDF Compilation)
-`[PENDING PDF COMPILATION: v1.0.0-final (d728e61) is tagged and live on main. Embed the complete synchronized source documents directly as Appendices A–E in the self-contained DOCX/PDF together with Part E YouTube video link:]`
+### 3.2 Embedded Engineering Appendices (Compiled Self-Contained Final PDF)
 
-* **Appendix A:** Complete Final SRS (`docs/srs.md` — updated in `WP-13` `58564ee` on `staging-lab5`) — `[TBD Page]`
-* **Appendix B:** Complete Feature Inventory (`docs/features.md` — updated in `WP-13` `58564ee` on `staging-lab5`) — `[TBD Page]`
-* **Appendix C:** System-Level SDS (`docs/system-sds.md` — updated in `WP-13` `58564ee` on `staging-lab5`) — `[TBD Page]`
-* **Appendix D:** Sprint 1–3 Feature Contracts & Authoritative Software Test Specifications (`[TBD Page]`):
-  * [`docs/sprints/sprint-1/feature-contracts.md`](../sprints/sprint-1/feature-contracts.md) & [`docs/sprints/sprint-1/test-specification.md`](../sprints/sprint-1/test-specification.md) *(Sprint 1 + Lab 7 STS)*
-  * [`docs/sprints/sprint-2/feature-contracts.md`](../sprints/sprint-2/feature-contracts.md) & [`docs/sprints/sprint-2/test-specification.md`](../sprints/sprint-2/test-specification.md) *(Authoritative Sprint 2 & Sprint 3 STS for `F-10`..`F-19`, owned by `WP-12`/`WP-13`, updated in `58564ee`)*
-  * [`docs/sprints/sprint-3/feature-contracts.md`](../sprints/sprint-3/feature-contracts.md) *(updated in `58564ee`)*
-* **Appendix E:** Final Requirement-to-Verification Traceability Matrix (`docs/traceability.md` — updated in `WP-13` `58564ee` on `staging-lab5`) — `[TBD Page]`
+> **Status:** Compiled Self-Contained Final PDF (`Ready for Submission`)  
+> **File:** `docs/final-delivery/cpe334-final-project-delivery.pdf` (**`164 pages`**)  
+> **Appendices A–E:** Included (full synchronized source documents embedded at **pp. 30–164**)  
+> **Part E Demonstration Video:** Included (**p. 29**; [`https://youtu.be/_MqhsUXUfHI`](https://youtu.be/_MqhsUXUfHI), `03:15`)
+
+* **Appendix A (pp. 30–37):** Complete Final SRS (`docs/srs.md` — synchronized through `v1.0.0-final` `d728e61` & `PR #76` `a92d0d2`)
+* **Appendix B (pp. 38–45):** Complete Feature Inventory (`docs/features.md` — synchronized through `v1.0.0-final` `d728e61` & `PR #76` `a92d0d2`)
+* **Appendix C (pp. 46–62):** System-Level SDS (`docs/system-sds.md` — synchronized through `v1.0.0-final` `d728e61` & `PR #76` `a92d0d2`)
+* **Appendix D (pp. 63–142):** Sprint 1–3 Feature Contracts, Authoritative Software Test Specifications & Final UAT Record:
+  * **D.1 (pp. 63–72) & D.2 (pp. 73–85):** [`docs/sprints/sprint-1/feature-contracts.md`](../sprints/sprint-1/feature-contracts.md) & [`docs/sprints/sprint-1/test-specification.md`](../sprints/sprint-1/test-specification.md) *(Sprint 1 + Lab 7 STS)*
+  * **D.3 (pp. 86–100) & D.4 (pp. 101–125):** [`docs/sprints/sprint-2/feature-contracts.md`](../sprints/sprint-2/feature-contracts.md) & [`docs/sprints/sprint-2/test-specification.md`](../sprints/sprint-2/test-specification.md) *(Authoritative Sprint 2 & Sprint 3 STS for `F-10`..`F-19`, owned by `WP-12`/`WP-13`, updated through `v1.0.0-final`)*
+  * **D.5 (pp. 126–134) & D.6 (pp. 135–142):** [`docs/sprints/sprint-3/feature-contracts.md`](../sprints/sprint-3/feature-contracts.md) & [`docs/sprints/sprint-3/final-uat-and-retest.md`](../sprints/sprint-3/final-uat-and-retest.md)
+* **Appendix E (pp. 143–164):** Final Requirement-to-Verification Traceability Matrix (`docs/traceability.md` — synchronized through `v1.0.0-final` `d728e61` & `PR #76` `a92d0d2`)
 
 ---
 
@@ -289,7 +295,7 @@ Live screenshots and API probes captured on the deployed Cloud Run release (`htt
 |---|---|---|---|---|
 | **External Partner UAT (`[EXT-UAT]`)** | SingSlot Partner Team (`@lephirada`, `@Phenwatsa`) | Cloud Run `whatsss-00020-65k` (`ba2f9dd`) → Retest `098c28f` | `6/6` Sprint 1 cases (`UAT-S1-01`..`06`) passed after `DEF-OUT-01` retest sign-off ([Issue #38](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/38)). Not re-run externally on Sprint 2–3. | Historical baseline |
 | **Non-Author Live Cloud Run UAT (`[PEER-LIVE]`)** | `@Pilaiwan3492` on `@Apichaya251400`'s features (`PEER-LIVE-01`..`03`); `@Apichaya251400` on `@Pilaiwan3492`'s features (`PEER-LIVE-04`..`09`) | Live Cloud Run **`whatsss-00030-k42` (`467eb4c`, `v0.2.0-sprint2-rc`)** | `9/9` non-author live cases covering `F-07` FE + `F-10`..`F-19` + `BR-10` passed on `whatsss-00030-k42` (recorded in [`docs/sprints/sprint-3/final-uat-and-retest.md`](../sprints/sprint-3/final-uat-and-retest.md)). | Historical RC (`whatsss-00030-k42`); live `v1.0.0-final` (`d728e61`) verified via `final-01..07` |
-| **Non-Author Peer PR Reviews (`[PEER-PR]`)** | Reciprocal teammate reviews on GitHub | GitHub PRs `#51`–`#53`, `#62`–`#66`, `#71`–`#75` | `PEER-PR-01`..`04` (`PASS`); `PEER-PR-05` (`PR #71` approved by `@Pilaiwan3492`, merged `58564ee` — `PASS`); `PR #72` (`@Apichaya251400` confirmed AI-Use Declaration, merged `5b2406b`); `PR #73` (`084050b`), `PR #74` (`d728e61`), `PR #75` (`fa6ae1f`) merged. | **Verified & Merged** |
+| **Non-Author Peer PR Reviews (`[PEER-PR]`)** | Reciprocal teammate reviews on GitHub | GitHub PRs `#51`–`#53`, `#62`–`#66`, `#71`–`#76` | `PEER-PR-01`..`04` (`PASS`); `PEER-PR-05` (`PR #71` approved by `@Pilaiwan3492`, merged `58564ee` — `PASS`); `PR #72` (`@Apichaya251400` confirmed AI-Use Declaration, merged `5b2406b`); `PR #73` (`084050b`), `PR #74` (`d728e61`), `PR #75` (`fa6ae1f`), and `PR #76` (`a92d0d2`) merged. | **Verified & Merged** |
 | **Automated Live PG16 Regression (`[AUTO-PG16]`)** | CI Runner (not Independent UAT) | GitHub Actions `whatsss_test` (`968d41f`, `58564ee`, `d728e61`) | Implementation `968d41f` (CI `47398069116`): `551/551` backend (`93` Live PG16) + `104/104` frontend; `main` `v1.0.0-final` `d728e61` (CI `48374888367`): all 5 CI jobs `completed / success`. | **Verified on `v1.0.0-final` (`d728e61`)** |
 
 ### 4.4 Final Defect Status, Known Limitations & Technical Debt Register
@@ -303,7 +309,7 @@ Live screenshots and API probes captured on the deployed Cloud Run release (`htt
 | `DEF-S3-01` | **Medium (Correctness)** | `F-17` / `F-18`: `BIGINT` `sequence_number` serialization, stale category report after failed date-filter request, and allocation snapshot fidelity. | Fixed in `590b1ad` & `e23416a` ([PR #66](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/66)); added `TEST-UI-REP-CAT-04` (`55fe673`). | **Historically Resolved** (`5c687a6` / `467eb4c`) | **Verified (`v1.0.0-final`, `d728e61`)** *(CI `48374888367`, live `final-01`, `final-03`)* |
 | `CHG-BR07-v1.1` | **Approved Change (Business Rule)** | `F-07` / `BR-07 v1.1`: Credit card repayment floor (`500.00 THB` or `10%`, full settlement if `< 500.00`), zero-debt guard, and `100.00 THB` cash reserve. | Contract-first change (`PR #51` `c358630`), backend TDD (`PR #52` `7700cba`), UI (`PR #53` `31597de`), released `9054b45` (`PR #54`). | **Historically Verified** (`9054b45`, `v0.2.0-sprint2-rc`) | **Verified (`v1.0.0-final`, `d728e61`)** *(CI `48374888367`, live `final-04`)* |
 
-> **Blocker Disclosure:** Zero unresolved Critical or High blockers exist on `v1.0.0-final` (`d728e61`), verified by CI [`48374888367`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888367), Cloud Run deployment [`48374888284`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888284), live API probes, and screenshots `final-01..07`. Only Part E (YouTube demo video) and compiled self-contained PDF generation remain pending.
+> **Blocker Disclosure:** Zero unresolved Critical or High blockers exist on `v1.0.0-final` (`d728e61`), verified by CI [`48374888367`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888367), Cloud Run deployment [`48374888284`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888284), live API probes, screenshots `final-01..07` ([PR #76](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/76) merged `a92d0d2`), Part E demonstration video ([`https://youtu.be/_MqhsUXUfHI`](https://youtu.be/_MqhsUXUfHI), `03:15`), and compiled self-contained Final PDF (`cpe334-final-project-delivery.pdf`).
 
 #### B. Known Limitations & Technical Debt
 
@@ -320,11 +326,11 @@ Live screenshots and API probes captured on the deployed Cloud Run release (`htt
 |---|---|---|
 | **1. Required Behavior (`F-01`..`F-19`)** | All Sprint 1–3 features and approved changes (`BR-07 v1.1`) implemented and working end-to-end. | **MET (`v1.0.0-final`, `d728e61`):** Verified by CI `48374888367`, `TEST-FINAL-E2E-01`, `TEST-FINAL-SEC-01`, and live evidence `final-01..07`. |
 | **2. Automated Tests & Regression** | Unit, mocked integration, Live PG16, E2E, and frontend suites pass with `0 failed`, `0 skipped` on final `main` commit. | **MET (`v1.0.0-final`, `d728e61`):** [CI `48374888367`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888367) & [C-01 `48375312237`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48375312237) `completed / success`; local UI check `104/104` passed on `c781ebf`. |
-| **3. Peer Review & Integration** | Every branch peer-reviewed, integrated via `staging-lab5`, and released to `main`. | **MET:** `WP-01`..`WP-14` (`PR #71` `58564ee`, `PR #72` `5b2406b`, `PR #73` `084050b`, `PR #74` `d728e61`, `PR #75` `fa6ae1f`) reviewed & merged; `main` & `staging-lab5` synchronized. |
+| **3. Peer Review & Integration** | Every branch peer-reviewed, integrated via `staging-lab5`, and released to `main`. | **MET:** `WP-01`..`WP-14` (`PR #71` `58564ee`, `PR #72` `5b2406b`, `PR #73` `084050b`, `PR #74` `d728e61`, `PR #75` `fa6ae1f`, `PR #76` `a92d0d2`) reviewed & merged; `main` & `staging-lab5` synchronized. |
 | **4. Independent Acceptance (UAT)** | External partner UAT reused and Sprint 2–3 journeys verified by non-author tester; final release accepted. | **MET (Historical + Final Live Check):** `SingSlot` (`ba2f9dd`/`098c28f`), `PEER-LIVE-01..09` (`whatsss-00030-k42`), and live `v1.0.0-final` verification (`final-01..07`). |
 | **5. Cloud Deployment & Durability** | Final tag `v1.0.0-final` deployed via `deploy.yml` to Cloud Run; durable data survives restart/redeploy. | **MET (`v1.0.0-final`, `d728e61`):** [Deploy demo `48374888284`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888284) succeeded; `/api/health` & `/api/ready` return `d728e61`; persistence verified post-redeploy (`final-01`). |
 | **6. Clean-Clone & Reproducible Setup** | Clean-clone Docker build/run/test (`C-03`) and `README.md`/setup docs verified on final release. | **MET (`v1.0.0-final`, `d728e61`):** C-03 passed on the final release commit ([CI `48374888367`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/48374888367)). `README.md` and setup documentation provide the required dependencies, environment variables, migration/seed procedure, Docker commands, and host build/test commands. |
-| **7. Configuration & Safe Access** | No real secrets in Git/PDF; `.env.example`, Docker Compose, Prisma migration/seed & synthetic accounts documented. | **MET (Docs & CI Scan):** `Secret & Credential Leak Scan` passed (`48374888367`); final PDF scan to be confirmed upon PDF export. |
+| **7. Configuration & Safe Access** | No real secrets in Git/PDF; `.env.example`, Docker Compose, Prisma migration/seed & synthetic accounts documented. | **MET (Docs, CI Scan & Final PDF):** `Secret & Credential Leak Scan` passed (`48374888367`); zero secrets in Git or compiled `cpe334-final-project-delivery.pdf`. |
 
 ### 4.6 Deployment & Persistence Evidence (`v1.0.0-final`, `d728e61`)
 
@@ -347,20 +353,24 @@ Live screenshots and API probes captured on the deployed Cloud Run release (`htt
 
 ## 5. Part E — Demonstration Video (10 Points)
 
-> **Status:** **PENDING** — Recording must be performed on the live deployed **`v1.0.0-final`** release. No YouTube URL, actual duration, or final timestamps are claimed prior to recording.
+> **Status:** **Complete / Verified** — Recorded on the live Cloud Run **`v1.0.0-final`** deployment (`https://whatsss-sipqw4logq-as.a.run.app`, `d728e61c37a310ee50a9e474f8ba9418d1a17341`) with both team members presenting together within the 4-minute limit (`03:15 <= 04:00`).
 
-### 5.1 Video Metadata Template (To Be Completed After Recording)
-| Field | Value |
+### 5.1 Verified Video Metadata
+| Field | Verified Record |
 |---|---|
 | **Video Title** | `CPE 334 Final Project Demo — Whatsss Personal Money & Expense Logging System (v1.0.0-final)` |
-| **YouTube Access Link** | `[PENDING: Insert YouTube URL with "Anyone with the link" viewing permission]` |
+| **YouTube Access Link** | [`https://youtu.be/_MqhsUXUfHI`](https://youtu.be/_MqhsUXUfHI) *(Unlisted — Anyone with the link; verified accessible)* |
 | **Assessed Release Version** | `v1.0.0-final` (`d728e61c37a310ee50a9e474f8ba9418d1a17341` / `https://whatsss-sipqw4logq-as.a.run.app`) |
-| **Presenters** | Pilaiwan Churdchu (`67070503492`) & Aphichaya Klinhual (`67070503447`) — presenting **together** |
-| **Total Duration** | `[PENDING: <= 04:00]` |
+| **Presenters** | Pilaiwan Churdchu (`67070503492`, `@Pilaiwan3492`) & Aphichaya Klinhual (`67070503447`, `@Apichaya251400`) — both participating |
+| **Total Duration** | `03:15` (`<= 04:00`) |
 
-### 5.2 Video Script & Timestamp Template (`<= 4 Minutes`)
-| Planned Window | Segment | Presenter(s) | Scripted Flow & Required Evidence |
+### 5.2 Timestamp Index (`0:00 – 3:15`)
+| Timestamp | Segment | Presenter | Demonstrated Flow |
 |---|---|---|---|
-| `[TBD] (~0:35)` | **1. Introduction** | Both together | Introduce team, Theme 7 (**Whatsss**), live Cloud Run URL, and `v1.0.0-final` version via `/api/health`. |
-| `[TBD] (~2:45)` | **2. Product Demonstration** | Both together | Execute live workflows across Sprints 1–3 (`F-01`..`F-19`), show persisted data retrieval, demonstrate key business rules (`BR-06` split balance, `BR-07 v1.1` repayment rule rejection + valid settlement, `BR-08` exclusion, `F-18` non-zero archive rejection), and show `ADMIN` `403` access protection (`BR-10`) + User Directory (`F-19`). |
-| `[TBD] (~0:40)` | **3. Closing** | Both together | Summarize completion across `F-01`..`F-19`, honest limitations (`NFR-DATA-02`, single currency), and engineering handoff. |
+| `0:00 – 0:24` | **1. Introduction** | Pilaiwan Churdchu | Project introduction, goals, and live Dashboard overview. |
+| `0:24 – 0:49` | **2. Product Overview** | Pilaiwan Churdchu | Walkthrough of Accounts, Transactions, Transfers, Loans, and Reports. |
+| `0:49 – 1:17` | **3. Live Demonstration** | Pilaiwan Churdchu | Split expense creation, balance update, browser refresh, and DB persistence. |
+| `1:17 – 1:56` | **4. Business Rules & Security** | Aphichaya Klinhual | Split mismatch validation, `BR-07 v1.1` repayment floor, and `ADMIN` `403` restriction. |
+| `1:56 – 2:30` | **5. Engineering & Quality** | Aphichaya Klinhual | GitHub Issues, PRs/peer reviews, traceability, UAT, and 5-job CI pass. |
+| `2:30 – 2:48` | **6. Cloud Run Deployment** | Pilaiwan Churdchu | `v1.0.0-final` Cloud Run URL, `/api/health`, DB readiness, and Docker setup. |
+| `2:48 – 3:15` | **7. Conclusion** | Aphichaya Klinhual | Three-sprint summary and future improvements (`LIM-02`, `NFR-DATA-02`). |
