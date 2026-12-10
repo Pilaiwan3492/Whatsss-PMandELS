@@ -6,7 +6,8 @@
 > **Team:** Pilaiwan Churdchu (`67070503492`, `@Pilaiwan3492`) & Aphichaya Klinhual (`67070503447`, `@Apichaya251400`)  
 > **Work Package:** `WP-13` ([Issue #69](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/69) / [PR #71](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/71))  
 > **Assessed Product Baseline:** Deployed Cloud Run `v0.2.0-sprint2-rc` (`467eb4c8a7155c822fbaab8e1b4a52f9d5ae3ade`, revision `whatsss-00030-k42` at https://whatsss-sipqw4logq-as.a.run.app) + `WP-13` Automated Live PostgreSQL 16 Suite (Latest Verified Implementation SHA `12ca0a3c4f6b08509bdaf1f3a9789b13d444a41d`, CI [Run `47379324565`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47379324565) & [Run `47379335229`](https://github.com/Pilaiwan3492/Whatsss-PMandELS/actions/runs/47379335229); prior WP-13 implementation commits `e7466a4` CI `47291676390`/`47291685908`, `b067692` CI `47215036683`/`47215048797`, & `d287a72` CI `46922362574`/`46957855557`). **Note:** Final `v1.0.0-final` promotion to `main`, Cloud Run deployment, and post-redeployment restart verification remain tracked under `WP-14` ([Issue #70](https://github.com/Pilaiwan3492/Whatsss-PMandELS/issues/70)).  
-> **Document Revision:** `v1.3-wp13` (`2026-12-04`)
+> **Document Revision:** `v1.3-wp13` (`2026-12-04`)  
+> **Historical Snapshot Notice:** This appendix preserves the `WP-13` (`PR #71`, merged `58564ee`) UAT and automated regression record evaluated against `v0.2.0-sprint2-rc` (`467eb4c`) prior to `v1.0.0-final` (`d728e61`) promotion and deployment. References to `[PENDING-WP14]` below reflect `2026-12-04` status; see **Section 4.3** and **Section 4.6** of the Final Delivery Report for verified `v1.0.0-final` evidence.
 
 ---
 

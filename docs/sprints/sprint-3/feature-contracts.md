@@ -211,6 +211,8 @@ A Sprint 3 feature (`F-17`, `F-18`) and the integrated Sprint 3 / Deliverable 2 
 
 ## 4. Sprint 2 & Sprint 3 Plan, Actual Progress & Remaining-Work Schedule (to 13 December 2026)
 
+> **Historical Planning Snapshot Notice:** This section preserves the Sprint 2/3 execution plan and remaining-work schedule as prepared on `2026-11-28` (`v3.3-part-e`). Planned dates and `Pending` statuses below reflect that historical planning point; see **Section 2.1** and **Section 6** of the Final Delivery Report for verified actual completion on `v1.0.0-final` (`d728e61`).
+
 ### 4.1 Original Planned Schedule (Historical — `WP-07` Contract Stage)
 
 > *Note: Preserved verbatim from `WP-07` ([PR #61](https://github.com/Pilaiwan3492/Whatsss-PMandELS/pull/61)) for historical traceability. See §4.2 and §4.3 for actual completion and remaining work.*
